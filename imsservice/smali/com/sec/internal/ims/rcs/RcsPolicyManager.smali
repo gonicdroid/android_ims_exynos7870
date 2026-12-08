@@ -635,25 +635,6 @@
 
     invoke-virtual {v0, v1, v3, v2}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
 
-    .line 118
-    iget-object v0, p0, Lcom/sec/internal/ims/rcs/RcsPolicyManager;->mContext:Landroid/content/Context;
-
-    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-
-    move-result-object v0
-
-    sget-object v1, Lcom/sec/internal/ims/imsservice/ImsConstants$SystemSettings;->RCS_ALLOWED_URI:Lcom/sec/internal/ims/imsservice/ImsConstants$SystemSettings$SettingsItem;
-
-    .line 119
-    invoke-virtual {v1}, Lcom/sec/internal/ims/imsservice/ImsConstants$SystemSettings$SettingsItem;->getUri()Landroid/net/Uri;
-
-    move-result-object v1
-
-    iget-object v2, p0, Lcom/sec/internal/ims/rcs/RcsPolicyManager;->mRcsContentObserver:Landroid/database/ContentObserver;
-
-    .line 118
-    invoke-virtual {v0, v1, v3, v2}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
-
     .line 120
     iget-object v0, p0, Lcom/sec/internal/ims/rcs/RcsPolicyManager;->mContext:Landroid/content/Context;
 
