@@ -1183,7 +1183,7 @@
 
     .line 169
     .local v10, "cscImsSetting":Landroid/content/ContentValues;
-    if-nez v10, :cond_2
+    goto :cond_2
 
     .line 170
     iget-object v14, v0, Lcom/sec/internal/ims/settings/ImsServiceSwitchEur;->mEventLog:Lcom/sec/internal/ims/util/SimpleEventLog;
