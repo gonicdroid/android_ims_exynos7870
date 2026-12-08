@@ -24,7 +24,7 @@
 .method constructor <init>(Lcom/google/ims/SecCompatImsService$SecMMTelFeature;Lcom/android/ims/internal/IImsConfig;)V
     .registers 3
 
-    .line 310
+    .line 392
     iput-object p1, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->this$0:Lcom/google/ims/SecCompatImsService$SecMMTelFeature;
 
     iput-object p2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
@@ -44,12 +44,12 @@
         }
     .end annotation
 
-    .line 355
+    .line 437
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v0
 
-    .line 357
+    .line 439
     :try_start_4
     iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
 
@@ -57,16 +57,16 @@
     :try_end_9
     .catchall {:try_start_4 .. :try_end_9} :catchall_e
 
-    .line 359
+    .line 441
     invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 360
+    .line 442
     nop
 
-    .line 361
+    .line 443
     return-void
 
-    .line 359
+    .line 441
     :catchall_e
     move-exception p1
 
@@ -83,12 +83,12 @@
         }
     .end annotation
 
-    .line 323
+    .line 405
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v0
 
-    .line 325
+    .line 407
     :try_start_4
     iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
 
@@ -98,13 +98,13 @@
     :try_end_a
     .catchall {:try_start_4 .. :try_end_a} :catchall_e
 
-    .line 327
+    .line 409
     invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 325
+    .line 407
     return-object p1
 
-    .line 327
+    .line 409
     :catchall_e
     move-exception p1
 
@@ -121,12 +121,12 @@
         }
     .end annotation
 
-    .line 313
+    .line 395
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v0
 
-    .line 315
+    .line 397
     :try_start_4
     iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
 
@@ -136,13 +136,13 @@
     :try_end_a
     .catchall {:try_start_4 .. :try_end_a} :catchall_e
 
-    .line 317
+    .line 399
     invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 315
+    .line 397
     return p1
 
-    .line 317
+    .line 399
     :catchall_e
     move-exception p1
 
@@ -159,12 +159,12 @@
         }
     .end annotation
 
-    .line 396
+    .line 478
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v0
 
-    .line 398
+    .line 480
     :try_start_4
     iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
 
@@ -172,16 +172,16 @@
     :try_end_9
     .catchall {:try_start_4 .. :try_end_9} :catchall_e
 
-    .line 400
+    .line 482
     invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 401
+    .line 483
     nop
 
-    .line 402
+    .line 484
     return-void
 
-    .line 400
+    .line 482
     :catchall_e
     move-exception p1
 
@@ -198,12 +198,12 @@
         }
     .end annotation
 
-    .line 386
+    .line 468
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v0
 
-    .line 388
+    .line 470
     :try_start_4
     iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
 
@@ -213,13 +213,13 @@
     :try_end_a
     .catchall {:try_start_4 .. :try_end_a} :catchall_e
 
-    .line 390
+    .line 472
     invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 388
+    .line 470
     return v2
 
-    .line 390
+    .line 472
     :catchall_e
     move-exception v2
 
@@ -236,23 +236,23 @@
         }
     .end annotation
 
-    .line 366
+    .line 448
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v0
 
-    .line 368
+    .line 450
     :try_start_4
     iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
 
     invoke-interface {v2, p1, p2, p3, p4}, Lcom/android/ims/internal/IImsConfig;->setFeatureValue(IIILcom/android/ims/ImsConfigListener;)V
 
-    .line 369
+    .line 451
     const/4 v2, 0x0
 
     if-nez p1, :cond_56
 
-    .line 370
+    .line 452
     iget-object v3, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->this$0:Lcom/google/ims/SecCompatImsService$SecMMTelFeature;
 
     # getter for: Lcom/google/ims/SecCompatImsService$SecMMTelFeature;->mSlotId:I
@@ -269,7 +269,7 @@
     :cond_17
     const-string v3, "voicecall_type2"
 
-    .line 371
+    .line 453
     :goto_19
     const/4 v4, 0x1
 
@@ -277,7 +277,7 @@
 
     move v4, v2
 
-    .line 372
+    .line 454
     :cond_1d
     iget-object v5, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->this$0:Lcom/google/ims/SecCompatImsService$SecMMTelFeature;
 
@@ -292,7 +292,7 @@
 
     invoke-static {v5, v3, v4}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 
-    .line 373
+    .line 455
     const-string v3, "SecCompatImsService"
 
     new-instance v5, Ljava/lang/StringBuilder;
@@ -332,24 +332,24 @@
     :try_end_56
     .catchall {:try_start_4 .. :try_end_56} :catchall_60
 
-    .line 377
+    .line 459
     :cond_56
     invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 378
+    .line 460
     nop
 
-    .line 379
+    .line 461
     if-eqz p4, :cond_5f
 
-    .line 380
+    .line 462
     invoke-interface {p4, p1, p2, p3, v2}, Lcom/android/ims/ImsConfigListener;->onSetFeatureResponse(IIII)V
 
-    .line 382
+    .line 464
     :cond_5f
     return-void
 
-    .line 377
+    .line 459
     :catchall_60
     move-exception p1
 
@@ -366,12 +366,12 @@
         }
     .end annotation
 
-    .line 344
+    .line 426
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v0
 
-    .line 346
+    .line 428
     :try_start_4
     iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
 
@@ -381,13 +381,13 @@
     :try_end_a
     .catchall {:try_start_4 .. :try_end_a} :catchall_e
 
-    .line 348
+    .line 430
     invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 346
+    .line 428
     return p1
 
-    .line 348
+    .line 430
     :catchall_e
     move-exception p1
 
@@ -404,12 +404,12 @@
         }
     .end annotation
 
-    .line 333
+    .line 415
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v0
 
-    .line 335
+    .line 417
     :try_start_4
     iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
 
@@ -419,13 +419,13 @@
     :try_end_a
     .catchall {:try_start_4 .. :try_end_a} :catchall_e
 
-    .line 337
+    .line 419
     invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 335
+    .line 417
     return p1
 
-    .line 337
+    .line 419
     :catchall_e
     move-exception p1
 
@@ -442,12 +442,12 @@
         }
     .end annotation
 
-    .line 407
+    .line 489
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v0
 
-    .line 409
+    .line 491
     :try_start_4
     iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
 
@@ -455,16 +455,16 @@
     :try_end_9
     .catchall {:try_start_4 .. :try_end_9} :catchall_e
 
-    .line 411
+    .line 493
     invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 412
+    .line 494
     nop
 
-    .line 413
+    .line 495
     return-void
 
-    .line 411
+    .line 493
     :catchall_e
     move-exception p1
 

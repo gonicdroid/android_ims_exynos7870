@@ -1,7 +1,13 @@
 package com.google.ims;
 
 import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.database.Cursor;
 import android.net.Uri;
 import android.os.Binder;
 import android.os.IBinder;
@@ -10,6 +16,8 @@ import android.os.RemoteException;
 import android.os.ServiceManager;
 import android.provider.Settings;
 import android.telephony.ServiceState;
+import android.telephony.SubscriptionManager;
+import android.telephony.TelephonyManager;
 import android.telephony.ims.ImsCallProfile;
 import android.telephony.ims.ImsReasonInfo;
 import android.telephony.ims.compat.ImsService;
@@ -39,6 +47,78 @@ import java.util.concurrent.CopyOnWriteArrayList;
 public class SecCompatImsService extends ImsService {
     private static final String TAG = "SecCompatImsService";
     private static final String IMS6_SERVICE = "ims6";
+    private static final Uri CARRIERS_URI = Uri.parse("content://telephony/carriers");
+    private BroadcastReceiver mSimReceiver;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        IntentFilter filter = new IntentFilter("android.intent.action.SIM_STATE_CHANGED");
+        mSimReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                if ("LOADED".equals(intent.getStringExtra("ss"))) {
+                    int slotId = intent.getIntExtra("phone", 0);
+                    ensureImsApnAsync(context.getApplicationContext(), slotId);
+                }
+            }
+        };
+        registerReceiver(mSimReceiver, filter);
+    }
+
+    @Override
+    public void onDestroy() {
+        if (mSimReceiver != null) {
+            unregisterReceiver(mSimReceiver);
+            mSimReceiver = null;
+        }
+        super.onDestroy();
+    }
+
+    static void ensureImsApnAsync(Context context, int slotId) {
+        new Thread(() -> ensureImsApnForSlot(context, slotId), "ImsApnEnsure-" + slotId).start();
+    }
+
+    static synchronized void ensureImsApnForSlot(Context context, int slotId) {
+        long token = Binder.clearCallingIdentity();
+        try {
+            TelephonyManager tm = context.getSystemService(TelephonyManager.class);
+            if (tm == null) return;
+            int[] subIds = SubscriptionManager.getSubId(slotId);
+            if (subIds != null && subIds.length > 0
+                    && SubscriptionManager.isValidSubscriptionId(subIds[0])) {
+                tm = tm.createForSubscriptionId(subIds[0]);
+            }
+            String numeric = tm.getSimOperator();
+            if (numeric == null || numeric.length() < 5) {
+                return;
+            }
+            ContentResolver cr = context.getContentResolver();
+            try (Cursor c = cr.query(CARRIERS_URI, new String[]{"_id"},
+                    "numeric=? AND type LIKE ?", new String[]{numeric, "%ims%"}, null)) {
+                if (c != null && c.getCount() > 0) {
+                    return;
+                }
+            }
+            ContentValues cv = new ContentValues();
+            cv.put("name", "IMS");
+            cv.put("numeric", numeric);
+            cv.put("mcc", numeric.substring(0, 3));
+            cv.put("mnc", numeric.substring(3));
+            cv.put("apn", "ims");
+            cv.put("type", "ims");
+            cv.put("protocol", "IPV4V6");
+            cv.put("roaming_protocol", "IPV4V6");
+            cv.put("carrier_enabled", 1);
+            cv.put("current", 1);
+            cr.insert(CARRIERS_URI, cv);
+            Log.i(TAG, "Inserted fallback GSMA IR.92 IMS APN for " + numeric);
+        } catch (Throwable t) {
+            Log.w(TAG, "ensureImsApnForSlot failed slot=" + slotId, t);
+        } finally {
+            Binder.restoreCallingIdentity(token);
+        }
+    }
 
     @Override
     public MMTelFeature onCreateMMTelImsFeature(int slotId) {
@@ -184,6 +264,7 @@ public class SecCompatImsService extends ImsService {
             mContext = context.getApplicationContext();
             mSlotId = slotId;
             setFeatureState(ImsFeature.STATE_READY);
+            ensureImsApnAsync(mContext, mSlotId);
         }
 
         private IImsService getIms() {
@@ -220,6 +301,7 @@ public class SecCompatImsService extends ImsService {
 
         @Override
         public int startSession(PendingIntent incomingCallIntent, IImsRegistrationListener listener) {
+            ensureImsApnAsync(mContext, mSlotId);
             addRegListenerIfAbsent(listener);
             int sid = callIms("startSession", 0,
                     svc -> svc.open(mSlotId, ImsFeature.MMTEL, incomingCallIntent,
