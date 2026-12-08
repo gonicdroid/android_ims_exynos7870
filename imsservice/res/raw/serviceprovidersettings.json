@@ -1,0 +1,21 @@
+{
+  "ServiceProviderSettings": [
+    {
+      "mnoname": "Orange_fr",
+      "entitlement_for_volte": "true",
+      "volte_user_setting_for_service": "false",
+      "volte_setting_value": "false",
+      "volte_auto_on": "true",
+      "entitlement_for_vowifi": "true",
+      "vowifi_user_setting_for_service": "true",
+      "vowifi_setting_value": "false",
+      "vowifi_auto_on": "false",
+      "vowifi_disclaimer": "true",
+      "entitlement_for_smsoip": "true",
+      "aes_ps_data_off": "true",
+      "aes_ps_data_roaming": "true",
+      "aes_push_senderid": "958953883393",
+      "notif_action": "2"
+    }
+  ]
+}

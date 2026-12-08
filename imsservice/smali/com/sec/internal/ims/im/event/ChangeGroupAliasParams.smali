@@ -1,0 +1,103 @@
+.class public Lcom/sec/internal/ims/im/event/ChangeGroupAliasParams;
+.super Ljava/lang/Object;
+.source "ChangeGroupAliasParams.java"
+
+
+# instance fields
+.field public final mAlias:Ljava/lang/String;
+
+.field public final mCallback:Landroid/os/Message;
+
+.field public final mRawHandle:Ljava/lang/Object;
+
+.field public final mReqKey:Ljava/lang/String;
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/Object;Ljava/lang/String;Landroid/os/Message;)V
+    .locals 1
+    .param p1, "rawHandle"    # Ljava/lang/Object;
+    .param p2, "alias"    # Ljava/lang/String;
+    .param p3, "callback"    # Landroid/os/Message;
+
+    .line 14
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 12
+    invoke-static {}, Lcom/sec/internal/ims/util/StringIdGenerator;->generateUuid()Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/sec/internal/ims/im/event/ChangeGroupAliasParams;->mReqKey:Ljava/lang/String;
+
+    .line 15
+    iput-object p1, p0, Lcom/sec/internal/ims/im/event/ChangeGroupAliasParams;->mRawHandle:Ljava/lang/Object;
+
+    .line 16
+    iput-object p2, p0, Lcom/sec/internal/ims/im/event/ChangeGroupAliasParams;->mAlias:Ljava/lang/String;
+
+    .line 17
+    iput-object p3, p0, Lcom/sec/internal/ims/im/event/ChangeGroupAliasParams;->mCallback:Landroid/os/Message;
+
+    .line 18
+    return-void
+.end method
+
+
+# virtual methods
+.method public toString()Ljava/lang/String;
+    .locals 2
+
+    .line 22
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "ChangeGroupAliasParams [mRawHandle="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, Lcom/sec/internal/ims/im/event/ChangeGroupAliasParams;->mRawHandle:Ljava/lang/Object;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", mAlias="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, Lcom/sec/internal/ims/im/event/ChangeGroupAliasParams;->mAlias:Ljava/lang/String;
+
+    .line 23
+    invoke-static {v1}, Lcom/sec/internal/ims/util/IMSLog;->checker(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", mCallback="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, Lcom/sec/internal/ims/im/event/ChangeGroupAliasParams;->mCallback:Landroid/os/Message;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", mReqKey="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, Lcom/sec/internal/ims/im/event/ChangeGroupAliasParams;->mReqKey:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "]"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 22
+    return-object v0
+.end method

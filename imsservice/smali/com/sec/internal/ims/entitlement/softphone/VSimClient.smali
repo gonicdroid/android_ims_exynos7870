@@ -1,0 +1,131 @@
+.class public Lcom/sec/internal/ims/entitlement/softphone/VSimClient;
+.super Lcom/sec/internal/ims/util/StateMachine;
+.source "VSimClient.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/sec/internal/ims/entitlement/softphone/VSimClient$DefaultState;
+    }
+.end annotation
+
+
+# static fields
+.field private static sNextSerial:Ljava/util/concurrent/atomic/AtomicInteger;
+
+
+# instance fields
+.field private final LOG_TAG:Ljava/lang/String;
+
+.field protected final mDefaultState:Lcom/sec/internal/ims/util/State;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    .line 18
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicInteger;
+
+    invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicInteger;-><init>()V
+
+    sput-object v0, Lcom/sec/internal/ims/entitlement/softphone/VSimClient;->sNextSerial:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/os/Looper;)V
+    .locals 1
+    .param p1, "looper"    # Landroid/os/Looper;
+
+    .line 21
+    const-string v0, "VSimClient"
+
+    invoke-direct {p0, v0, p1}, Lcom/sec/internal/ims/util/StateMachine;-><init>(Ljava/lang/String;Landroid/os/Looper;)V
+
+    .line 53
+    new-instance v0, Lcom/sec/internal/ims/entitlement/softphone/VSimClient$DefaultState;
+
+    invoke-direct {v0, p0}, Lcom/sec/internal/ims/entitlement/softphone/VSimClient$DefaultState;-><init>(Lcom/sec/internal/ims/entitlement/softphone/VSimClient;)V
+
+    iput-object v0, p0, Lcom/sec/internal/ims/entitlement/softphone/VSimClient;->mDefaultState:Lcom/sec/internal/ims/util/State;
+
+    .line 22
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/sec/internal/ims/entitlement/softphone/VSimClient;->LOG_TAG:Ljava/lang/String;
+
+    .line 23
+    invoke-direct {p0}, Lcom/sec/internal/ims/entitlement/softphone/VSimClient;->initState()V
+
+    .line 24
+    return-void
+.end method
+
+.method static synthetic access$000(Lcom/sec/internal/ims/entitlement/softphone/VSimClient;)Ljava/lang/String;
+    .locals 1
+    .param p0, "x0"    # Lcom/sec/internal/ims/entitlement/softphone/VSimClient;
+
+    .line 15
+    iget-object v0, p0, Lcom/sec/internal/ims/entitlement/softphone/VSimClient;->LOG_TAG:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method static synthetic access$100(Lcom/sec/internal/ims/entitlement/softphone/VSimClient;)Lcom/sec/internal/ims/util/IState;
+    .locals 1
+    .param p0, "x0"    # Lcom/sec/internal/ims/entitlement/softphone/VSimClient;
+
+    .line 15
+    invoke-virtual {p0}, Lcom/sec/internal/ims/entitlement/softphone/VSimClient;->getCurrentState()Lcom/sec/internal/ims/util/IState;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method static synthetic access$200(Lcom/sec/internal/ims/entitlement/softphone/VSimClient;)Lcom/sec/internal/ims/util/IState;
+    .locals 1
+    .param p0, "x0"    # Lcom/sec/internal/ims/entitlement/softphone/VSimClient;
+
+    .line 15
+    invoke-virtual {p0}, Lcom/sec/internal/ims/entitlement/softphone/VSimClient;->getCurrentState()Lcom/sec/internal/ims/util/IState;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method private initState()V
+    .locals 1
+
+    .line 27
+    iget-object v0, p0, Lcom/sec/internal/ims/entitlement/softphone/VSimClient;->mDefaultState:Lcom/sec/internal/ims/util/State;
+
+    invoke-virtual {p0, v0}, Lcom/sec/internal/ims/entitlement/softphone/VSimClient;->addState(Lcom/sec/internal/ims/util/State;)V
+
+    .line 28
+    return-void
+.end method
+
+
+# virtual methods
+.method protected getHttpTransactionId()I
+    .locals 1
+
+    .line 56
+    sget-object v0, Lcom/sec/internal/ims/entitlement/softphone/VSimClient;->sNextSerial:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->getAndIncrement()I
+
+    move-result v0
+
+    return v0
+.end method

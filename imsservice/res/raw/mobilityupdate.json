@@ -1,0 +1,440 @@
+{
+  "note": "Overwriting Service list to disable RCS presence for ATT",
+  "imsprofile_update": {
+    "profile": [
+      {
+        "name": "TMobile LTE/WiFi",
+        "mnoname": "TMobile_US",
+        "enable_rcs": true,
+        "network": [
+          {
+            "type": "lte,wifi",
+            "services": [
+              "mmtel",
+              "mmtel-video",
+              "smsip",
+              "presence"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "Ooredoo Maldives VOLTE",
+        "mnoname": "Ooredoo_MV",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel",
+              "mmtel-video",
+              "smsip"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "IceNet Norway VoLTE",
+        "mnoname": "IceNet_NO",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel",
+              "smsip"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "Vodafone Qatar VoLTE",
+        "mnoname": "Vodafone_QA",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel",
+              "mmtel-video",
+              "smsip"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "T-Mobile LTE/WiFi Lab",
+        "mnoname": "TMobile_US:LAB",
+        "enable_rcs": true,
+        "network": [
+          {
+            "type": "lte,wifi",
+            "services": [
+              "mmtel",
+              "mmtel-video",
+              "smsip",
+              "presence"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "ATT VoLTE",
+        "mnoname": "ATT_US",
+        "network": [
+          {
+            "type": "lte,hspa,umts",
+            "services": [
+              "mmtel",
+              "smsip"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "ATT E911",
+        "mnoname": "ATT_US",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "AIO VoLTE",
+        "mnoname": "ATT_US:AIO",
+        "network": [
+          {
+            "type": "lte,hspa,umts",
+            "services": [
+              "mmtel",
+              "smsip"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "AIO E911",
+        "mnoname": "ATT_US:AIO",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "FirstNet VoLTE",
+        "mnoname": "ATT_US:FN",
+        "network": [
+          {
+            "type": "lte,hspa,umts",
+            "services": [
+              "mmtel",
+              "smsip"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "FirstNet E911",
+        "mnoname": "ATT_US:FN",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "ATT MVNO VoLTE",
+        "mnoname": "ATT_US:MVNO",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel",
+              "smsip"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "ATT MVNO E911",
+        "mnoname": "ATT_US:MVNO",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "VZW VoLTE",
+        "mnoname": "VZW_US",
+        "enable_rcs": true
+      },
+      {
+        "name": "Etisalat EG",
+        "mnoname": "Etisalat_EG",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel",
+              "smsip"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "AVEA Turkey",
+        "mnoname": "AVEA_TR",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel",
+              "mmtel-video"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "STC VoLTE",
+        "mnoname": "STC_SA",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel",
+              "mmtel-video"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "BMC VoLTE/RCS",
+        "mnoname": "Bell_CA",
+        "enable_rcs": true,
+        "network": [
+          {
+            "type": "lte,wifi",
+            "services": [
+              "mmtel",
+              "mmtel-video",
+              "smsip",
+              "presence"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "Zain VoLTE",
+        "mnoname": "Zain_KW",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel",
+              "mmtel-video"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "VIVA Kuwait VoLTE",
+        "mnoname": "Viva_KW",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel",
+              "mmtel-video",
+              "smsip"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "Beeline VoLTE",
+        "mnoname": "Beeline_RU",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel",
+              "smsip"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "StarHub VoLTE",
+        "mnoname": "Starhub_SG",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "Telefonica for Czech VoLTE",
+        "mnoname": "Telefonica_CZ",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "Telefonica Slovakia VoLTE",
+        "mnoname": "Telefonica_SK",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "Telefonica Slovakia Emergency",
+        "mnoname": "Telefonica_SK",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "Velcom Belarus IMS",
+        "mnoname": "Velcom_BY",
+        "network": [
+          {
+            "type": "wifi",
+            "services": [
+              "mmtel",
+              "smsip"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "Proximus VoLTE",
+        "mnoname": "Proximus_BE",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel",
+              "mmtel-video",
+              "smsip"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "Sky for IMS UK",
+        "mnoname": "Sky_GB",
+        "network": [
+          {
+            "type": "wifi",
+            "services": [
+              "mmtel",
+              "smsip"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "Meteor Ireland VoLTE/VoWIFI",
+        "mnoname": "Meteor_IE",
+        "network": [
+          {
+            "type": "wifi",
+            "services": [
+              "mmtel",
+              "smsip"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "VINAPHONE VOLTE",
+        "mnoname": "Vinaphone_VN",
+        "network": [
+          {
+            "type": "lte",
+            "services": [
+              "mmtel"
+            ],
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "name": "UPC_CH IMS",
+        "mnoname": "UPC_CH",
+        "network": [
+          {
+            "type": "wifi",
+            "services": [
+              "mmtel",
+              "smsip"
+            ],
+            "enabled": true
+          }
+        ]
+      }
+    ]
+  },
+  "globalsettings_update": {
+    "globalsetting": [
+    ]
+  }
+}
