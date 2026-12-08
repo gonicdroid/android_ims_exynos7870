@@ -15,7 +15,7 @@
 # static fields
 .field private static final IMS_CALL_PERMISSION:Ljava/lang/String; = "android.permission.ACCESS_IMS_CALL_SERVICE"
 
-.field private static final IMS_SERVICE:Ljava/lang/String; = "ims"
+.field private static final IMS_SERVICE:Ljava/lang/String; = "ims6"
 
 .field private static final LOG_TAG:Ljava/lang/String; = "GoogleImsService"
 
@@ -393,7 +393,7 @@
     iput-object v0, p0, Lcom/google/ims/GoogleImsService;->mSmsServiceModule:Lcom/sec/internal/ims/sms/SmsServiceModule;
 
     .line 126
-    const-string v0, "ims"
+    const-string v0, "ims6"
 
     invoke-static {v0}, Landroid/os/ServiceManager;->getService(Ljava/lang/String;)Landroid/os/IBinder;
 
