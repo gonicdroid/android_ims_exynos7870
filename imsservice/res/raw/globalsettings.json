@@ -165,7 +165,7 @@
   "nohitsetting": {
     "mnoname": "DEFAULT",
     "enable_gba": 0,
-    "ims_enabled": false,
+    "ims_enabled": true,
     "voice_domain_pref_eutran": 1,
     "support_vowifi": false,
     "ss_disconnect_xcap_pdn": false,
