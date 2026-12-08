@@ -117,9 +117,7 @@
     .locals 3
 
     .line 36
-    invoke-static {}, Landroid/os/Debug;->isProductShip()I
-
-    move-result v0
+    const/4 v0, 0x0
 
     .line 37
     .local v0, "response":I
