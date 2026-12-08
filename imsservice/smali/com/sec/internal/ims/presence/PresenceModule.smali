@@ -4424,7 +4424,7 @@
     :cond_7
     const-string/jumbo v11, "ro.ril.svlte1x"
 
-    invoke-static {v11, v4}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z
+    invoke-static {v11, v4}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
 
     move-result v11
 

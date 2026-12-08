@@ -160,7 +160,7 @@
     .line 142
     const-string/jumbo v9, "persist.sys.ims_test_mode"
 
-    invoke-static {v9, v6}, Landroid/os/SemSystemProperties;->getInt(Ljava/lang/String;I)I
+    invoke-static {v9, v6}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v9
 

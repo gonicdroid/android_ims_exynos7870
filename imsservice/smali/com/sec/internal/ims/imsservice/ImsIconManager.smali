@@ -681,7 +681,7 @@
     :cond_3
     const-string/jumbo v5, "ril.currentplmn"
 
-    invoke-static {v5}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v5}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 

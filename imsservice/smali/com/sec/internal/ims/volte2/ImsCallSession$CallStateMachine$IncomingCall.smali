@@ -520,7 +520,7 @@
     :pswitch_0
     const-string/jumbo v2, "service.camera.running"
 
-    invoke-static {v2, v10}, Landroid/os/SemSystemProperties;->getInt(Ljava/lang/String;I)I
+    invoke-static {v2, v10}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v2
 
@@ -528,7 +528,7 @@
     .local v2, "spCameraRun":I
     const-string/jumbo v3, "service.camera.rec.running"
 
-    invoke-static {v3, v10}, Landroid/os/SemSystemProperties;->getInt(Ljava/lang/String;I)I
+    invoke-static {v3, v10}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v3
 

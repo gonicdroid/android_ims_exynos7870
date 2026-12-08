@@ -36984,7 +36984,7 @@
     .line 6089
     const-string/jumbo v10, "ro.ril.ecclist"
 
-    invoke-static {v10}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v10}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v9
 
@@ -37026,7 +37026,7 @@
     .line 6095
     .local v10, "ecclistOnNet":Ljava/lang/String;
     :goto_2
-    invoke-static {v10, v12}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v10, v12}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v11
 
@@ -37074,7 +37074,7 @@
 
     .line 6101
     .local v2, "key":Ljava/lang/String;
-    invoke-static {v2}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v2}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v15
 

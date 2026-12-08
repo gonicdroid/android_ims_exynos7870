@@ -229,7 +229,7 @@
     .line 114
     const-string/jumbo v2, "ro.csc.sales_code"
 
-    invoke-static {v2, v0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v2, v0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -237,7 +237,7 @@
     .local v0, "omc_code":Ljava/lang/String;
     const-string/jumbo v2, "ro.csc.omcnw_code"
 
-    invoke-static {v2, v0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v2, v0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -3674,7 +3674,7 @@
 
     const-string v1, ""
 
-    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -4053,7 +4053,7 @@
     .line 449
     const-string/jumbo v7, "persist.sys.ims_test_mode"
 
-    invoke-static {v7, v5}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v7, v5}, Landroid/os/SystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 451
     iget-object v5, p0, Lcom/sec/internal/ims/imsservice/DeviceConfigManager;->mMno:Lcom/sec/internal/ims/util/Mno;
@@ -4864,7 +4864,7 @@
     :goto_0
     const-string v2, "net.tether.always"
 
-    invoke-static {v2, v1}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v1}, Landroid/os/SystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 
     goto :goto_1
 
@@ -5477,7 +5477,7 @@
     :cond_9
     const-string/jumbo v5, "persist.sys.ims_test_mode"
 
-    invoke-static {v5, v3}, Landroid/os/SemSystemProperties;->getInt(Ljava/lang/String;I)I
+    invoke-static {v5, v3}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v3
 

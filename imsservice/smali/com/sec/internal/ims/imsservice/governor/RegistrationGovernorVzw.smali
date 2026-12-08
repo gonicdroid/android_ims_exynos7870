@@ -665,7 +665,7 @@
     .local v0, "isSVLTEDevice":Z
     const-string/jumbo v1, "ro.ril.svlte1x"
 
-    invoke-static {v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -1577,7 +1577,7 @@
 
     const-string/jumbo v4, "persist.sys.ims_test_mode"
 
-    invoke-static {v4, v3}, Landroid/os/SemSystemProperties;->getInt(Ljava/lang/String;I)I
+    invoke-static {v4, v3}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v4
 
@@ -1624,7 +1624,7 @@
     .line 837
     const-string/jumbo v7, "ro.product.first_api_level"
 
-    invoke-static {v7, v3}, Landroid/os/SemSystemProperties;->getInt(Ljava/lang/String;I)I
+    invoke-static {v7, v3}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v7
 

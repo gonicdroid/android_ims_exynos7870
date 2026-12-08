@@ -570,7 +570,7 @@
 
     const-string/jumbo v3, "ro.csc.sales_code"
 
-    invoke-static {v3, v2}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3, v2}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
@@ -678,7 +678,7 @@
     .line 276
     iget-object v4, p0, Lcom/sec/internal/ims/imsservice/SimManager;->OMC_CODE:Ljava/lang/String;
 
-    invoke-static {v5, v4}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v5, v4}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
@@ -692,7 +692,7 @@
 
     const-string/jumbo v5, "ro.csc.omcnw_code2"
 
-    invoke-static {v5, v4}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v5, v4}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
@@ -704,7 +704,7 @@
     :cond_5
     iget-object v4, p0, Lcom/sec/internal/ims/imsservice/SimManager;->OMC_CODE:Ljava/lang/String;
 
-    invoke-static {v5, v4}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v5, v4}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
@@ -1641,7 +1641,7 @@
     .line 1899
     const-string/jumbo v0, "persist.radio.multisim.config"
 
-    invoke-static {v0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -2622,7 +2622,7 @@
 
     const-string/jumbo v1, "ro.csc.sales_code"
 
-    invoke-static {v1, v0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v1, v0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -2664,7 +2664,7 @@
     .line 2293
     const-string/jumbo v0, "ro.boot.hardware"
 
-    invoke-static {v0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -3901,7 +3901,7 @@
 
     .line 964
     :cond_9
-    invoke-static {v2, v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v2, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -3982,7 +3982,7 @@
 
     move-object/from16 v7, v27
 
-    invoke-static {v7, v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -3996,7 +3996,7 @@
 
     const-string/jumbo v2, "ro.csc.omcnw_code2"
 
-    invoke-static {v2, v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v2, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -4010,7 +4010,7 @@
 
     iget-object v1, v0, Lcom/sec/internal/ims/imsservice/SimManager;->OMC_CODE:Ljava/lang/String;
 
-    invoke-static {v7, v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -4531,7 +4531,7 @@
 
     move-result-object v11
 
-    invoke-static {v7, v11}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v7, v11}, Landroid/os/SystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 1058
     iget-object v7, v0, Lcom/sec/internal/ims/imsservice/SimManager;->mSimHistory:Lcom/sec/internal/ims/util/SimpleEventLog;
@@ -5931,7 +5931,7 @@
 
     .line 1272
     :cond_33
-    invoke-static {v2, v10}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v2, v10}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -6010,7 +6010,7 @@
     .line 1282
     iget-object v2, v0, Lcom/sec/internal/ims/imsservice/SimManager;->OMC_CODE:Ljava/lang/String;
 
-    invoke-static {v7, v2}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v2}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -6024,7 +6024,7 @@
 
     const-string/jumbo v4, "ro.csc.omcnw_code2"
 
-    invoke-static {v4, v2}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v4, v2}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -6036,7 +6036,7 @@
     :cond_36
     iget-object v2, v0, Lcom/sec/internal/ims/imsservice/SimManager;->OMC_CODE:Ljava/lang/String;
 
-    invoke-static {v7, v2}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v2}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -6138,7 +6138,7 @@
 
     move-result-object v4
 
-    invoke-static {v2, v4}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v4}, Landroid/os/SystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 1300
     iget-object v2, v0, Lcom/sec/internal/ims/imsservice/SimManager;->mMnoInfo:Landroid/content/ContentValues;
@@ -6374,7 +6374,7 @@
     .line 1323
     .end local v18    # "changed":Z
     .local v4, "changed":Z
-    invoke-static {v2, v10}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v2, v10}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -6492,7 +6492,7 @@
 
     iget-object v7, v0, Lcom/sec/internal/ims/imsservice/SimManager;->mSimMnoName:Ljava/lang/String;
 
-    invoke-static {v2, v7}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v7}, Landroid/os/SystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 1338
     iget-object v2, v0, Lcom/sec/internal/ims/imsservice/SimManager;->mMnoInfo:Landroid/content/ContentValues;
@@ -6602,7 +6602,7 @@
 
     .line 1208
     :cond_41
-    invoke-static {v2, v10}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v2, v10}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -6745,7 +6745,7 @@
 
     iget-object v7, v0, Lcom/sec/internal/ims/imsservice/SimManager;->mSimMnoName:Ljava/lang/String;
 
-    invoke-static {v4, v7}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v4, v7}, Landroid/os/SystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 1228
     iget-object v4, v0, Lcom/sec/internal/ims/imsservice/SimManager;->mMnoInfo:Landroid/content/ContentValues;
@@ -10780,7 +10780,7 @@
 
     const-string v3, ""
 
-    invoke-static {v2, v3}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v2, v3}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -11234,7 +11234,7 @@
 
     const-string v3, ""
 
-    invoke-static {v2, v3}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v2, v3}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 

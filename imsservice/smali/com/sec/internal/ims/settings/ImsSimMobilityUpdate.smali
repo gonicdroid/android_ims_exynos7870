@@ -905,7 +905,7 @@
 
     const-string/jumbo v6, "persist.ims.simmobility"
 
-    invoke-static {v6, v4}, Landroid/os/SemSystemProperties;->getInt(Ljava/lang/String;I)I
+    invoke-static {v6, v4}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v4
 

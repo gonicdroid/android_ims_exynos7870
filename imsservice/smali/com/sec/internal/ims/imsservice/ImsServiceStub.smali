@@ -1846,7 +1846,7 @@
 
     const-string/jumbo v2, "sys.boot_completed"
 
-    invoke-static {v2, v1}, Landroid/os/SemSystemProperties;->getInt(Ljava/lang/String;I)I
+    invoke-static {v2, v1}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v2
 
