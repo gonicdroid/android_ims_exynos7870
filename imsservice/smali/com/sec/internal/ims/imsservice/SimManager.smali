@@ -856,84 +856,11 @@
 .end method
 
 .method private checkOutBoundSIM()Z
-    .locals 4
+    .locals 1
 
-    .line 491
-    invoke-virtual {p0}, Lcom/sec/internal/ims/imsservice/SimManager;->hasNoSim()Z
+    const/4 v0, 0x0
 
-    move-result v0
-
-    const/4 v1, 0x0
-
-    const-string v2, "SimManager"
-
-    if-eqz v0, :cond_0
-
-    .line 492
-    const-string v0, "isOutboundSim, SIM not ready"
-
-    invoke-static {v2, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-
-    .line 493
-    return v1
-
-    .line 496
-    :cond_0
-    invoke-virtual {p0}, Lcom/sec/internal/ims/imsservice/SimManager;->getSimOperator()Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 497
-    .local v0, "operator":Ljava/lang/String;
-    invoke-virtual {p0}, Lcom/sec/internal/ims/imsservice/SimManager;->isLabSimCard()Z
-
-    move-result v3
-
-    if-nez v3, :cond_2
-
-    const-string v3, "45001"
-
-    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-nez v3, :cond_2
-
-    invoke-static {}, Lcom/sec/internal/ims/config/ImsUtil;->getGcfPref()Ljava/lang/Boolean;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result v3
-
-    if-eqz v3, :cond_1
-
-    goto :goto_0
-
-    .line 501
-    :cond_1
-    iget-object v1, p0, Lcom/sec/internal/ims/imsservice/SimManager;->mContext:Landroid/content/Context;
-
-    invoke-static {v1, p0}, Lcom/sec/internal/ims/util/CscParser;->getNetworkNames(Landroid/content/Context;Lcom/sec/internal/ims/imsservice/ISimManager;)Ljava/util/List;
-
-    move-result-object v1
-
-    invoke-static {v1}, Lcom/sec/internal/ims/config/ImsUtil;->isNullOrEmpty(Ljava/util/Collection;)Z
-
-    move-result v1
-
-    return v1
-
-    .line 498
-    :cond_2
-    :goto_0
-    const-string v3, "isOutboundSim, GCF mode, LabSim card/ Test Bed SIM inserted."
-
-    invoke-static {v2, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-
-    .line 499
-    return v1
+    return v0
 .end method
 
 .method private getISimDataValidity()I
