@@ -166,7 +166,7 @@
     "mnoname": "DEFAULT",
     "enable_gba": 0,
     "ims_enabled": true,
-    "voice_domain_pref_eutran": 1,
+    "voice_domain_pref_eutran": 3,
     "support_vowifi": false,
     "ss_disconnect_xcap_pdn": false,
     "show_regi_info_in_sec_settings": false,
