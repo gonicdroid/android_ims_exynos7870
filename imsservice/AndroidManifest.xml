@@ -264,6 +264,13 @@
     <uses-permission android:name="com.sec.ims.nsds.OPEN_WEBSHEET"/>
     <uses-permission android:name="com.samsung.android.mdec.provider.setting.CMC_ES_PERMISSION"/>
     <application android:allowBackup="true" android:allowClearUserData="false" android:defaultToDeviceProtectedStorage="true" android:directBootAware="true" android:extractNativeLibs="true" android:label="@string/app_name" android:largeHeap="true" android:name="com.sec.imsservice.ImsFrameworkApp" android:persistent="true" android:process="com.sec.imsservice" android:usesCleartextTraffic="true" android:usesNonSdkApi="true">
+        <service android:enabled="true" android:exported="true" android:name="com.google.ims.SecCompatImsService" android:permission="android.permission.BIND_IMS_SERVICE" android:singleUser="true">
+            <intent-filter>
+                <action android:name="android.telephony.ims.compat.ImsService"/>
+            </intent-filter>
+            <meta-data android:name="android.telephony.ims.MMTEL_FEATURE" android:value="true"/>
+            <meta-data android:name="android.telephony.ims.EMERGENCY_MMTEL_FEATURE" android:value="true"/>
+        </service>
         <service android:enabled="true" android:exported="true" android:name="com.sec.internal.ims.imsservice.ImsService" android:permission="com.sec.imsservice.PERMISSION" android:singleUser="true">
             <intent-filter>
                 <category android:name="com.sec.rcs.presence.category.ACTION"/>
