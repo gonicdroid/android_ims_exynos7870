@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.exynos7870.ims.overlay">
+    <overlay android:targetPackage="android" android:isStatic="true" android:priority="100"/>
+</manifest>
