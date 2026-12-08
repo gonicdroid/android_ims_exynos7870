@@ -311,53 +311,28 @@
 .end method
 
 .method public getLteImsVoiceAvail()I
-    .locals 4
+    .locals 2
 
-    .line 122
-    :try_start_0
-    const-class v0, Landroid/telephony/ServiceState;
+    iget-object v0, p0, Lcom/sec/internal/ims/util/os/ServiceStateWrapper;->mServiceState:Landroid/telephony/ServiceState;
 
-    const-string v1, "getLteImsVoiceAvail"
+    invoke-virtual {v0}, Landroid/telephony/ServiceState;->getRilDataRadioTechnology()I
 
-    const/4 v2, 0x0
+    move-result v0
 
-    new-array v3, v2, [Ljava/lang/Class;
+    const/16 v1, 0xe
 
-    invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    if-eq v0, v1, :cond_0
 
-    move-result-object v0
+    const/16 v1, 0x13
 
-    .line 123
-    .local v0, "method":Ljava/lang/reflect/Method;
-    iget-object v1, p0, Lcom/sec/internal/ims/util/os/ServiceStateWrapper;->mServiceState:Landroid/telephony/ServiceState;
+    if-ne v0, v1, :cond_1
 
-    new-array v2, v2, [Ljava/lang/Object;
+    :cond_0
+    sget v0, Lcom/sec/ims/extensions/ServiceStateExt;->LTE_IMS_VOICE_AVAIL_SUPPORT:I
 
-    invoke-static {v0, v1, v2}, Lcom/sec/ims/extensions/ReflectionUtils;->invoke2(Ljava/lang/reflect/Method;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    return v0
 
-    move-result-object v1
-
-    check-cast v1, Ljava/lang/Integer;
-
-    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
-
-    move-result v1
-    :try_end_0
-    .catch Ljava/lang/NoSuchMethodException; {:try_start_0 .. :try_end_0} :catch_0
-
-    return v1
-
-    .line 124
-    .end local v0    # "method":Ljava/lang/reflect/Method;
-    :catch_0
-    move-exception v0
-
-    .line 125
-    .local v0, "e":Ljava/lang/NoSuchMethodException;
-    invoke-virtual {v0}, Ljava/lang/NoSuchMethodException;->printStackTrace()V
-
-    .line 128
-    .end local v0    # "e":Ljava/lang/NoSuchMethodException;
+    :cond_1
     sget v0, Lcom/sec/ims/extensions/ServiceStateExt;->LTE_IMS_VOICE_AVAIL_UNKNOWN:I
 
     return v0
@@ -447,54 +422,13 @@
 .end method
 
 .method public getMobileDataRegState()I
-    .locals 4
+    .locals 1
 
-    .line 177
-    :try_start_0
-    const-class v0, Landroid/telephony/ServiceState;
+    iget-object v0, p0, Lcom/sec/internal/ims/util/os/ServiceStateWrapper;->mServiceState:Landroid/telephony/ServiceState;
 
-    const-string v1, "getMobileDataRegState"
+    invoke-virtual {v0}, Landroid/telephony/ServiceState;->getDataRegState()I
 
-    const/4 v2, 0x0
-
-    new-array v3, v2, [Ljava/lang/Class;
-
-    invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v0
-
-    .line 178
-    .local v0, "method":Ljava/lang/reflect/Method;
-    iget-object v1, p0, Lcom/sec/internal/ims/util/os/ServiceStateWrapper;->mServiceState:Landroid/telephony/ServiceState;
-
-    new-array v2, v2, [Ljava/lang/Object;
-
-    invoke-static {v0, v1, v2}, Lcom/sec/ims/extensions/ReflectionUtils;->invoke2(Ljava/lang/reflect/Method;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Ljava/lang/Integer;
-
-    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
-
-    move-result v1
-    :try_end_0
-    .catch Ljava/lang/NoSuchMethodException; {:try_start_0 .. :try_end_0} :catch_0
-
-    return v1
-
-    .line 179
-    .end local v0    # "method":Ljava/lang/reflect/Method;
-    :catch_0
-    move-exception v0
-
-    .line 180
-    .local v0, "e":Ljava/lang/NoSuchMethodException;
-    invoke-virtual {v0}, Ljava/lang/NoSuchMethodException;->printStackTrace()V
-
-    .line 183
-    .end local v0    # "e":Ljava/lang/NoSuchMethodException;
-    const/4 v0, 0x1
+    move-result v0
 
     return v0
 .end method
@@ -590,53 +524,14 @@
 .end method
 
 .method public getRilMobileDataRadioTechnology()I
-    .locals 4
+    .locals 1
 
-    .line 199
-    const/4 v0, 0x0
+    iget-object v0, p0, Lcom/sec/internal/ims/util/os/ServiceStateWrapper;->mServiceState:Landroid/telephony/ServiceState;
 
-    :try_start_0
-    const-class v1, Landroid/telephony/ServiceState;
-
-    const-string v2, "getRilMobileDataRadioTechnology"
-
-    new-array v3, v0, [Ljava/lang/Class;
-
-    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v1
-
-    .line 200
-    .local v1, "method":Ljava/lang/reflect/Method;
-    iget-object v2, p0, Lcom/sec/internal/ims/util/os/ServiceStateWrapper;->mServiceState:Landroid/telephony/ServiceState;
-
-    new-array v3, v0, [Ljava/lang/Object;
-
-    invoke-static {v1, v2, v3}, Lcom/sec/ims/extensions/ReflectionUtils;->invoke2(Ljava/lang/reflect/Method;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Ljava/lang/Integer;
-
-    invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
+    invoke-virtual {v0}, Landroid/telephony/ServiceState;->getRilDataRadioTechnology()I
 
     move-result v0
-    :try_end_0
-    .catch Ljava/lang/NoSuchMethodException; {:try_start_0 .. :try_end_0} :catch_0
 
-    return v0
-
-    .line 201
-    .end local v1    # "method":Ljava/lang/reflect/Method;
-    :catch_0
-    move-exception v1
-
-    .line 202
-    .local v1, "e":Ljava/lang/NoSuchMethodException;
-    invoke-virtual {v1}, Ljava/lang/NoSuchMethodException;->printStackTrace()V
-
-    .line 205
-    .end local v1    # "e":Ljava/lang/NoSuchMethodException;
     return v0
 .end method
 
@@ -975,53 +870,10 @@
 .end method
 
 .method public isPsOnlyReg()Z
-    .locals 4
+    .locals 1
 
-    .line 244
     const/4 v0, 0x0
 
-    :try_start_0
-    const-class v1, Landroid/telephony/ServiceState;
-
-    const-string v2, "isPsOnlyReg"
-
-    new-array v3, v0, [Ljava/lang/Class;
-
-    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v1
-
-    .line 245
-    .local v1, "method":Ljava/lang/reflect/Method;
-    iget-object v2, p0, Lcom/sec/internal/ims/util/os/ServiceStateWrapper;->mServiceState:Landroid/telephony/ServiceState;
-
-    new-array v3, v0, [Ljava/lang/Object;
-
-    invoke-static {v1, v2, v3}, Lcom/sec/ims/extensions/ReflectionUtils;->invoke2(Ljava/lang/reflect/Method;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Ljava/lang/Boolean;
-
-    invoke-virtual {v2}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result v0
-    :try_end_0
-    .catch Ljava/lang/NoSuchMethodException; {:try_start_0 .. :try_end_0} :catch_0
-
-    return v0
-
-    .line 246
-    .end local v1    # "method":Ljava/lang/reflect/Method;
-    :catch_0
-    move-exception v1
-
-    .line 247
-    .local v1, "e":Ljava/lang/NoSuchMethodException;
-    invoke-virtual {v1}, Ljava/lang/NoSuchMethodException;->printStackTrace()V
-
-    .line 250
-    .end local v1    # "e":Ljava/lang/NoSuchMethodException;
     return v0
 .end method
 
