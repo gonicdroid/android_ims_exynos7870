@@ -2730,64 +2730,11 @@
 .end method
 
 .method private sendHWParamToHQM(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
-    .locals 11
-    .param p1, "type"    # I
-    .param p2, "id"    # Ljava/lang/String;
-    .param p3, "feature"    # Ljava/lang/String;
-    .param p4, "hitType"    # Ljava/lang/String;
-    .param p5, "ver"    # Ljava/lang/String;
-    .param p6, "manufacture"    # Ljava/lang/String;
-    .param p7, "dev_custom_dataset"    # Ljava/lang/String;
-    .param p8, "custom_dataset"    # Ljava/lang/String;
-    .param p9, "pri_custom_dataset"    # Ljava/lang/String;
+    .locals 1
 
-    .line 860
-    sget-object v0, Lcom/sec/internal/ims/imsservice/ImsLogAgent;->mContext:Landroid/content/Context;
+    const/4 v0, 0x0
 
-    const-string v1, "HqmManagerService"
-
-    invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/os/SemHqmManager;
-
-    .line 861
-    .local v0, "hqm":Landroid/os/SemHqmManager;
-    if-nez v0, :cond_0
-
-    .line 862
-    const/4 v1, 0x0
-
-    return v1
-
-    .line 864
-    :cond_0
-    move-object v1, v0
-
-    move v2, p1
-
-    move-object v3, p2
-
-    move-object v4, p3
-
-    move-object v5, p4
-
-    move-object/from16 v6, p5
-
-    move-object/from16 v7, p6
-
-    move-object/from16 v8, p7
-
-    move-object/from16 v9, p8
-
-    move-object/from16 v10, p9
-
-    invoke-virtual/range {v1 .. v10}, Landroid/os/SemHqmManager;->sendHWParamToHQM(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
-
-    move-result v1
-
-    return v1
+    return v0
 .end method
 
 .method public static sendJanskyLoginReport()V

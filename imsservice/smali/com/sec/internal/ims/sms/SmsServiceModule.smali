@@ -10472,71 +10472,16 @@
 .end method
 
 .method public sendHWParamToHQM(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
-    .locals 12
-    .param p1, "type"    # I
-    .param p2, "id"    # Ljava/lang/String;
-    .param p3, "feature"    # Ljava/lang/String;
-    .param p4, "hitType"    # Ljava/lang/String;
-    .param p5, "ver"    # Ljava/lang/String;
-    .param p6, "manufacture"    # Ljava/lang/String;
-    .param p7, "dev_custom_dataset"    # Ljava/lang/String;
-    .param p8, "custom_dataset"    # Ljava/lang/String;
-    .param p9, "pri_custom_dataset"    # Ljava/lang/String;
+    .locals 1
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Landroid/os/RemoteException;
         }
     .end annotation
 
-    .line 2262
-    move-object v0, p0
+    const/4 v0, 0x0
 
-    iget-object v1, v0, Lcom/sec/internal/ims/sms/SmsServiceModule;->mContext:Landroid/content/Context;
-
-    const-string v2, "HqmManagerService"
-
-    invoke-virtual {v1, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Landroid/os/SemHqmManager;
-
-    .line 2263
-    .local v1, "hqm":Landroid/os/SemHqmManager;
-    if-nez v1, :cond_0
-
-    .line 2264
-    const/4 v2, 0x0
-
-    return v2
-
-    .line 2266
-    :cond_0
-    move-object v2, v1
-
-    move v3, p1
-
-    move-object v4, p2
-
-    move-object v5, p3
-
-    move-object/from16 v6, p4
-
-    move-object/from16 v7, p5
-
-    move-object/from16 v8, p6
-
-    move-object/from16 v9, p7
-
-    move-object/from16 v10, p8
-
-    move-object/from16 v11, p9
-
-    invoke-virtual/range {v2 .. v11}, Landroid/os/SemHqmManager;->sendHWParamToHQM(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
-
-    move-result v2
-
-    return v2
+    return v0
 .end method
 
 .method public sendSMSOverIMS(I[BLjava/lang/String;Ljava/lang/String;IZ)V
