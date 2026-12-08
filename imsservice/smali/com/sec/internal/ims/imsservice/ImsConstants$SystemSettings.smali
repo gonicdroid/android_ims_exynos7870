@@ -1083,6 +1083,13 @@
     .param p2, "phoneId"    # I
 
     .line 246
+    const/4 v0, -0x1
+
+    if-ne p1, v0, :cond_allow
+
+    return-void
+
+    :cond_allow
     sget v0, Lcom/sec/internal/ims/imsservice/ImsConstants$Phone;->SLOT_1:I
 
     const/4 v1, -0x1
