@@ -2,13 +2,16 @@ package com.google.ims;
 
 import android.app.PendingIntent;
 import android.content.Context;
+import android.net.Uri;
 import android.os.Binder;
 import android.os.IBinder;
 import android.os.Message;
 import android.os.RemoteException;
 import android.os.ServiceManager;
 import android.provider.Settings;
+import android.telephony.ServiceState;
 import android.telephony.ims.ImsCallProfile;
+import android.telephony.ims.ImsReasonInfo;
 import android.telephony.ims.compat.ImsService;
 import android.telephony.ims.compat.feature.ImsFeature;
 import android.telephony.ims.compat.feature.MMTelFeature;
@@ -26,6 +29,8 @@ import com.android.ims.internal.IImsMultiEndpoint;
 import com.android.ims.internal.IImsRegistrationListener;
 import com.android.ims.internal.IImsService;
 import com.android.ims.internal.IImsUt;
+
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * Standard AOSP compat ImsService bridge for Samsung's IImsService ("ims6")
@@ -59,6 +64,121 @@ public class SecCompatImsService extends ImsService {
         private final Context mContext;
         private final int mSlotId;
         private int mSessionId = ImsFeature.MMTEL;
+        private final CopyOnWriteArrayList<IImsRegistrationListener> mRegListeners =
+                new CopyOnWriteArrayList<>();
+        private volatile int mLastRegTech = -1;
+        private volatile Uri[] mLastAssocUris = null;
+        private volatile int[] mLastEnabledFeatures = null;
+        private volatile int[] mLastDisabledFeatures = null;
+
+        private static int toRilRadioTech(int tech) {
+            if (tech == 0) return ServiceState.RIL_RADIO_TECHNOLOGY_LTE;
+            if (tech == 1) return ServiceState.RIL_RADIO_TECHNOLOGY_IWLAN;
+            return tech;
+        }
+
+        private void addRegListenerIfAbsent(IImsRegistrationListener listener) {
+            if (listener == null) return;
+            IBinder binder = listener.asBinder();
+            for (IImsRegistrationListener existing : mRegListeners) {
+                if (existing.asBinder() == binder) return;
+            }
+            mRegListeners.add(listener);
+        }
+
+        private interface ListenerCallback {
+            void call(IImsRegistrationListener listener) throws RemoteException;
+        }
+
+        private void notifyRegListeners(ListenerCallback fn) {
+            for (IImsRegistrationListener l : mRegListeners) {
+                try {
+                    fn.call(l);
+                } catch (RemoteException e) {
+                    Log.w(TAG, "reg listener callback failed", e);
+                }
+            }
+        }
+
+        private final IImsRegistrationListener mFanoutListener =
+                new IImsRegistrationListener.Stub() {
+                    @Override
+                    public void registrationConnected() {
+                        mLastRegTech = ServiceState.RIL_RADIO_TECHNOLOGY_LTE;
+                        notifyRegListeners(IImsRegistrationListener::registrationConnected);
+                    }
+
+                    @Override
+                    public void registrationProgressing() {
+                        notifyRegListeners(IImsRegistrationListener::registrationProgressing);
+                    }
+
+                    @Override
+                    public void registrationConnectedWithRadioTech(int tech) {
+                        int rilTech = toRilRadioTech(tech);
+                        mLastRegTech = rilTech;
+                        Log.i(TAG, "registrationConnectedWithRadioTech raw=" + tech
+                                + " ril=" + rilTech + " listeners=" + mRegListeners.size());
+                        notifyRegListeners(l -> l.registrationConnectedWithRadioTech(rilTech));
+                    }
+
+                    @Override
+                    public void registrationProgressingWithRadioTech(int tech) {
+                        int rilTech = toRilRadioTech(tech);
+                        notifyRegListeners(l -> l.registrationProgressingWithRadioTech(rilTech));
+                    }
+
+                    @Override
+                    public void registrationDisconnected(ImsReasonInfo info) {
+                        mLastRegTech = -1;
+                        Log.i(TAG, "registrationDisconnected: " + info);
+                        notifyRegListeners(l -> l.registrationDisconnected(info));
+                    }
+
+                    @Override
+                    public void registrationResumed() {
+                        notifyRegListeners(IImsRegistrationListener::registrationResumed);
+                    }
+
+                    @Override
+                    public void registrationSuspended() {
+                        notifyRegListeners(IImsRegistrationListener::registrationSuspended);
+                    }
+
+                    @Override
+                    public void registrationServiceCapabilityChanged(int serviceClass, int event) {
+                        notifyRegListeners(
+                                l -> l.registrationServiceCapabilityChanged(serviceClass, event));
+                    }
+
+                    @Override
+                    public void registrationFeatureCapabilityChanged(
+                            int serviceClass, int[] enabled, int[] disabled) {
+                        mLastEnabledFeatures = enabled;
+                        mLastDisabledFeatures = disabled;
+                        Log.i(TAG, "registrationFeatureCapabilityChanged class=" + serviceClass
+                                + " listeners=" + mRegListeners.size());
+                        notifyRegListeners(l -> l.registrationFeatureCapabilityChanged(
+                                serviceClass, enabled, disabled));
+                    }
+
+                    @Override
+                    public void voiceMessageCountUpdate(int count) {
+                        notifyRegListeners(l -> l.voiceMessageCountUpdate(count));
+                    }
+
+                    @Override
+                    public void registrationAssociatedUriChanged(Uri[] uris) {
+                        mLastAssocUris = uris;
+                        notifyRegListeners(l -> l.registrationAssociatedUriChanged(uris));
+                    }
+
+                    @Override
+                    public void registrationChangeFailed(int targetAccessTech, ImsReasonInfo info) {
+                        int rilTech = toRilRadioTech(targetAccessTech);
+                        notifyRegListeners(l -> l.registrationChangeFailed(rilTech, info));
+                    }
+                };
 
         SecMMTelFeature(Context context, int slotId) {
             mContext = context.getApplicationContext();
@@ -100,8 +220,10 @@ public class SecCompatImsService extends ImsService {
 
         @Override
         public int startSession(PendingIntent incomingCallIntent, IImsRegistrationListener listener) {
+            addRegListenerIfAbsent(listener);
             int sid = callIms("startSession", 0,
-                    svc -> svc.open(mSlotId, ImsFeature.MMTEL, incomingCallIntent, listener));
+                    svc -> svc.open(mSlotId, ImsFeature.MMTEL, incomingCallIntent,
+                            mFanoutListener));
             if (sid > 0) {
                 mSessionId = sid;
             }
@@ -126,8 +248,25 @@ public class SecCompatImsService extends ImsService {
 
         @Override
         public void addRegistrationListener(IImsRegistrationListener listener) {
+            addRegListenerIfAbsent(listener);
+            if (listener != null) {
+                try {
+                    if (mLastRegTech >= 0) {
+                        listener.registrationConnectedWithRadioTech(mLastRegTech);
+                    }
+                    if (mLastAssocUris != null) {
+                        listener.registrationAssociatedUriChanged(mLastAssocUris);
+                    }
+                    if (mLastEnabledFeatures != null) {
+                        listener.registrationFeatureCapabilityChanged(
+                                ImsFeature.MMTEL, mLastEnabledFeatures, mLastDisabledFeatures);
+                    }
+                } catch (RemoteException e) {
+                    Log.w(TAG, "replay reg state failed", e);
+                }
+            }
             runIms("addRegistrationListener",
-                    svc -> svc.addRegistrationListener(mSlotId, ImsFeature.MMTEL, listener));
+                    svc -> svc.addRegistrationListener(mSlotId, ImsFeature.MMTEL, mFanoutListener));
         }
 
         @Override

@@ -23,7 +23,7 @@
 .method public constructor <init>()V
     .registers 1
 
-    .line 34
+    .line 39
     invoke-direct {p0}, Landroid/telephony/ims/compat/ImsService;-><init>()V
 
     return-void
@@ -34,7 +34,7 @@
 .method public onCreateEmergencyMMTelImsFeature(I)Landroid/telephony/ims/compat/feature/MMTelFeature;
     .registers 4
 
-    .line 46
+    .line 51
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -53,7 +53,7 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 47
+    .line 52
     new-instance v0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature;
 
     invoke-direct {v0, p0, p1}, Lcom/google/ims/SecCompatImsService$SecMMTelFeature;-><init>(Landroid/content/Context;I)V
@@ -64,7 +64,7 @@
 .method public onCreateMMTelImsFeature(I)Landroid/telephony/ims/compat/feature/MMTelFeature;
     .registers 4
 
-    .line 40
+    .line 45
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -83,7 +83,7 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 41
+    .line 46
     new-instance v0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature;
 
     invoke-direct {v0, p0, p1}, Lcom/google/ims/SecCompatImsService$SecMMTelFeature;-><init>(Landroid/content/Context;I)V
