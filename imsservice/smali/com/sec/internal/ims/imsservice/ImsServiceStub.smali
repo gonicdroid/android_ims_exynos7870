@@ -1942,7 +1942,7 @@
     .line 558
     :cond_5
     :try_start_0
-    sget v2, Landroid/os/Build$VERSION;->SEM_INT:I
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v3, 0xa9c
 
