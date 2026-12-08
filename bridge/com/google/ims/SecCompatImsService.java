@@ -10,13 +10,19 @@ import android.telephony.ims.ImsCallProfile;
 import android.telephony.ims.compat.ImsService;
 import android.telephony.ims.compat.feature.ImsFeature;
 import android.telephony.ims.compat.feature.MMTelFeature;
+import android.telephony.ims.stub.ImsEcbmImplBase;
+import android.telephony.ims.stub.ImsMultiEndpointImplBase;
+import android.telephony.ims.stub.ImsUtImplBase;
 import android.util.Log;
 
 import com.android.ims.internal.IImsCallSession;
 import com.android.ims.internal.IImsCallSessionListener;
 import com.android.ims.internal.IImsConfig;
+import com.android.ims.internal.IImsEcbm;
+import com.android.ims.internal.IImsMultiEndpoint;
 import com.android.ims.internal.IImsRegistrationListener;
 import com.android.ims.internal.IImsService;
+import com.android.ims.internal.IImsUt;
 
 /**
  * Standard AOSP compat ImsService bridge for Samsung's IImsService ("ims6")
@@ -139,6 +145,18 @@ public class SecCompatImsService extends ImsService {
         }
 
         @Override
+        public ImsUtImplBase getUtInterface() {
+            final IImsUt ut = callIms("getUtInterface", null,
+                    svc -> svc.getUtInterface(mSessionId));
+            return new ImsUtImplBase() {
+                @Override
+                public IImsUt getInterface() {
+                    return ut != null ? ut : super.getInterface();
+                }
+            };
+        }
+
+        @Override
         public IImsConfig getConfigInterface() {
             return callIms("getConfigInterface", null, svc -> svc.getConfigInterface(mSlotId));
         }
@@ -154,8 +172,32 @@ public class SecCompatImsService extends ImsService {
         }
 
         @Override
+        public ImsEcbmImplBase getEcbmInterface() {
+            final IImsEcbm ecbm = callIms("getEcbmInterface", null,
+                    svc -> svc.getEcbmInterface(mSessionId));
+            return new ImsEcbmImplBase() {
+                @Override
+                public IImsEcbm getImsEcbm() {
+                    return ecbm != null ? ecbm : super.getImsEcbm();
+                }
+            };
+        }
+
+        @Override
         public void setUiTTYMode(int uiTtyMode, Message onComplete) {
             runIms("setUiTTYMode", svc -> svc.setUiTTYMode(mSessionId, uiTtyMode, onComplete));
+        }
+
+        @Override
+        public ImsMultiEndpointImplBase getMultiEndpointInterface() {
+            final IImsMultiEndpoint mep = callIms("getMultiEndpointInterface", null,
+                    svc -> svc.getMultiEndpointInterface(mSessionId));
+            return new ImsMultiEndpointImplBase() {
+                @Override
+                public IImsMultiEndpoint getIImsMultiEndpoint() {
+                    return mep != null ? mep : super.getIImsMultiEndpoint();
+                }
+            };
         }
     }
 }
