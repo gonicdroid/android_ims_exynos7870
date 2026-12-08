@@ -1,11 +1,13 @@
 package com.google.ims;
 
 import android.app.PendingIntent;
+import android.content.Context;
 import android.os.Binder;
 import android.os.IBinder;
 import android.os.Message;
 import android.os.RemoteException;
 import android.os.ServiceManager;
+import android.provider.Settings;
 import android.telephony.ims.ImsCallProfile;
 import android.telephony.ims.compat.ImsService;
 import android.telephony.ims.compat.feature.ImsFeature;
@@ -15,6 +17,7 @@ import android.telephony.ims.stub.ImsMultiEndpointImplBase;
 import android.telephony.ims.stub.ImsUtImplBase;
 import android.util.Log;
 
+import com.android.ims.ImsConfigListener;
 import com.android.ims.internal.IImsCallSession;
 import com.android.ims.internal.IImsCallSessionListener;
 import com.android.ims.internal.IImsConfig;
@@ -35,13 +38,13 @@ public class SecCompatImsService extends ImsService {
     @Override
     public MMTelFeature onCreateMMTelImsFeature(int slotId) {
         Log.i(TAG, "onCreateMMTelImsFeature slot=" + slotId);
-        return new SecMMTelFeature(slotId);
+        return new SecMMTelFeature(this, slotId);
     }
 
     @Override
     public MMTelFeature onCreateEmergencyMMTelImsFeature(int slotId) {
         Log.i(TAG, "onCreateEmergencyMMTelImsFeature slot=" + slotId);
-        return new SecMMTelFeature(slotId);
+        return new SecMMTelFeature(this, slotId);
     }
 
     private interface RemoteCall<T> {
@@ -53,10 +56,12 @@ public class SecCompatImsService extends ImsService {
     }
 
     private static final class SecMMTelFeature extends MMTelFeature {
+        private final Context mContext;
         private final int mSlotId;
         private int mSessionId = ImsFeature.MMTEL;
 
-        SecMMTelFeature(int slotId) {
+        SecMMTelFeature(Context context, int slotId) {
+            mContext = context.getApplicationContext();
             mSlotId = slotId;
             setFeatureState(ImsFeature.STATE_READY);
         }
@@ -158,7 +163,116 @@ public class SecCompatImsService extends ImsService {
 
         @Override
         public IImsConfig getConfigInterface() {
-            return callIms("getConfigInterface", null, svc -> svc.getConfigInterface(mSlotId));
+            final IImsConfig base = callIms("getConfigInterface", null,
+                    svc -> svc.getConfigInterface(mSlotId));
+            if (base == null) {
+                return null;
+            }
+            return new IImsConfig.Stub() {
+                @Override
+                public int getProvisionedValue(int item) throws RemoteException {
+                    long token = Binder.clearCallingIdentity();
+                    try {
+                        return base.getProvisionedValue(item);
+                    } finally {
+                        Binder.restoreCallingIdentity(token);
+                    }
+                }
+
+                @Override
+                public String getProvisionedStringValue(int item) throws RemoteException {
+                    long token = Binder.clearCallingIdentity();
+                    try {
+                        return base.getProvisionedStringValue(item);
+                    } finally {
+                        Binder.restoreCallingIdentity(token);
+                    }
+                }
+
+                @Override
+                public int setProvisionedValue(int item, int value) throws RemoteException {
+                    long token = Binder.clearCallingIdentity();
+                    try {
+                        return base.setProvisionedValue(item, value);
+                    } finally {
+                        Binder.restoreCallingIdentity(token);
+                    }
+                }
+
+                @Override
+                public int setProvisionedStringValue(int item, String value)
+                        throws RemoteException {
+                    long token = Binder.clearCallingIdentity();
+                    try {
+                        return base.setProvisionedStringValue(item, value);
+                    } finally {
+                        Binder.restoreCallingIdentity(token);
+                    }
+                }
+
+                @Override
+                public void getFeatureValue(int feature, int network, ImsConfigListener listener)
+                        throws RemoteException {
+                    long token = Binder.clearCallingIdentity();
+                    try {
+                        base.getFeatureValue(feature, network, listener);
+                    } finally {
+                        Binder.restoreCallingIdentity(token);
+                    }
+                }
+
+                @Override
+                public void setFeatureValue(int feature, int network, int value,
+                        ImsConfigListener listener) throws RemoteException {
+                    long token = Binder.clearCallingIdentity();
+                    try {
+                        base.setFeatureValue(feature, network, value, listener);
+                        if (feature == 0) {
+                            String key = mSlotId == 0 ? "voicecall_type" : "voicecall_type2";
+                            int voiceType = (value == 1) ? 0 : 1;
+                            Settings.System.putInt(mContext.getContentResolver(), key, voiceType);
+                            Log.i(TAG, "setFeatureValue VoLTE slot=" + mSlotId
+                                    + " val=" + value + " -> voicecall_type=" + voiceType);
+                        }
+                    } finally {
+                        Binder.restoreCallingIdentity(token);
+                    }
+                    if (listener != null) {
+                        listener.onSetFeatureResponse(feature, network, value, 0);
+                    }
+                }
+
+                @Override
+                public boolean getVolteProvisioned() throws RemoteException {
+                    long token = Binder.clearCallingIdentity();
+                    try {
+                        return base.getVolteProvisioned();
+                    } finally {
+                        Binder.restoreCallingIdentity(token);
+                    }
+                }
+
+                @Override
+                public void getVideoQuality(ImsConfigListener listener) throws RemoteException {
+                    long token = Binder.clearCallingIdentity();
+                    try {
+                        base.getVideoQuality(listener);
+                    } finally {
+                        Binder.restoreCallingIdentity(token);
+                    }
+                }
+
+                @Override
+                public void setVideoQuality(int quality, ImsConfigListener listener)
+                        throws RemoteException {
+                    long token = Binder.clearCallingIdentity();
+                    try {
+                        base.setVideoQuality(quality, listener);
+                    } finally {
+                        Binder.restoreCallingIdentity(token);
+                    }
+                }
+            };
         }
 
         @Override

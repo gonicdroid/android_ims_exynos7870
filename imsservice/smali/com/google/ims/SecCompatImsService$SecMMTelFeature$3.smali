@@ -1,11 +1,11 @@
 .class Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;
-.super Landroid/telephony/ims/stub/ImsMultiEndpointImplBase;
+.super Landroid/telephony/ims/stub/ImsEcbmImplBase;
 .source "SecCompatImsService.java"
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/google/ims/SecCompatImsService$SecMMTelFeature;->getMultiEndpointInterface()Landroid/telephony/ims/stub/ImsMultiEndpointImplBase;
+    value = Lcom/google/ims/SecCompatImsService$SecMMTelFeature;->getEcbmInterface()Landroid/telephony/ims/stub/ImsEcbmImplBase;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,37 +17,37 @@
 # instance fields
 .field final synthetic this$0:Lcom/google/ims/SecCompatImsService$SecMMTelFeature;
 
-.field final synthetic val$mep:Lcom/android/ims/internal/IImsMultiEndpoint;
+.field final synthetic val$ecbm:Lcom/android/ims/internal/IImsEcbm;
 
 
 # direct methods
-.method constructor <init>(Lcom/google/ims/SecCompatImsService$SecMMTelFeature;Lcom/android/ims/internal/IImsMultiEndpoint;)V
+.method constructor <init>(Lcom/google/ims/SecCompatImsService$SecMMTelFeature;Lcom/android/ims/internal/IImsEcbm;)V
     .registers 3
 
-    .line 195
+    .line 292
     iput-object p1, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->this$0:Lcom/google/ims/SecCompatImsService$SecMMTelFeature;
 
-    iput-object p2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$mep:Lcom/android/ims/internal/IImsMultiEndpoint;
+    iput-object p2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$ecbm:Lcom/android/ims/internal/IImsEcbm;
 
-    invoke-direct {p0}, Landroid/telephony/ims/stub/ImsMultiEndpointImplBase;-><init>()V
+    invoke-direct {p0}, Landroid/telephony/ims/stub/ImsEcbmImplBase;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public getIImsMultiEndpoint()Lcom/android/ims/internal/IImsMultiEndpoint;
+.method public getImsEcbm()Lcom/android/ims/internal/IImsEcbm;
     .registers 2
 
-    .line 198
-    iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$mep:Lcom/android/ims/internal/IImsMultiEndpoint;
+    .line 295
+    iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$ecbm:Lcom/android/ims/internal/IImsEcbm;
 
     if-eqz v0, :cond_5
 
     goto :goto_9
 
     :cond_5
-    invoke-super {p0}, Landroid/telephony/ims/stub/ImsMultiEndpointImplBase;->getIImsMultiEndpoint()Lcom/android/ims/internal/IImsMultiEndpoint;
+    invoke-super {p0}, Landroid/telephony/ims/stub/ImsEcbmImplBase;->getImsEcbm()Lcom/android/ims/internal/IImsEcbm;
 
     move-result-object v0
 

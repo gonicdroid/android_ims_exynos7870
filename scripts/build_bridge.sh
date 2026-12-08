@@ -30,5 +30,7 @@ mkdir -p "$TMP_DIR/classes" "$TMP_DIR/dex"
   $(find "$TMP_DIR/classes" -name '*.class')
 
 baksmali d -o "$TMP_DIR/smali" "$TMP_DIR/dex/classes.dex"
+rm -f "$REPO_DIR/imsservice/smali/com/google/ims/SecCompatImsService"*.smali \
+      "$REPO_DIR/imsservice/smali/com/google/ims/-$\$Lambda\$SecCompatImsService"*.smali
 cp -r "$TMP_DIR/smali/com/google/ims/"* "$REPO_DIR/imsservice/smali/com/google/ims/"
 echo "[OK] Built SecCompatImsService smali into imsservice/smali/com/google/ims/"
