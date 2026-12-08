@@ -1,4 +1,3 @@
 add_service(system_app, sec_ims_service)
-add_service(system_app, radio_service)
 allow system_app imsd_socket:sock_file write;
 allow system_app imsd:unix_stream_socket connectto;
