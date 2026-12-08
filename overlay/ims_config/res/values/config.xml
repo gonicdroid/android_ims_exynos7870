@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="config_device_volte_available">true</bool>
-    <bool name="config_dynamic_bind_ims">true</bool>
+    <bool name="config_dynamic_bind_ims">false</bool>
     <string name="config_ims_package">com.sec.imsservice</string>
 </resources>
