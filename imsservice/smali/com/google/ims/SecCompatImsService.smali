@@ -6,7 +6,9 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lcom/google/ims/SecCompatImsService$SecMMTelFeature;
+        Lcom/google/ims/SecCompatImsService$SecMMTelFeature;,
+        Lcom/google/ims/SecCompatImsService$RemoteAction;,
+        Lcom/google/ims/SecCompatImsService$RemoteCall;
     }
 .end annotation
 
@@ -21,7 +23,7 @@
 .method public constructor <init>()V
     .registers 1
 
-    .line 24
+    .line 25
     invoke-direct {p0}, Landroid/telephony/ims/compat/ImsService;-><init>()V
 
     return-void
@@ -32,7 +34,7 @@
 .method public onCreateEmergencyMMTelImsFeature(I)Landroid/telephony/ims/compat/feature/MMTelFeature;
     .registers 4
 
-    .line 36
+    .line 37
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -51,7 +53,7 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 37
+    .line 38
     new-instance v0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature;
 
     invoke-direct {v0, p1}, Lcom/google/ims/SecCompatImsService$SecMMTelFeature;-><init>(I)V
@@ -62,7 +64,7 @@
 .method public onCreateMMTelImsFeature(I)Landroid/telephony/ims/compat/feature/MMTelFeature;
     .registers 4
 
-    .line 30
+    .line 31
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -81,7 +83,7 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 31
+    .line 32
     new-instance v0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature;
 
     invoke-direct {v0, p1}, Lcom/google/ims/SecCompatImsService$SecMMTelFeature;-><init>(I)V

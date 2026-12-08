@@ -1,6 +1,7 @@
 package com.google.ims;
 
 import android.app.PendingIntent;
+import android.os.Binder;
 import android.os.IBinder;
 import android.os.Message;
 import android.os.RemoteException;
@@ -37,8 +38,17 @@ public class SecCompatImsService extends ImsService {
         return new SecMMTelFeature(slotId);
     }
 
+    private interface RemoteCall<T> {
+        T run(IImsService svc) throws RemoteException;
+    }
+
+    private interface RemoteAction {
+        void run(IImsService svc) throws RemoteException;
+    }
+
     private static final class SecMMTelFeature extends MMTelFeature {
         private final int mSlotId;
+        private int mSessionId = ImsFeature.MMTEL;
 
         SecMMTelFeature(int slotId) {
             mSlotId = slotId;
@@ -50,144 +60,102 @@ public class SecCompatImsService extends ImsService {
             return b != null ? IImsService.Stub.asInterface(b) : null;
         }
 
+        private <T> T callIms(String op, T fallback, RemoteCall<T> fn) {
+            IImsService svc = getIms();
+            if (svc == null) return fallback;
+            long token = Binder.clearCallingIdentity();
+            try {
+                return fn.run(svc);
+            } catch (RemoteException e) {
+                Log.e(TAG, op + " failed", e);
+                return fallback;
+            } finally {
+                Binder.restoreCallingIdentity(token);
+            }
+        }
+
+        private void runIms(String op, RemoteAction fn) {
+            IImsService svc = getIms();
+            if (svc == null) return;
+            long token = Binder.clearCallingIdentity();
+            try {
+                fn.run(svc);
+            } catch (RemoteException e) {
+                Log.e(TAG, op + " failed", e);
+            } finally {
+                Binder.restoreCallingIdentity(token);
+            }
+        }
+
         @Override
         public int startSession(PendingIntent incomingCallIntent, IImsRegistrationListener listener) {
-            IImsService svc = getIms();
-            if (svc == null) return 0;
-            try {
-                return svc.open(mSlotId, ImsFeature.MMTEL, incomingCallIntent, listener);
-            } catch (RemoteException e) {
-                Log.e(TAG, "startSession failed", e);
-                return 0;
+            int sid = callIms("startSession", 0,
+                    svc -> svc.open(mSlotId, ImsFeature.MMTEL, incomingCallIntent, listener));
+            if (sid > 0) {
+                mSessionId = sid;
             }
+            return sid;
         }
 
         @Override
         public void endSession(int sessionId) {
-            IImsService svc = getIms();
-            if (svc == null) return;
-            try {
-                svc.close(sessionId);
-            } catch (RemoteException e) {
-                Log.e(TAG, "endSession failed", e);
-            }
+            runIms("endSession", svc -> svc.close(sessionId));
         }
 
         @Override
         public boolean isConnected(int callSessionType, int callType) {
-            IImsService svc = getIms();
-            if (svc == null) return false;
-            try {
-                return svc.isConnected(ImsFeature.MMTEL, callSessionType, callType);
-            } catch (RemoteException e) {
-                Log.e(TAG, "isConnected failed", e);
-                return false;
-            }
+            return callIms("isConnected", false,
+                    svc -> svc.isConnected(mSessionId, callSessionType, callType));
         }
 
         @Override
         public boolean isOpened() {
-            IImsService svc = getIms();
-            if (svc == null) return false;
-            try {
-                return svc.isOpened(ImsFeature.MMTEL);
-            } catch (RemoteException e) {
-                Log.e(TAG, "isOpened failed", e);
-                return false;
-            }
+            return callIms("isOpened", false, svc -> svc.isOpened(mSessionId));
         }
 
         @Override
         public void addRegistrationListener(IImsRegistrationListener listener) {
-            IImsService svc = getIms();
-            if (svc == null) return;
-            try {
-                svc.addRegistrationListener(mSlotId, ImsFeature.MMTEL, listener);
-            } catch (RemoteException e) {
-                Log.e(TAG, "addRegistrationListener failed", e);
-            }
+            runIms("addRegistrationListener",
+                    svc -> svc.addRegistrationListener(mSlotId, ImsFeature.MMTEL, listener));
         }
 
         @Override
         public ImsCallProfile createCallProfile(int sessionId, int callSessionType, int callType) {
-            IImsService svc = getIms();
-            if (svc == null) return null;
-            try {
-                return svc.createCallProfile(sessionId, callSessionType, callType);
-            } catch (RemoteException e) {
-                Log.e(TAG, "createCallProfile failed", e);
-                return null;
-            }
+            return callIms("createCallProfile", null,
+                    svc -> svc.createCallProfile(sessionId, callSessionType, callType));
         }
 
         @Override
         public IImsCallSession createCallSession(int sessionId, ImsCallProfile profile,
                 IImsCallSessionListener listener) {
-            IImsService svc = getIms();
-            if (svc == null) return null;
-            try {
-                return svc.createCallSession(sessionId, profile, listener);
-            } catch (RemoteException e) {
-                Log.e(TAG, "createCallSession failed", e);
-                return null;
-            }
+            return callIms("createCallSession", null,
+                    svc -> svc.createCallSession(sessionId, profile, listener));
         }
 
         @Override
         public IImsCallSession getPendingCallSession(int sessionId, String callId) {
-            IImsService svc = getIms();
-            if (svc == null) return null;
-            try {
-                return svc.getPendingCallSession(sessionId, callId);
-            } catch (RemoteException e) {
-                Log.e(TAG, "getPendingCallSession failed", e);
-                return null;
-            }
+            return callIms("getPendingCallSession", null,
+                    svc -> svc.getPendingCallSession(sessionId, callId));
         }
 
         @Override
         public IImsConfig getConfigInterface() {
-            IImsService svc = getIms();
-            if (svc == null) return null;
-            try {
-                return svc.getConfigInterface(mSlotId);
-            } catch (RemoteException e) {
-                Log.e(TAG, "getConfigInterface failed", e);
-                return null;
-            }
+            return callIms("getConfigInterface", null, svc -> svc.getConfigInterface(mSlotId));
         }
 
         @Override
         public void turnOnIms() {
-            IImsService svc = getIms();
-            if (svc == null) return;
-            try {
-                svc.turnOnIms(mSlotId);
-            } catch (RemoteException e) {
-                Log.e(TAG, "turnOnIms failed", e);
-            }
+            runIms("turnOnIms", svc -> svc.turnOnIms(mSlotId));
         }
 
         @Override
         public void turnOffIms() {
-            IImsService svc = getIms();
-            if (svc == null) return;
-            try {
-                svc.turnOffIms(mSlotId);
-            } catch (RemoteException e) {
-                Log.e(TAG, "turnOffIms failed", e);
-            }
+            runIms("turnOffIms", svc -> svc.turnOffIms(mSlotId));
         }
 
         @Override
         public void setUiTTYMode(int uiTtyMode, Message onComplete) {
-            IImsService svc = getIms();
-            if (svc == null) return;
-            try {
-                svc.setUiTTYMode(ImsFeature.MMTEL, uiTtyMode, onComplete);
-            } catch (RemoteException e) {
-                Log.e(TAG, "setUiTTYMode failed", e);
-            }
+            runIms("setUiTTYMode", svc -> svc.setUiTTYMode(mSessionId, uiTtyMode, onComplete));
         }
     }
 }
