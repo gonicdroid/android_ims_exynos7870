@@ -7159,7 +7159,7 @@
 
     if-ne v4, v5, :cond_4d
 
-    invoke-direct/range {p0 .. p0}, Lcom/sec/internal/ims/imsservice/SimManager;->isISimAppLoaded()Z
+    invoke-virtual/range {p0 .. p0}, Lcom/sec/internal/ims/imsservice/SimManager;->hasIsim()Z
 
     move-result v4
 
@@ -7199,7 +7199,7 @@
 
     move-result-object v4
 
-    const-wide/16 v7, 0x2710
+    const-wide/16 v7, 0x1388
 
     invoke-virtual {v0, v4, v7, v8}, Lcom/sec/internal/ims/imsservice/SimManager;->sendMessageDelayed(Landroid/os/Message;J)Z
 
