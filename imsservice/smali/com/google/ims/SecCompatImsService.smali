@@ -29,7 +29,7 @@
 .method static constructor <clinit>()V
     .registers 1
 
-    .line 50
+    .line 52
     const-string v0, "content://telephony/carriers"
 
     invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
@@ -44,7 +44,7 @@
 .method public constructor <init>()V
     .registers 1
 
-    .line 47
+    .line 49
     invoke-direct {p0}, Landroid/telephony/ims/compat/ImsService;-><init>()V
 
     return-void
@@ -53,7 +53,7 @@
 .method static ensureImsApnAsync(Landroid/content/Context;I)V
     .registers 5
 
-    .line 79
+    .line 81
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$3GzqJol8aAR3fE6uf7TGD8JfCg4;
@@ -78,7 +78,7 @@
 
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 80
+    .line 82
     return-void
 .end method
 
@@ -89,7 +89,7 @@
 
     monitor-enter v0
 
-    .line 83
+    .line 85
     :try_start_3
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
@@ -97,7 +97,7 @@
     :try_end_7
     .catchall {:try_start_3 .. :try_end_7} :catchall_111
 
-    .line 85
+    .line 87
     :try_start_7
     const-class v3, Landroid/telephony/TelephonyManager;
 
@@ -109,28 +109,28 @@
     :try_end_f
     .catchall {:try_start_7 .. :try_end_f} :catchall_ef
 
-    .line 86
+    .line 88
     if-nez v3, :cond_16
 
-    .line 119
+    .line 121
     :try_start_11
     invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
     :try_end_14
     .catchall {:try_start_11 .. :try_end_14} :catchall_111
 
-    .line 86
+    .line 88
     monitor-exit v0
 
     return-void
 
-    .line 87
+    .line 89
     :cond_16
     :try_start_16
     invoke-static {p1}, Landroid/telephony/SubscriptionManager;->getSubId(I)[I
 
     move-result-object v4
 
-    .line 88
+    .line 90
     const/4 v5, 0x0
 
     if-eqz v4, :cond_2e
@@ -141,27 +141,27 @@
 
     aget v6, v4, v5
 
-    .line 89
+    .line 91
     invoke-static {v6}, Landroid/telephony/SubscriptionManager;->isValidSubscriptionId(I)Z
 
     move-result v6
 
     if-eqz v6, :cond_2e
 
-    .line 90
+    .line 92
     aget v4, v4, v5
 
     invoke-virtual {v3, v4}, Landroid/telephony/TelephonyManager;->createForSubscriptionId(I)Landroid/telephony/TelephonyManager;
 
     move-result-object v3
 
-    .line 92
+    .line 94
     :cond_2e
     invoke-virtual {v3}, Landroid/telephony/TelephonyManager;->getSimOperator()Ljava/lang/String;
 
     move-result-object v3
 
-    .line 93
+    .line 95
     if-eqz v3, :cond_ea
 
     invoke-virtual {v3}, Ljava/lang/String;->length()I
@@ -174,13 +174,13 @@
 
     goto/16 :goto_ea
 
-    .line 96
+    .line 98
     :cond_3d
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object p0
 
-    .line 97
+    .line 99
     sget-object v8, Lcom/google/ims/SecCompatImsService;->CARRIERS_URI:Landroid/net/Uri;
 
     const-string v4, "_id"
@@ -213,7 +213,7 @@
     :try_end_5b
     .catchall {:try_start_16 .. :try_end_5b} :catchall_ef
 
-    .line 99
+    .line 101
     if-eqz v4, :cond_77
 
     :try_start_5d
@@ -225,24 +225,24 @@
 
     if-lez v7, :cond_77
 
-    .line 102
+    .line 104
     :try_start_63
     invoke-interface {v4}, Landroid/database/Cursor;->close()V
     :try_end_66
     .catchall {:try_start_63 .. :try_end_66} :catchall_ef
 
-    .line 119
+    .line 121
     :try_start_66
     invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
     :try_end_69
     .catchall {:try_start_66 .. :try_end_69} :catchall_111
 
-    .line 100
+    .line 102
     monitor-exit v0
 
     return-void
 
-    .line 97
+    .line 99
     :catchall_6b
     move-exception p0
 
@@ -251,7 +251,7 @@
     :try_end_6d
     .catchall {:try_start_6c .. :try_end_6d} :catchall_6d
 
-    .line 102
+    .line 104
     :catchall_6d
     move-exception v3
 
@@ -276,25 +276,25 @@
 
     invoke-interface {v4}, Landroid/database/Cursor;->close()V
 
-    .line 103
+    .line 105
     :cond_7c
     new-instance v4, Landroid/content/ContentValues;
 
     invoke-direct {v4}, Landroid/content/ContentValues;-><init>()V
 
-    .line 104
+    .line 106
     const-string v7, "name"
 
     const-string v8, "IMS"
 
     invoke-virtual {v4, v7, v8}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 105
+    .line 107
     const-string v7, "numeric"
 
     invoke-virtual {v4, v7, v3}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 106
+    .line 108
     const-string v7, "mcc"
 
     const/4 v8, 0x3
@@ -305,7 +305,7 @@
 
     invoke-virtual {v4, v7, v5}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 107
+    .line 109
     const-string v5, "mnc"
 
     invoke-virtual {v3, v8}, Ljava/lang/String;->substring(I)Ljava/lang/String;
@@ -314,35 +314,35 @@
 
     invoke-virtual {v4, v5, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 108
+    .line 110
     const-string v5, "apn"
 
     const-string v7, "ims"
 
     invoke-virtual {v4, v5, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 109
+    .line 111
     const-string v5, "type"
 
     const-string v7, "ims"
 
     invoke-virtual {v4, v5, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 110
+    .line 112
     const-string v5, "protocol"
 
     const-string v7, "IPV4V6"
 
     invoke-virtual {v4, v5, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 111
+    .line 113
     const-string v5, "roaming_protocol"
 
     const-string v7, "IPV4V6"
 
     invoke-virtual {v4, v5, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 112
+    .line 114
     const-string v5, "carrier_enabled"
 
     invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -351,7 +351,7 @@
 
     invoke-virtual {v4, v5, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    .line 113
+    .line 115
     const-string v5, "current"
 
     invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -360,12 +360,12 @@
 
     invoke-virtual {v4, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    .line 114
+    .line 116
     sget-object v5, Lcom/google/ims/SecCompatImsService;->CARRIERS_URI:Landroid/net/Uri;
 
     invoke-virtual {p0, v5, v4}, Landroid/content/ContentResolver;->insert(Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;
 
-    .line 115
+    .line 117
     const-string p0, "SecCompatImsService"
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -388,7 +388,7 @@
 
     goto :goto_106
 
-    .line 119
+    .line 121
     :cond_ea
     :goto_ea
     :try_start_ea
@@ -396,16 +396,16 @@
     :try_end_ed
     .catchall {:try_start_ea .. :try_end_ed} :catchall_111
 
-    .line 94
+    .line 96
     monitor-exit v0
 
     return-void
 
-    .line 116
+    .line 118
     :catchall_ef
     move-exception p0
 
-    .line 117
+    .line 119
     :try_start_f0
     const-string v3, "SecCompatImsService"
 
@@ -427,22 +427,22 @@
     :try_end_106
     .catchall {:try_start_f0 .. :try_end_106} :catchall_10c
 
-    .line 119
+    .line 121
     :goto_106
     :try_start_106
     invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
     :try_end_109
     .catchall {:try_start_106 .. :try_end_109} :catchall_111
 
-    .line 120
+    .line 122
     nop
 
-    .line 121
+    .line 123
     monitor-exit v0
 
     return-void
 
-    .line 119
+    .line 121
     :catchall_10c
     move-exception p0
 
@@ -453,7 +453,7 @@
     :try_end_111
     .catchall {:try_start_10d .. :try_end_111} :catchall_111
 
-    .line 82
+    .line 84
     :catchall_111
     move-exception p0
 
@@ -465,7 +465,7 @@
 .method static synthetic lambda$ensureImsApnAsync$0(Landroid/content/Context;I)V
     .registers 2
 
-    .line 79
+    .line 81
     invoke-static {p0, p1}, Lcom/google/ims/SecCompatImsService;->ensureImsApnForSlot(Landroid/content/Context;I)V
 
     return-void
@@ -476,36 +476,36 @@
 .method public onCreate()V
     .registers 3
 
-    .line 55
+    .line 57
     invoke-super {p0}, Landroid/telephony/ims/compat/ImsService;->onCreate()V
 
-    .line 56
+    .line 58
     new-instance v0, Landroid/content/IntentFilter;
 
     const-string v1, "android.intent.action.SIM_STATE_CHANGED"
 
     invoke-direct {v0, v1}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
 
-    .line 57
+    .line 59
     new-instance v1, Lcom/google/ims/SecCompatImsService$1;
 
     invoke-direct {v1, p0}, Lcom/google/ims/SecCompatImsService$1;-><init>(Lcom/google/ims/SecCompatImsService;)V
 
     iput-object v1, p0, Lcom/google/ims/SecCompatImsService;->mSimReceiver:Landroid/content/BroadcastReceiver;
 
-    .line 66
+    .line 68
     iget-object v1, p0, Lcom/google/ims/SecCompatImsService;->mSimReceiver:Landroid/content/BroadcastReceiver;
 
     invoke-virtual {p0, v1, v0}, Lcom/google/ims/SecCompatImsService;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
 
-    .line 67
+    .line 69
     return-void
 .end method
 
 .method public onCreateEmergencyMMTelImsFeature(I)Landroid/telephony/ims/compat/feature/MMTelFeature;
     .registers 4
 
-    .line 131
+    .line 133
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -524,7 +524,7 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 132
+    .line 134
     new-instance v0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature;
 
     invoke-direct {v0, p0, p1}, Lcom/google/ims/SecCompatImsService$SecMMTelFeature;-><init>(Landroid/content/Context;I)V
@@ -535,7 +535,7 @@
 .method public onCreateMMTelImsFeature(I)Landroid/telephony/ims/compat/feature/MMTelFeature;
     .registers 4
 
-    .line 125
+    .line 127
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -554,7 +554,7 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 126
+    .line 128
     new-instance v0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature;
 
     invoke-direct {v0, p0, p1}, Lcom/google/ims/SecCompatImsService$SecMMTelFeature;-><init>(Landroid/content/Context;I)V
@@ -565,23 +565,23 @@
 .method public onDestroy()V
     .registers 2
 
-    .line 71
+    .line 73
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService;->mSimReceiver:Landroid/content/BroadcastReceiver;
 
     if-eqz v0, :cond_a
 
-    .line 72
+    .line 74
     invoke-virtual {p0, v0}, Lcom/google/ims/SecCompatImsService;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
 
-    .line 73
+    .line 75
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/google/ims/SecCompatImsService;->mSimReceiver:Landroid/content/BroadcastReceiver;
 
-    .line 75
+    .line 77
     :cond_a
     invoke-super {p0}, Landroid/telephony/ims/compat/ImsService;->onDestroy()V
 
-    .line 76
+    .line 78
     return-void
 .end method

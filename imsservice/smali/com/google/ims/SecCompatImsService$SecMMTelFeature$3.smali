@@ -1,11 +1,11 @@
 .class Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;
-.super Lcom/android/ims/internal/IImsConfig$Stub;
+.super Landroid/telephony/ims/stub/ImsUtImplBase;
 .source "SecCompatImsService.java"
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/google/ims/SecCompatImsService$SecMMTelFeature;->getConfigInterface()Lcom/android/ims/internal/IImsConfig;
+    value = Lcom/google/ims/SecCompatImsService$SecMMTelFeature;->getUtInterface()Landroid/telephony/ims/stub/ImsUtImplBase;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,458 +17,40 @@
 # instance fields
 .field final synthetic this$0:Lcom/google/ims/SecCompatImsService$SecMMTelFeature;
 
-.field final synthetic val$base:Lcom/android/ims/internal/IImsConfig;
+.field final synthetic val$ut:Lcom/android/ims/internal/IImsUt;
 
 
 # direct methods
-.method constructor <init>(Lcom/google/ims/SecCompatImsService$SecMMTelFeature;Lcom/android/ims/internal/IImsConfig;)V
+.method constructor <init>(Lcom/google/ims/SecCompatImsService$SecMMTelFeature;Lcom/android/ims/internal/IImsUt;)V
     .registers 3
 
-    .line 392
+    .line 578
     iput-object p1, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->this$0:Lcom/google/ims/SecCompatImsService$SecMMTelFeature;
 
-    iput-object p2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
+    iput-object p2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$ut:Lcom/android/ims/internal/IImsUt;
 
-    invoke-direct {p0}, Lcom/android/ims/internal/IImsConfig$Stub;-><init>()V
+    invoke-direct {p0}, Landroid/telephony/ims/stub/ImsUtImplBase;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public getFeatureValue(IILcom/android/ims/ImsConfigListener;)V
-    .registers 7
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Landroid/os/RemoteException;
-        }
-    .end annotation
+.method public getInterface()Lcom/android/ims/internal/IImsUt;
+    .registers 2
 
-    .line 437
-    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
+    .line 581
+    iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$ut:Lcom/android/ims/internal/IImsUt;
 
-    move-result-wide v0
+    if-eqz v0, :cond_5
 
-    .line 439
-    :try_start_4
-    iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
+    goto :goto_9
 
-    invoke-interface {v2, p1, p2, p3}, Lcom/android/ims/internal/IImsConfig;->getFeatureValue(IILcom/android/ims/ImsConfigListener;)V
-    :try_end_9
-    .catchall {:try_start_4 .. :try_end_9} :catchall_e
+    :cond_5
+    invoke-super {p0}, Landroid/telephony/ims/stub/ImsUtImplBase;->getInterface()Lcom/android/ims/internal/IImsUt;
 
-    .line 441
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
+    move-result-object v0
 
-    .line 442
-    nop
-
-    .line 443
-    return-void
-
-    .line 441
-    :catchall_e
-    move-exception p1
-
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    throw p1
-.end method
-
-.method public getProvisionedStringValue(I)Ljava/lang/String;
-    .registers 5
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Landroid/os/RemoteException;
-        }
-    .end annotation
-
-    .line 405
-    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
-
-    move-result-wide v0
-
-    .line 407
-    :try_start_4
-    iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
-
-    invoke-interface {v2, p1}, Lcom/android/ims/internal/IImsConfig;->getProvisionedStringValue(I)Ljava/lang/String;
-
-    move-result-object p1
-    :try_end_a
-    .catchall {:try_start_4 .. :try_end_a} :catchall_e
-
-    .line 409
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    .line 407
-    return-object p1
-
-    .line 409
-    :catchall_e
-    move-exception p1
-
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    throw p1
-.end method
-
-.method public getProvisionedValue(I)I
-    .registers 5
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Landroid/os/RemoteException;
-        }
-    .end annotation
-
-    .line 395
-    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
-
-    move-result-wide v0
-
-    .line 397
-    :try_start_4
-    iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
-
-    invoke-interface {v2, p1}, Lcom/android/ims/internal/IImsConfig;->getProvisionedValue(I)I
-
-    move-result p1
-    :try_end_a
-    .catchall {:try_start_4 .. :try_end_a} :catchall_e
-
-    .line 399
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    .line 397
-    return p1
-
-    .line 399
-    :catchall_e
-    move-exception p1
-
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    throw p1
-.end method
-
-.method public getVideoQuality(Lcom/android/ims/ImsConfigListener;)V
-    .registers 5
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Landroid/os/RemoteException;
-        }
-    .end annotation
-
-    .line 478
-    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
-
-    move-result-wide v0
-
-    .line 480
-    :try_start_4
-    iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
-
-    invoke-interface {v2, p1}, Lcom/android/ims/internal/IImsConfig;->getVideoQuality(Lcom/android/ims/ImsConfigListener;)V
-    :try_end_9
-    .catchall {:try_start_4 .. :try_end_9} :catchall_e
-
-    .line 482
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    .line 483
-    nop
-
-    .line 484
-    return-void
-
-    .line 482
-    :catchall_e
-    move-exception p1
-
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    throw p1
-.end method
-
-.method public getVolteProvisioned()Z
-    .registers 4
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Landroid/os/RemoteException;
-        }
-    .end annotation
-
-    .line 468
-    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
-
-    move-result-wide v0
-
-    .line 470
-    :try_start_4
-    iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
-
-    invoke-interface {v2}, Lcom/android/ims/internal/IImsConfig;->getVolteProvisioned()Z
-
-    move-result v2
-    :try_end_a
-    .catchall {:try_start_4 .. :try_end_a} :catchall_e
-
-    .line 472
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    .line 470
-    return v2
-
-    .line 472
-    :catchall_e
-    move-exception v2
-
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    throw v2
-.end method
-
-.method public setFeatureValue(IIILcom/android/ims/ImsConfigListener;)V
-    .registers 12
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Landroid/os/RemoteException;
-        }
-    .end annotation
-
-    .line 448
-    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
-
-    move-result-wide v0
-
-    .line 450
-    :try_start_4
-    iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
-
-    invoke-interface {v2, p1, p2, p3, p4}, Lcom/android/ims/internal/IImsConfig;->setFeatureValue(IIILcom/android/ims/ImsConfigListener;)V
-
-    .line 451
-    const/4 v2, 0x0
-
-    if-nez p1, :cond_56
-
-    .line 452
-    iget-object v3, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->this$0:Lcom/google/ims/SecCompatImsService$SecMMTelFeature;
-
-    # getter for: Lcom/google/ims/SecCompatImsService$SecMMTelFeature;->mSlotId:I
-    invoke-static {v3}, Lcom/google/ims/SecCompatImsService$SecMMTelFeature;->access$700(Lcom/google/ims/SecCompatImsService$SecMMTelFeature;)I
-
-    move-result v3
-
-    if-nez v3, :cond_17
-
-    const-string v3, "voicecall_type"
-
-    goto :goto_19
-
-    :cond_17
-    const-string v3, "voicecall_type2"
-
-    .line 453
-    :goto_19
-    const/4 v4, 0x1
-
-    if-ne p3, v4, :cond_1d
-
-    move v4, v2
-
-    .line 454
-    :cond_1d
-    iget-object v5, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->this$0:Lcom/google/ims/SecCompatImsService$SecMMTelFeature;
-
-    # getter for: Lcom/google/ims/SecCompatImsService$SecMMTelFeature;->mContext:Landroid/content/Context;
-    invoke-static {v5}, Lcom/google/ims/SecCompatImsService$SecMMTelFeature;->access$800(Lcom/google/ims/SecCompatImsService$SecMMTelFeature;)Landroid/content/Context;
-
-    move-result-object v5
-
-    invoke-virtual {v5}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-
-    move-result-object v5
-
-    invoke-static {v5, v3, v4}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-
-    .line 455
-    const-string v3, "SecCompatImsService"
-
-    new-instance v5, Ljava/lang/StringBuilder;
-
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v6, "setFeatureValue VoLTE slot="
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object v6, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->this$0:Lcom/google/ims/SecCompatImsService$SecMMTelFeature;
-
-    # getter for: Lcom/google/ims/SecCompatImsService$SecMMTelFeature;->mSlotId:I
-    invoke-static {v6}, Lcom/google/ims/SecCompatImsService$SecMMTelFeature;->access$700(Lcom/google/ims/SecCompatImsService$SecMMTelFeature;)I
-
-    move-result v6
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v6, " val="
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v6, " -> voicecall_type="
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-static {v3, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_56
-    .catchall {:try_start_4 .. :try_end_56} :catchall_60
-
-    .line 459
-    :cond_56
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    .line 460
-    nop
-
-    .line 461
-    if-eqz p4, :cond_5f
-
-    .line 462
-    invoke-interface {p4, p1, p2, p3, v2}, Lcom/android/ims/ImsConfigListener;->onSetFeatureResponse(IIII)V
-
-    .line 464
-    :cond_5f
-    return-void
-
-    .line 459
-    :catchall_60
-    move-exception p1
-
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    throw p1
-.end method
-
-.method public setProvisionedStringValue(ILjava/lang/String;)I
-    .registers 6
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Landroid/os/RemoteException;
-        }
-    .end annotation
-
-    .line 426
-    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
-
-    move-result-wide v0
-
-    .line 428
-    :try_start_4
-    iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
-
-    invoke-interface {v2, p1, p2}, Lcom/android/ims/internal/IImsConfig;->setProvisionedStringValue(ILjava/lang/String;)I
-
-    move-result p1
-    :try_end_a
-    .catchall {:try_start_4 .. :try_end_a} :catchall_e
-
-    .line 430
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    .line 428
-    return p1
-
-    .line 430
-    :catchall_e
-    move-exception p1
-
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    throw p1
-.end method
-
-.method public setProvisionedValue(II)I
-    .registers 6
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Landroid/os/RemoteException;
-        }
-    .end annotation
-
-    .line 415
-    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
-
-    move-result-wide v0
-
-    .line 417
-    :try_start_4
-    iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
-
-    invoke-interface {v2, p1, p2}, Lcom/android/ims/internal/IImsConfig;->setProvisionedValue(II)I
-
-    move-result p1
-    :try_end_a
-    .catchall {:try_start_4 .. :try_end_a} :catchall_e
-
-    .line 419
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    .line 417
-    return p1
-
-    .line 419
-    :catchall_e
-    move-exception p1
-
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    throw p1
-.end method
-
-.method public setVideoQuality(ILcom/android/ims/ImsConfigListener;)V
-    .registers 6
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Landroid/os/RemoteException;
-        }
-    .end annotation
-
-    .line 489
-    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
-
-    move-result-wide v0
-
-    .line 491
-    :try_start_4
-    iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMMTelFeature$3;->val$base:Lcom/android/ims/internal/IImsConfig;
-
-    invoke-interface {v2, p1, p2}, Lcom/android/ims/internal/IImsConfig;->setVideoQuality(ILcom/android/ims/ImsConfigListener;)V
-    :try_end_9
-    .catchall {:try_start_4 .. :try_end_9} :catchall_e
-
-    .line 493
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    .line 494
-    nop
-
-    .line 495
-    return-void
-
-    .line 493
-    :catchall_e
-    move-exception p1
-
-    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    throw p1
+    :goto_9
+    return-object v0
 .end method

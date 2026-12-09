@@ -20,6 +20,7 @@ import android.telephony.SubscriptionManager;
 import android.telephony.TelephonyManager;
 import android.telephony.ims.ImsCallProfile;
 import android.telephony.ims.ImsReasonInfo;
+import android.telephony.ims.ImsStreamMediaProfile;
 import android.telephony.ims.compat.ImsService;
 import android.telephony.ims.compat.feature.ImsFeature;
 import android.telephony.ims.compat.feature.MMTelFeature;
@@ -37,6 +38,7 @@ import com.android.ims.internal.IImsMultiEndpoint;
 import com.android.ims.internal.IImsRegistrationListener;
 import com.android.ims.internal.IImsService;
 import com.android.ims.internal.IImsUt;
+import com.android.ims.internal.IImsVideoCallProvider;
 
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -357,17 +359,216 @@ public class SecCompatImsService extends ImsService {
                     svc -> svc.createCallProfile(sessionId, callSessionType, callType));
         }
 
+        private interface SessionCall<T> {
+            T run() throws RemoteException;
+        }
+
+        private interface SessionAction {
+            void run() throws RemoteException;
+        }
+
+        private static <T> T withClearedIdentity(SessionCall<T> fn) throws RemoteException {
+            long token = Binder.clearCallingIdentity();
+            try {
+                return fn.run();
+            } finally {
+                Binder.restoreCallingIdentity(token);
+            }
+        }
+
+        private static void runWithClearedIdentity(SessionAction fn) throws RemoteException {
+            long token = Binder.clearCallingIdentity();
+            try {
+                fn.run();
+            } finally {
+                Binder.restoreCallingIdentity(token);
+            }
+        }
+
+        private static IImsCallSession wrapCallSession(final IImsCallSession base) {
+            if (base == null) {
+                return null;
+            }
+            return new IImsCallSession.Stub() {
+                @Override
+                public void close() throws RemoteException {
+                    runWithClearedIdentity(base::close);
+                }
+
+                @Override
+                public String getCallId() throws RemoteException {
+                    return withClearedIdentity(base::getCallId);
+                }
+
+                @Override
+                public ImsCallProfile getCallProfile() throws RemoteException {
+                    return withClearedIdentity(base::getCallProfile);
+                }
+
+                @Override
+                public ImsCallProfile getLocalCallProfile() throws RemoteException {
+                    return withClearedIdentity(base::getLocalCallProfile);
+                }
+
+                @Override
+                public ImsCallProfile getRemoteCallProfile() throws RemoteException {
+                    return withClearedIdentity(base::getRemoteCallProfile);
+                }
+
+                @Override
+                public String getProperty(String name) throws RemoteException {
+                    return withClearedIdentity(() -> base.getProperty(name));
+                }
+
+                @Override
+                public int getState() throws RemoteException {
+                    return withClearedIdentity(base::getState);
+                }
+
+                @Override
+                public boolean isInCall() throws RemoteException {
+                    return withClearedIdentity(base::isInCall);
+                }
+
+                @Override
+                public void setListener(
+                        android.telephony.ims.aidl.IImsCallSessionListener listener)
+                        throws RemoteException {
+                    runWithClearedIdentity(() -> base.setListener(listener));
+                }
+
+                @Override
+                public void setMute(boolean muted) throws RemoteException {
+                    runWithClearedIdentity(() -> base.setMute(muted));
+                }
+
+                @Override
+                public void start(String callee, ImsCallProfile profile) throws RemoteException {
+                    runWithClearedIdentity(() -> base.start(callee, profile));
+                }
+
+                @Override
+                public void startConference(String[] participants, ImsCallProfile profile)
+                        throws RemoteException {
+                    runWithClearedIdentity(() -> base.startConference(participants, profile));
+                }
+
+                @Override
+                public void accept(int callType, ImsStreamMediaProfile profile)
+                        throws RemoteException {
+                    runWithClearedIdentity(() -> base.accept(callType, profile));
+                }
+
+                @Override
+                public void deflect(String deflectNumber) throws RemoteException {
+                    runWithClearedIdentity(() -> base.deflect(deflectNumber));
+                }
+
+                @Override
+                public void reject(int reason) throws RemoteException {
+                    runWithClearedIdentity(() -> base.reject(reason));
+                }
+
+                @Override
+                public void terminate(int reason) throws RemoteException {
+                    runWithClearedIdentity(() -> base.terminate(reason));
+                }
+
+                @Override
+                public void hold(ImsStreamMediaProfile profile) throws RemoteException {
+                    runWithClearedIdentity(() -> base.hold(profile));
+                }
+
+                @Override
+                public void resume(ImsStreamMediaProfile profile) throws RemoteException {
+                    runWithClearedIdentity(() -> base.resume(profile));
+                }
+
+                @Override
+                public void merge() throws RemoteException {
+                    runWithClearedIdentity(base::merge);
+                }
+
+                @Override
+                public void update(int callType, ImsStreamMediaProfile profile)
+                        throws RemoteException {
+                    runWithClearedIdentity(() -> base.update(callType, profile));
+                }
+
+                @Override
+                public void extendToConference(String[] participants) throws RemoteException {
+                    runWithClearedIdentity(() -> base.extendToConference(participants));
+                }
+
+                @Override
+                public void inviteParticipants(String[] participants) throws RemoteException {
+                    runWithClearedIdentity(() -> base.inviteParticipants(participants));
+                }
+
+                @Override
+                public void removeParticipants(String[] participants) throws RemoteException {
+                    runWithClearedIdentity(() -> base.removeParticipants(participants));
+                }
+
+                @Override
+                public void sendDtmf(char c, Message result) throws RemoteException {
+                    runWithClearedIdentity(() -> base.sendDtmf(c, result));
+                }
+
+                @Override
+                public void startDtmf(char c) throws RemoteException {
+                    runWithClearedIdentity(() -> base.startDtmf(c));
+                }
+
+                @Override
+                public void stopDtmf() throws RemoteException {
+                    runWithClearedIdentity(base::stopDtmf);
+                }
+
+                @Override
+                public void sendUssd(String ussdMessage) throws RemoteException {
+                    runWithClearedIdentity(() -> base.sendUssd(ussdMessage));
+                }
+
+                @Override
+                public IImsVideoCallProvider getVideoCallProvider() throws RemoteException {
+                    return withClearedIdentity(base::getVideoCallProvider);
+                }
+
+                @Override
+                public boolean isMultiparty() throws RemoteException {
+                    return withClearedIdentity(base::isMultiparty);
+                }
+
+                @Override
+                public void sendRttModifyRequest(ImsCallProfile toProfile)
+                        throws RemoteException {
+                    runWithClearedIdentity(() -> base.sendRttModifyRequest(toProfile));
+                }
+
+                @Override
+                public void sendRttModifyResponse(boolean status) throws RemoteException {
+                    runWithClearedIdentity(() -> base.sendRttModifyResponse(status));
+                }
+
+                @Override
+                public void sendRttMessage(String rttMessage) throws RemoteException {
+                    runWithClearedIdentity(() -> base.sendRttMessage(rttMessage));
+                }
+            };
+        }
+
         @Override
         public IImsCallSession createCallSession(int sessionId, ImsCallProfile profile,
                 IImsCallSessionListener listener) {
-            return callIms("createCallSession", null,
-                    svc -> svc.createCallSession(sessionId, profile, listener));
+            return wrapCallSession(callIms("createCallSession", null,
+                    svc -> svc.createCallSession(sessionId, profile, listener)));
         }
 
         @Override
         public IImsCallSession getPendingCallSession(int sessionId, String callId) {
-            return callIms("getPendingCallSession", null,
-                    svc -> svc.getPendingCallSession(sessionId, callId));
+            return wrapCallSession(callIms("getPendingCallSession", null,
+                    svc -> svc.getPendingCallSession(sessionId, callId)));
         }
 
         @Override
