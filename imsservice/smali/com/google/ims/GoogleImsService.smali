@@ -86,7 +86,7 @@
     .end annotation
 .end field
 
-.field private mContext:Landroid/content/Context;
+.field mContext:Landroid/content/Context;
 
 .field private mImsConferenceState:Ljava/util/Map;
     .annotation system Ldalvik/annotation/Signature;

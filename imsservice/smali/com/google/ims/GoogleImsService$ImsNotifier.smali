@@ -972,42 +972,6 @@
 
     invoke-static {v1, v2}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1541
-    :try_start_0
-    iget-object v1, p0, Lcom/google/ims/GoogleImsService$ImsNotifier;->this$0:Lcom/google/ims/GoogleImsService;
-
-    invoke-static {v1}, Lcom/google/ims/GoogleImsService;->access$500(Lcom/google/ims/GoogleImsService;)Ljava/util/Map;
-
-    move-result-object v1
-
-    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    invoke-interface {v1, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Lcom/android/ims/internal/ISecImsMmTelEventListener;
-
-    invoke-interface {v1, p2, p3}, Lcom/android/ims/internal/ISecImsMmTelEventListener;->onCdpnInfo(Ljava/lang/String;I)V
-    :try_end_0
-    .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
-
-    .line 1544
-    goto :goto_0
-
-    .line 1542
-    :catch_0
-    move-exception v1
-
-    .line 1543
-    .local v1, "e":Landroid/os/RemoteException;
-    invoke-virtual {v1}, Landroid/os/RemoteException;->printStackTrace()V
-
-    .line 1545
-    .end local v1    # "e":Landroid/os/RemoteException;
-    :goto_0
     return-void
 .end method
 
@@ -1581,29 +1545,19 @@
     .end local v6    # "e":Landroid/os/RemoteException;
     :goto_3
     :try_start_1
-    iget-object v6, p0, Lcom/google/ims/GoogleImsService$ImsNotifier;->this$0:Lcom/google/ims/GoogleImsService;
-
-    invoke-static {v6}, Lcom/google/ims/GoogleImsService;->access$500(Lcom/google/ims/GoogleImsService;)Ljava/util/Map;
+    invoke-virtual {v4}, Lcom/google/ims/internal/ServiceProfile;->getIncomingCallIntent()Landroid/app/PendingIntent;
 
     move-result-object v6
 
-    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    if-eqz v6, :cond_6
 
-    move-result-object v7
+    iget-object v7, p0, Lcom/google/ims/GoogleImsService$ImsNotifier;->this$0:Lcom/google/ims/GoogleImsService;
 
-    invoke-interface {v6, v7}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    iget-object v7, v7, Lcom/google/ims/GoogleImsService;->mContext:Landroid/content/Context;
 
-    move-result-object v6
-
-    check-cast v6, Lcom/android/ims/internal/ISecImsMmTelEventListener;
-
-    invoke-virtual {v5}, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;
-
-    move-result-object v7
-
-    invoke-interface {v6, p2, v7}, Lcom/android/ims/internal/ISecImsMmTelEventListener;->onIncomingCall(ILandroid/os/Bundle;)V
+    invoke-virtual {v6, v7, v0, v5}, Landroid/app/PendingIntent;->send(Landroid/content/Context;ILandroid/content/Intent;)V
     :try_end_1
-    .catch Landroid/os/RemoteException; {:try_start_1 .. :try_end_1} :catch_1
+    .catch Landroid/app/PendingIntent$CanceledException; {:try_start_1 .. :try_end_1} :catch_1
 
     .line 1528
     goto :goto_4
@@ -1613,11 +1567,10 @@
     move-exception v6
 
     .line 1526
-    .restart local v6    # "e":Landroid/os/RemoteException;
-    invoke-virtual {v6}, Landroid/os/RemoteException;->printStackTrace()V
+    .local v6, "e":Landroid/app/PendingIntent$CanceledException;
+    const-string v7, "onIncomingCall: PendingIntent canceled"
 
-    .line 1527
-    invoke-static {v0}, Ljava/lang/System;->exit(I)V
+    invoke-static {v1, v7, v6}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 1530
     .end local v3    # "key":Ljava/lang/Integer;
