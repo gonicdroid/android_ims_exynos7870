@@ -55,7 +55,7 @@
     .end annotation
 
     .line 260
-    sget-boolean v0, Lcom/android/internal/telephony/TelephonyFeatures;->SHIP_BUILD:Z
+    const/4 v0, 0x0
 
     if-nez v0, :cond_0
 
@@ -122,7 +122,7 @@
     :cond_1
     iget-object v0, p0, Lcom/google/ims/ImsSmsImpl$SmsEventListener;->this$0:Lcom/google/ims/ImsSmsImpl;
 
-    invoke-static {v0}, Lcom/google/ims/ImsSmsImpl;->access$300(Lcom/google/ims/ImsSmsImpl;)Landroid/telephony/ims/aidl/IImsSmsListener;
+    invoke-static {v0}, Lcom/google/ims/ImsSmsImpl;->access$300(Lcom/google/ims/ImsSmsImpl;)Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     move-result-object v0
 
@@ -193,11 +193,11 @@
     .line 289
     iget-object v2, p0, Lcom/google/ims/ImsSmsImpl$SmsEventListener;->this$0:Lcom/google/ims/ImsSmsImpl;
 
-    invoke-static {v2}, Lcom/google/ims/ImsSmsImpl;->access$300(Lcom/google/ims/ImsSmsImpl;)Landroid/telephony/ims/aidl/IImsSmsListener;
+    invoke-static {v2}, Lcom/google/ims/ImsSmsImpl;->access$300(Lcom/google/ims/ImsSmsImpl;)Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     move-result-object v2
 
-    invoke-interface {v2, p1, v0, p3}, Landroid/telephony/ims/aidl/IImsSmsListener;->onSmsReceived(ILjava/lang/String;[B)V
+    invoke-virtual {v2, p1, v0, p3}, Landroid/telephony/ims/stub/ImsSmsImplBase;->onSmsReceived(ILjava/lang/String;[B)V
 
     goto/16 :goto_1
 
@@ -257,11 +257,11 @@
     .line 293
     iget-object v3, p0, Lcom/google/ims/ImsSmsImpl$SmsEventListener;->this$0:Lcom/google/ims/ImsSmsImpl;
 
-    invoke-static {v3}, Lcom/google/ims/ImsSmsImpl;->access$300(Lcom/google/ims/ImsSmsImpl;)Landroid/telephony/ims/aidl/IImsSmsListener;
+    invoke-static {v3}, Lcom/google/ims/ImsSmsImpl;->access$300(Lcom/google/ims/ImsSmsImpl;)Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     move-result-object v3
 
-    invoke-interface {v3, v2, p1, v0, p3}, Landroid/telephony/ims/aidl/IImsSmsListener;->onSmsStatusReportReceived(IILjava/lang/String;[B)V
+    invoke-virtual {v3, v2, p1, v0, p3}, Landroid/telephony/ims/stub/ImsSmsImplBase;->onSmsStatusReportReceived(IILjava/lang/String;[B)V
 
     .line 294
     iget-object v3, p0, Lcom/google/ims/ImsSmsImpl$SmsEventListener;->this$0:Lcom/google/ims/ImsSmsImpl;
@@ -332,7 +332,7 @@
     if-ne v4, v5, :cond_6
 
     .line 304
-    sget-boolean v4, Lcom/android/internal/telephony/TelephonyFeatures;->SHIP_BUILD:Z
+    const/4 v4, 0x0
 
     if-nez v4, :cond_5
 
@@ -369,7 +369,7 @@
     :cond_5
     iget-object v4, p0, Lcom/google/ims/ImsSmsImpl$SmsEventListener;->this$0:Lcom/google/ims/ImsSmsImpl;
 
-    invoke-static {v4}, Lcom/google/ims/ImsSmsImpl;->access$300(Lcom/google/ims/ImsSmsImpl;)Landroid/telephony/ims/aidl/IImsSmsListener;
+    invoke-static {v4}, Lcom/google/ims/ImsSmsImpl;->access$300(Lcom/google/ims/ImsSmsImpl;)Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     move-result-object v4
 
@@ -377,13 +377,13 @@
 
     move-result v5
 
-    invoke-interface {v4, v3, v5, v0, v2}, Landroid/telephony/ims/aidl/IImsSmsListener;->onSmsStatusReportReceived(IILjava/lang/String;[B)V
+    invoke-virtual {v4, v3, v5, v0, v2}, Landroid/telephony/ims/stub/ImsSmsImplBase;->onSmsStatusReportReceived(IILjava/lang/String;[B)V
 
     goto :goto_0
 
     .line 310
     :cond_6
-    sget-boolean v4, Lcom/android/internal/telephony/TelephonyFeatures;->SHIP_BUILD:Z
+    const/4 v4, 0x0
 
     if-nez v4, :cond_7
 
@@ -418,11 +418,11 @@
     :cond_7
     iget-object v4, p0, Lcom/google/ims/ImsSmsImpl$SmsEventListener;->this$0:Lcom/google/ims/ImsSmsImpl;
 
-    invoke-static {v4}, Lcom/google/ims/ImsSmsImpl;->access$300(Lcom/google/ims/ImsSmsImpl;)Landroid/telephony/ims/aidl/IImsSmsListener;
+    invoke-static {v4}, Lcom/google/ims/ImsSmsImpl;->access$300(Lcom/google/ims/ImsSmsImpl;)Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     move-result-object v4
 
-    invoke-interface {v4, v3, v0, v2}, Landroid/telephony/ims/aidl/IImsSmsListener;->onSmsReceived(ILjava/lang/String;[B)V
+    invoke-virtual {v4, v3, v0, v2}, Landroid/telephony/ims/stub/ImsSmsImplBase;->onSmsReceived(ILjava/lang/String;[B)V
 
     .line 315
     .end local v2    # "convertedPdu":[B
@@ -516,7 +516,7 @@
     .line 328
     iget-object v0, p0, Lcom/google/ims/ImsSmsImpl$SmsEventListener;->this$0:Lcom/google/ims/ImsSmsImpl;
 
-    invoke-static {v0}, Lcom/google/ims/ImsSmsImpl;->access$300(Lcom/google/ims/ImsSmsImpl;)Landroid/telephony/ims/aidl/IImsSmsListener;
+    invoke-static {v0}, Lcom/google/ims/ImsSmsImpl;->access$300(Lcom/google/ims/ImsSmsImpl;)Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     move-result-object v0
 
@@ -658,7 +658,7 @@
     .line 349
     iget-object v0, p0, Lcom/google/ims/ImsSmsImpl$SmsEventListener;->this$0:Lcom/google/ims/ImsSmsImpl;
 
-    invoke-static {v0}, Lcom/google/ims/ImsSmsImpl;->access$300(Lcom/google/ims/ImsSmsImpl;)Landroid/telephony/ims/aidl/IImsSmsListener;
+    invoke-static {v0}, Lcom/google/ims/ImsSmsImpl;->access$300(Lcom/google/ims/ImsSmsImpl;)Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     move-result-object v0
 

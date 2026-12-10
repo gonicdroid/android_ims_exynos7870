@@ -5,7 +5,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/google/ims/ImsSmsImpl;-><init>(Landroid/content/Context;ILandroid/telephony/ims/aidl/IImsSmsListener;)V
+    value = Lcom/google/ims/ImsSmsImpl;-><init>(Landroid/content/Context;ILandroid/telephony/ims/stub/ImsSmsImplBase;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;

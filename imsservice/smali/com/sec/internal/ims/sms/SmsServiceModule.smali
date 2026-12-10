@@ -8732,7 +8732,7 @@
     .line 355
     const-string/jumbo v0, "persist.radio.ims.legacysmsip.enabled"
 
-    invoke-static {v0, v2}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
+    invoke-static {v0, v1}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v0
 

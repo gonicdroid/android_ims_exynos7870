@@ -4852,9 +4852,9 @@
 
     iget-object v2, p0, Lcom/google/ims/GoogleImsService;->mContext:Landroid/content/Context;
 
-    iget-object v3, p0, Lcom/google/ims/GoogleImsService;->mSmsListener:Landroid/telephony/ims/aidl/IImsSmsListener;
+    const/4 v3, 0x0
 
-    invoke-direct {v1, v2, p1, v3}, Lcom/google/ims/ImsSmsImpl;-><init>(Landroid/content/Context;ILandroid/telephony/ims/aidl/IImsSmsListener;)V
+    invoke-direct {v1, v2, p1, v3}, Lcom/google/ims/ImsSmsImpl;-><init>(Landroid/content/Context;ILandroid/telephony/ims/stub/ImsSmsImplBase;)V
 
     aput-object v1, v0, p1
 

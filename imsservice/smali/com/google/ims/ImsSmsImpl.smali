@@ -141,7 +141,7 @@
 
 .field private mSmsFallback:Z
 
-.field private mSmsListener:Landroid/telephony/ims/aidl/IImsSmsListener;
+.field private mSmsListener:Landroid/telephony/ims/stub/ImsSmsImplBase;
 
 .field private mSmsServiceModule:Lcom/sec/internal/ims/sms/SmsServiceModule;
 
@@ -165,11 +165,11 @@
     return-void
 .end method
 
-.method public constructor <init>(Landroid/content/Context;ILandroid/telephony/ims/aidl/IImsSmsListener;)V
+.method public constructor <init>(Landroid/content/Context;ILandroid/telephony/ims/stub/ImsSmsImplBase;)V
     .locals 5
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "phoneId"    # I
-    .param p3, "listener"    # Landroid/telephony/ims/aidl/IImsSmsListener;
+    .param p3, "listener"    # Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     .line 195
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -192,7 +192,7 @@
     .line 79
     const/4 v3, 0x0
 
-    iput-object v3, p0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/aidl/IImsSmsListener;
+    iput-object v3, p0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     .line 80
     iput-object v3, p0, Lcom/google/ims/ImsSmsImpl;->mSmsServiceModule:Lcom/sec/internal/ims/sms/SmsServiceModule;
@@ -266,7 +266,7 @@
     iput p2, p0, Lcom/google/ims/ImsSmsImpl;->mPhoneId:I
 
     .line 199
-    iput-object p3, p0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/aidl/IImsSmsListener;
+    iput-object p3, p0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     .line 200
     iput-object p1, p0, Lcom/google/ims/ImsSmsImpl;->mContext:Landroid/content/Context;
@@ -328,7 +328,7 @@
 
     const-string/jumbo v3, "persist.radio.ims.legacysmsip.enabled"
 
-    invoke-static {v3, v1}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
+    invoke-static {v3, v2}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v3
 
@@ -448,12 +448,12 @@
     return-void
 .end method
 
-.method static synthetic access$300(Lcom/google/ims/ImsSmsImpl;)Landroid/telephony/ims/aidl/IImsSmsListener;
+.method static synthetic access$300(Lcom/google/ims/ImsSmsImpl;)Landroid/telephony/ims/stub/ImsSmsImplBase;
     .locals 1
     .param p0, "x0"    # Lcom/google/ims/ImsSmsImpl;
 
     .line 75
-    iget-object v0, p0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/aidl/IImsSmsListener;
+    iget-object v0, p0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     return-object v0
 .end method
@@ -733,11 +733,7 @@
 
     .line 1187
     .local v4, "isRoaming":Z
-    iget v10, p0, Lcom/google/ims/ImsSmsImpl;->mPhoneId:I
-
-    invoke-static {v10}, Lcom/android/internal/telephony/TelephonyFeatures;->getVzwDeviceType(I)I
-
-    move-result v10
+    const/4 v10, 0x0
 
     const/4 v11, 0x3
 
@@ -758,11 +754,7 @@
 
     .line 1191
     :cond_4
-    iget v10, p0, Lcom/google/ims/ImsSmsImpl;->mPhoneId:I
-
-    invoke-static {v10}, Lcom/android/internal/telephony/TelephonyFeatures;->getVzwDeviceType(I)I
-
-    move-result v10
+    const/4 v10, 0x0
 
     if-ne v10, v5, :cond_6
 
@@ -1343,7 +1335,7 @@
     if-nez v13, :cond_0
 
     .line 1093
-    iget-object v1, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/aidl/IImsSmsListener;
+    iget-object v1, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     const/4 v4, 0x1
 
@@ -1353,11 +1345,7 @@
 
     move/from16 v3, p2
 
-    move v6, v12
-
-    move v7, v13
-
-    invoke-interface/range {v1 .. v7}, Landroid/telephony/ims/aidl/IImsSmsListener;->onSendSmsResponse(IIIIII)V
+    invoke-virtual {v1, v2, v3, v4, v5}, Landroid/telephony/ims/stub/ImsSmsImplBase;->onSendSmsResult(IIII)V
 
     goto/16 :goto_0
 
@@ -1366,7 +1354,7 @@
     if-ne v13, v2, :cond_1
 
     .line 1095
-    iget-object v1, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/aidl/IImsSmsListener;
+    iget-object v1, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     const/4 v4, 0x3
 
@@ -1376,11 +1364,7 @@
 
     move v5, v14
 
-    move v6, v12
-
-    move v7, v13
-
-    invoke-interface/range {v1 .. v7}, Landroid/telephony/ims/aidl/IImsSmsListener;->onSendSmsResponse(IIIIII)V
+    invoke-virtual {v1, v2, v3, v4, v5}, Landroid/telephony/ims/stub/ImsSmsImplBase;->onSendSmsResult(IIII)V
 
     goto :goto_0
 
@@ -1389,7 +1373,7 @@
     if-ne v13, v4, :cond_2
 
     .line 1097
-    iget-object v1, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/aidl/IImsSmsListener;
+    iget-object v1, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     const/4 v4, 0x2
 
@@ -1399,11 +1383,7 @@
 
     move v5, v14
 
-    move v6, v12
-
-    move v7, v13
-
-    invoke-interface/range {v1 .. v7}, Landroid/telephony/ims/aidl/IImsSmsListener;->onSendSmsResponse(IIIIII)V
+    invoke-virtual {v1, v2, v3, v4, v5}, Landroid/telephony/ims/stub/ImsSmsImplBase;->onSendSmsResult(IIII)V
 
     goto :goto_0
 
@@ -1428,7 +1408,7 @@
     if-eqz v1, :cond_3
 
     .line 1101
-    iget-object v1, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/aidl/IImsSmsListener;
+    iget-object v1, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     const/4 v4, 0x4
 
@@ -1438,17 +1418,13 @@
 
     move v5, v14
 
-    move v6, v12
-
-    move v7, v13
-
-    invoke-interface/range {v1 .. v7}, Landroid/telephony/ims/aidl/IImsSmsListener;->onSendSmsResponse(IIIIII)V
+    invoke-virtual {v1, v2, v3, v4, v5}, Landroid/telephony/ims/stub/ImsSmsImplBase;->onSendSmsResult(IIII)V
 
     goto :goto_0
 
     .line 1103
     :cond_3
-    iget-object v1, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/aidl/IImsSmsListener;
+    iget-object v1, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     const/4 v4, 0x2
 
@@ -1458,17 +1434,13 @@
 
     move v5, v14
 
-    move v6, v12
-
-    move v7, v13
-
-    invoke-interface/range {v1 .. v7}, Landroid/telephony/ims/aidl/IImsSmsListener;->onSendSmsResponse(IIIIII)V
+    invoke-virtual {v1, v2, v3, v4, v5}, Landroid/telephony/ims/stub/ImsSmsImplBase;->onSendSmsResult(IIII)V
 
     goto :goto_0
 
     .line 1106
     :cond_4
-    iget-object v1, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/aidl/IImsSmsListener;
+    iget-object v1, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     const/4 v4, 0x2
 
@@ -1478,11 +1450,7 @@
 
     move v5, v14
 
-    move v6, v12
-
-    move v7, v13
-
-    invoke-interface/range {v1 .. v7}, Landroid/telephony/ims/aidl/IImsSmsListener;->onSendSmsResponse(IIIIII)V
+    invoke-virtual {v1, v2, v3, v4, v5}, Landroid/telephony/ims/stub/ImsSmsImplBase;->onSendSmsResult(IIII)V
 
     .line 1108
     .end local v12    # "errorCause":I
@@ -1708,19 +1676,19 @@
     invoke-static {v4, v10}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 1147
-    iget-object v4, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/aidl/IImsSmsListener;
+    iget-object v4, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/stub/ImsSmsImplBase;
 
-    invoke-interface {v4, v8, v9, v3, v7}, Landroid/telephony/ims/aidl/IImsSmsListener;->onSendSmsResult(IIII)V
+    invoke-virtual {v4, v8, v9, v3, v7}, Landroid/telephony/ims/stub/ImsSmsImplBase;->onSendSmsResult(IIII)V
 
     goto :goto_3
 
     .line 1149
     :cond_e
-    iget-object v3, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/aidl/IImsSmsListener;
+    iget-object v3, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/stub/ImsSmsImplBase;
 
     const/4 v4, 0x2
 
-    invoke-interface {v3, v8, v9, v4, v7}, Landroid/telephony/ims/aidl/IImsSmsListener;->onSendSmsResult(IIII)V
+    invoke-virtual {v3, v8, v9, v4, v7}, Landroid/telephony/ims/stub/ImsSmsImplBase;->onSendSmsResult(IIII)V
 
     goto :goto_3
 
@@ -1738,9 +1706,9 @@
     invoke-static {v4, v10}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 1153
-    iget-object v4, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/aidl/IImsSmsListener;
+    iget-object v4, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/stub/ImsSmsImplBase;
 
-    invoke-interface {v4, v8, v9, v3, v7}, Landroid/telephony/ims/aidl/IImsSmsListener;->onSendSmsResult(IIII)V
+    invoke-virtual {v4, v8, v9, v3, v7}, Landroid/telephony/ims/stub/ImsSmsImplBase;->onSendSmsResult(IIII)V
 
     goto :goto_3
 
@@ -1764,17 +1732,17 @@
     invoke-static {v4, v10}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 1156
-    iget-object v4, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/aidl/IImsSmsListener;
+    iget-object v4, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/stub/ImsSmsImplBase;
 
-    invoke-interface {v4, v8, v9, v3, v7}, Landroid/telephony/ims/aidl/IImsSmsListener;->onSendSmsResult(IIII)V
+    invoke-virtual {v4, v8, v9, v3, v7}, Landroid/telephony/ims/stub/ImsSmsImplBase;->onSendSmsResult(IIII)V
 
     goto :goto_3
 
     .line 1158
     :cond_11
-    iget-object v3, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/aidl/IImsSmsListener;
+    iget-object v3, v0, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/stub/ImsSmsImplBase;
 
-    invoke-interface {v3, v8, v9, v2, v7}, Landroid/telephony/ims/aidl/IImsSmsListener;->onSendSmsResult(IIII)V
+    invoke-virtual {v3, v8, v9, v2, v7}, Landroid/telephony/ims/stub/ImsSmsImplBase;->onSendSmsResult(IIII)V
 
     .line 1161
     .end local v1    # "pdu":[B
@@ -5215,7 +5183,7 @@
 
     .line 416
     .local v14, "sentMessage":Lcom/google/ims/ImsSmsImpl$LastSentMessage;
-    sget-boolean v0, Lcom/android/internal/telephony/TelephonyFeatures;->SHIP_BUILD:Z
+    const/4 v0, 0x0
 
     if-nez v0, :cond_0
 
@@ -5470,7 +5438,7 @@
     invoke-virtual {v14, v4}, Lcom/google/ims/ImsSmsImpl$LastSentMessage;->setStatusReportRequested(Z)V
 
     .line 450
-    sget-boolean v5, Lcom/android/internal/telephony/TelephonyFeatures;->SHIP_BUILD:Z
+    const/4 v5, 0x0
 
     if-nez v5, :cond_2
 
@@ -5687,7 +5655,7 @@
     invoke-virtual {v2, v11}, Lcom/google/ims/ImsSmsImpl$LastSentMessage;->setStatusReportRequested(Z)V
 
     .line 473
-    sget-boolean v3, Lcom/android/internal/telephony/TelephonyFeatures;->SHIP_BUILD:Z
+    const/4 v3, 0x0
 
     if-nez v3, :cond_4
 
