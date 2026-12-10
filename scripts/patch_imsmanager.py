@@ -32,10 +32,32 @@ def patch_imsmanager(input_jar, output_jar):
         for p in glob.glob(os.path.join(smali_dir, "**", "*.smali"), recursive=True):
             with open(p, "r", encoding="utf-8") as f:
                 s = f.read()
+            changed = False
             if "Landroid/os/SemSystemProperties;" in s:
-                with open(p, "w", encoding="utf-8") as f:
-                    f.write(s.replace("Landroid/os/SemSystemProperties;", "Landroid/os/SystemProperties;"))
+                s = s.replace("Landroid/os/SemSystemProperties;", "Landroid/os/SystemProperties;")
                 replaced += 1
+                changed = True
+            if p.endswith("TelephonyManagerExt.smali"):
+                target_block = (
+                    '    const-class v0, Landroid/telephony/TelephonyManager;\n\n'
+                    '    .line 83\n'
+                    '    const-string v1, "ACTION_PRECISE_DATA_CONNECTION_STATE_CHANGED"\n\n'
+                    '    invoke-static {v1, v0}, Lcom/sec/ims/extensions/ReflectionUtils;->getValueOf(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\n\n'
+                    '    move-result-object v0\n\n'
+                    '    check-cast v0, Ljava/lang/String;\n\n'
+                    '    sput-object v0, Lcom/sec/ims/extensions/TelephonyManagerExt;->ACTION_PRECISE_DATA_CONNECTION_STATE_CHANGED:Ljava/lang/String;'
+                )
+                repl_block = (
+                    '    const-string v0, "android.intent.action.PRECISE_DATA_CONNECTION_STATE_CHANGED"\n\n'
+                    '    sput-object v0, Lcom/sec/ims/extensions/TelephonyManagerExt;->ACTION_PRECISE_DATA_CONNECTION_STATE_CHANGED:Ljava/lang/String;'
+                )
+                if target_block not in s:
+                    raise RuntimeError("Could not find ACTION_PRECISE_DATA_CONNECTION_STATE_CHANGED lookup in TelephonyManagerExt.smali")
+                s = s.replace(target_block, repl_block, 1)
+                changed = True
+            if changed:
+                with open(p, "w", encoding="utf-8") as f:
+                    f.write(s)
 
         shutil.copytree(shims_dir, smali_dir, dirs_exist_ok=True)
         subprocess.check_call(["smali", "a", "-a", "29", "-o", new_dex, smali_dir])

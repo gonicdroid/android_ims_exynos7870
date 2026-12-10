@@ -25406,27 +25406,27 @@
 
     .line 2040
     .local v10, "uiccVersion":Ljava/lang/String;
-    const-string v11, "iphonesubinfo"
+    move-object/from16 v11, p0
 
-    invoke-static {v11}, Landroid/os/ServiceManager;->getService(Ljava/lang/String;)Landroid/os/IBinder;
+    iget-object v11, v11, Lcom/sec/internal/ims/imsservice/RegistrationManagerBase;->mContext:Landroid/content/Context;
+
+    const-string v12, "phone"
+
+    invoke-virtual {v11, v12}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v11
 
-    invoke-static {v11}, Lcom/android/internal/telephony/IPhoneSubInfo$Stub;->asInterface(Landroid/os/IBinder;)Lcom/android/internal/telephony/IPhoneSubInfo;
-
-    move-result-object v11
+    check-cast v11, Landroid/telephony/TelephonyManager;
 
     .line 2042
-    .local v11, "phoneSubInfo":Lcom/android/internal/telephony/IPhoneSubInfo;
+    .local v11, "phoneSubInfo":Landroid/telephony/TelephonyManager;
     const-string v12, "RegiMgrBase"
 
     if-eqz v11, :cond_d
 
     .line 2043
     :try_start_0
-    const-string v13, "imsservice"
-
-    invoke-interface {v11, v13}, Lcom/android/internal/telephony/IPhoneSubInfo;->getDeviceSvn(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v11}, Landroid/telephony/TelephonyManager;->getDeviceSoftwareVersion()Ljava/lang/String;
 
     move-result-object v13
 
