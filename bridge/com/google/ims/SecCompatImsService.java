@@ -15,6 +15,7 @@ import android.os.Message;
 import android.os.RemoteException;
 import android.os.ServiceManager;
 import android.provider.Settings;
+import android.telephony.PhoneNumberUtils;
 import android.telephony.ServiceState;
 import android.telephony.SmsManager;
 import android.telephony.SubscriptionManager;
@@ -369,6 +370,7 @@ public class SecCompatImsService extends ImsService {
         private Method mAckSmsReport;
         private Method mGetSmsFormat;
         private Method mGetSmsOverIp;
+        private Method mGetMnoName;
 
         SecImsSmsImpl(Context context, int slotId) {
             mContext = context.getApplicationContext();
@@ -394,6 +396,7 @@ public class SecCompatImsService extends ImsService {
                         int.class, int.class, int.class, int.class);
                 mGetSmsFormat = cls.getMethod("getSmsFormat", int.class);
                 mGetSmsOverIp = cls.getMethod("getSmsOverIp", int.class);
+                mGetMnoName = cls.getMethod("getMnoName");
                 mTarget = target;
                 Log.i(TAG, "Instantiated ImsSmsImpl slot=" + mSlotId);
             } catch (Throwable t) {
@@ -410,12 +413,48 @@ public class SecCompatImsService extends ImsService {
             Log.i(TAG, "SecImsSmsImpl ready slot=" + mSlotId);
         }
 
+        private String resolveSimSmscHex() {
+            try {
+                int[] subIds = SubscriptionManager.getSubId(mSlotId);
+                SmsManager smsMgr = (subIds != null && subIds.length > 0
+                        && SubscriptionManager.isValidSubscriptionId(subIds[0]))
+                        ? SmsManager.getSmsManagerForSubscriptionId(subIds[0])
+                        : SmsManager.getDefault();
+                if (smsMgr == null) return null;
+                Method getSmsc = SmsManager.class.getMethod("getSmscAddress");
+                Object rawObj = getSmsc.invoke(smsMgr);
+                if (!(rawObj instanceof String)) return null;
+                String raw = ((String) rawObj).trim();
+                if (raw.isEmpty()) return null;
+                int comma = raw.indexOf(',');
+                if (comma > 0) {
+                    raw = raw.substring(0, comma);
+                }
+                raw = raw.replace("\"", "").trim();
+                if (raw.isEmpty()) return null;
+                byte[] bcd = PhoneNumberUtils.networkPortionToCalledPartyBCDWithLength(raw);
+                if (bcd == null || bcd.length <= 1) return null;
+                StringBuilder sb = new StringBuilder(bcd.length * 2);
+                for (byte b : bcd) {
+                    sb.append(Character.forDigit((b >> 4) & 0xF, 16));
+                    sb.append(Character.forDigit(b & 0xF, 16));
+                }
+                Log.i(TAG, "Resolved SIM SMSC slot=" + mSlotId + " hexLen=" + bcd.length);
+                return sb.toString();
+            } catch (NoSuchMethodException e) {
+                return null;
+            } catch (Throwable t) {
+                Log.w(TAG, "resolveSimSmscHex failed slot=" + mSlotId, t);
+                return null;
+            }
+        }
+
         @Override
         public void sendSms(int token, int messageRef, String format, String smsc,
                 boolean isRetry, byte[] pdu) {
             Object target = ensureTarget();
             if (target == null) {
-                onSendSmsResult(token, messageRef, SEND_STATUS_ERROR,
+                onSendSmsResult(token, messageRef, SEND_STATUS_ERROR_FALLBACK,
                         SmsManager.RESULT_ERROR_GENERIC_FAILURE);
                 return;
             }
@@ -424,11 +463,31 @@ public class SecCompatImsService extends ImsService {
                 if (isRetry) {
                     mSetRetryCount.invoke(target, mSlotId, token, 1);
                 }
-                mSendSms.invoke(target, mSlotId, token, messageRef, format, smsc, pdu);
+                String effectiveSmsc = smsc;
+                if (effectiveSmsc == null || effectiveSmsc.isEmpty()) {
+                    if ("3gpp2".equals(format)) {
+                        effectiveSmsc = "";
+                    } else {
+                        effectiveSmsc = resolveSimSmscHex();
+                        if (effectiveSmsc == null || effectiveSmsc.isEmpty()) {
+                            String mno = (String) mGetMnoName.invoke(target);
+                            if (mno != null && (mno.startsWith("RJIL") || mno.startsWith("CTC"))) {
+                                effectiveSmsc = "00";
+                            } else {
+                                Log.i(TAG, "No SIM SMSC for mno=" + mno
+                                        + "; falling back to CS/SGs");
+                                onSendSmsResult(token, messageRef, SEND_STATUS_ERROR_FALLBACK,
+                                        SmsManager.RESULT_ERROR_GENERIC_FAILURE);
+                                return;
+                            }
+                        }
+                    }
+                }
+                mSendSms.invoke(target, mSlotId, token, messageRef, format, effectiveSmsc, pdu);
             } catch (Throwable t) {
                 Log.e(TAG, "sendSms failed slot=" + mSlotId, t);
                 try {
-                    onSendSmsResult(token, messageRef, SEND_STATUS_ERROR,
+                    onSendSmsResult(token, messageRef, SEND_STATUS_ERROR_FALLBACK,
                             SmsManager.RESULT_ERROR_GENERIC_FAILURE);
                 } catch (RuntimeException ignored) {
                 }

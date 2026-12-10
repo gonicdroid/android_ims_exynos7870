@@ -5877,6 +5877,20 @@
 
     invoke-static {v3, v4}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
+    iget-object v3, v1, Lcom/google/ims/ImsSmsImpl;->mSmsListener:Landroid/telephony/ims/stub/ImsSmsImplBase;
+
+    if-eqz v3, :goto_5
+
+    const/4 v4, 0x4
+
+    const/4 v5, 0x1
+
+    move/from16 v6, p2
+
+    move/from16 v7, p3
+
+    invoke-virtual {v3, v6, v7, v4, v5}, Landroid/telephony/ims/stub/ImsSmsImplBase;->onSendSmsResult(IIII)V
+
     .line 488
     .end local v0    # "e":Ljava/lang/RuntimeException;
     :goto_5

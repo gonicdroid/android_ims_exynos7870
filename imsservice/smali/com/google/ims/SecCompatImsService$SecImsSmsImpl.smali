@@ -21,6 +21,8 @@
 
 .field private final mContext:Landroid/content/Context;
 
+.field private mGetMnoName:Ljava/lang/reflect/Method;
+
 .field private mGetSmsFormat:Ljava/lang/reflect/Method;
 
 .field private mGetSmsOverIp:Ljava/lang/reflect/Method;
@@ -38,20 +40,20 @@
 .method constructor <init>(Landroid/content/Context;I)V
     .registers 3
 
-    .line 373
+    .line 375
     invoke-direct {p0}, Landroid/telephony/ims/stub/ImsSmsImplBase;-><init>()V
 
-    .line 374
+    .line 376
     invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mContext:Landroid/content/Context;
 
-    .line 375
+    .line 377
     iput p2, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mSlotId:I
 
-    .line 376
+    .line 378
     return-void
 .end method
 
@@ -60,31 +62,31 @@
 
     monitor-enter p0
 
-    .line 379
+    .line 381
     :try_start_1
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mTarget:Ljava/lang/Object;
 
     if-eqz v0, :cond_9
 
-    .line 380
+    .line 382
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mTarget:Ljava/lang/Object;
     :try_end_7
-    .catchall {:try_start_1 .. :try_end_7} :catchall_109
+    .catchall {:try_start_1 .. :try_end_7} :catchall_113
 
     monitor-exit p0
 
     return-object v0
 
-    .line 382
+    .line 384
     :cond_9
     :try_start_9
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v0
     :try_end_d
-    .catchall {:try_start_9 .. :try_end_d} :catchall_109
+    .catchall {:try_start_9 .. :try_end_d} :catchall_113
 
-    .line 384
+    .line 386
     :try_start_d
     const-string v2, "com.google.ims.ImsSmsImpl"
 
@@ -92,7 +94,7 @@
 
     move-result-object v2
 
-    .line 385
+    .line 387
     const/4 v3, 0x3
 
     new-array v4, v3, [Ljava/lang/Class;
@@ -119,7 +121,7 @@
 
     move-result-object v4
 
-    .line 387
+    .line 389
     new-array v5, v3, [Ljava/lang/Object;
 
     iget-object v9, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mContext:Landroid/content/Context;
@@ -140,7 +142,7 @@
 
     move-result-object v4
 
-    .line 388
+    .line 390
     const-string v5, "sendSms"
 
     const/4 v9, 0x6
@@ -181,7 +183,7 @@
 
     iput-object v5, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mSendSms:Ljava/lang/reflect/Method;
 
-    .line 390
+    .line 392
     const-string v5, "setRetryCount"
 
     new-array v9, v3, [Ljava/lang/Class;
@@ -204,7 +206,7 @@
 
     iput-object v5, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mSetRetryCount:Ljava/lang/reflect/Method;
 
-    .line 391
+    .line 393
     const-string v5, "acknowledgeSms"
 
     new-array v9, v11, [Ljava/lang/Class;
@@ -231,7 +233,7 @@
 
     iput-object v5, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mAckSms:Ljava/lang/reflect/Method;
 
-    .line 393
+    .line 395
     const-string v5, "acknowledgeSmsReport"
 
     new-array v9, v11, [Ljava/lang/Class;
@@ -258,7 +260,7 @@
 
     iput-object v3, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mAckSmsReport:Ljava/lang/reflect/Method;
 
-    .line 395
+    .line 397
     const-string v3, "getSmsFormat"
 
     new-array v5, v7, [Ljava/lang/Class;
@@ -273,7 +275,7 @@
 
     iput-object v3, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mGetSmsFormat:Ljava/lang/reflect/Method;
 
-    .line 396
+    .line 398
     const-string v3, "getSmsOverIp"
 
     new-array v5, v7, [Ljava/lang/Class;
@@ -284,14 +286,25 @@
 
     invoke-virtual {v2, v3, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
+    move-result-object v3
+
+    iput-object v3, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mGetSmsOverIp:Ljava/lang/reflect/Method;
+
+    .line 399
+    const-string v3, "getMnoName"
+
+    new-array v5, v6, [Ljava/lang/Class;
+
+    invoke-virtual {v2, v3, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
     move-result-object v2
 
-    iput-object v2, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mGetSmsOverIp:Ljava/lang/reflect/Method;
+    iput-object v2, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mGetMnoName:Ljava/lang/reflect/Method;
 
-    .line 397
+    .line 400
     iput-object v4, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mTarget:Ljava/lang/Object;
 
-    .line 398
+    .line 401
     const-string v2, "SecCompatImsService"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -311,17 +324,17 @@
     move-result-object v3
 
     invoke-static {v2, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_e2
-    .catchall {:try_start_d .. :try_end_e2} :catchall_e3
+    :try_end_ec
+    .catchall {:try_start_d .. :try_end_ec} :catchall_ed
 
-    goto :goto_fc
+    goto :goto_106
 
-    .line 399
-    :catchall_e3
+    .line 402
+    :catchall_ed
     move-exception v2
 
-    .line 400
-    :try_start_e4
+    .line 403
+    :try_start_ee
     const-string v3, "SecCompatImsService"
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -341,39 +354,39 @@
     move-result-object v4
 
     invoke-static {v3, v4, v2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-    :try_end_fc
-    .catchall {:try_start_e4 .. :try_end_fc} :catchall_104
+    :try_end_106
+    .catchall {:try_start_ee .. :try_end_106} :catchall_10e
 
-    .line 402
-    :goto_fc
-    :try_start_fc
+    .line 405
+    :goto_106
+    :try_start_106
     invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 403
+    .line 406
     nop
 
-    .line 404
+    .line 407
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mTarget:Ljava/lang/Object;
-    :try_end_102
-    .catchall {:try_start_fc .. :try_end_102} :catchall_109
+    :try_end_10c
+    .catchall {:try_start_106 .. :try_end_10c} :catchall_113
 
     monitor-exit p0
 
     return-object v0
 
-    .line 402
-    :catchall_104
+    .line 405
+    :catchall_10e
     move-exception v2
 
-    :try_start_105
+    :try_start_10f
     invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
     throw v2
-    :try_end_109
-    .catchall {:try_start_105 .. :try_end_109} :catchall_109
+    :try_end_113
+    .catchall {:try_start_10f .. :try_end_113} :catchall_113
 
-    .line 378
-    :catchall_109
+    .line 380
+    :catchall_113
     move-exception v0
 
     monitor-exit p0
@@ -381,28 +394,303 @@
     throw v0
 .end method
 
+.method private resolveSimSmscHex()Ljava/lang/String;
+    .registers 10
+
+    .line 418
+    const-string v0, "SecCompatImsService"
+
+    const/4 v1, 0x0
+
+    :try_start_3
+    iget v2, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mSlotId:I
+
+    invoke-static {v2}, Landroid/telephony/SubscriptionManager;->getSubId(I)[I
+
+    move-result-object v2
+
+    .line 419
+    const/4 v3, 0x0
+
+    if-eqz v2, :cond_1e
+
+    array-length v4, v2
+
+    if-lez v4, :cond_1e
+
+    aget v4, v2, v3
+
+    .line 420
+    invoke-static {v4}, Landroid/telephony/SubscriptionManager;->isValidSubscriptionId(I)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_1e
+
+    aget v2, v2, v3
+
+    .line 421
+    invoke-static {v2}, Landroid/telephony/SmsManager;->getSmsManagerForSubscriptionId(I)Landroid/telephony/SmsManager;
+
+    move-result-object v2
+
+    goto :goto_22
+
+    .line 422
+    :cond_1e
+    invoke-static {}, Landroid/telephony/SmsManager;->getDefault()Landroid/telephony/SmsManager;
+
+    move-result-object v2
+
+    .line 423
+    :goto_22
+    if-nez v2, :cond_25
+
+    return-object v1
+
+    .line 424
+    :cond_25
+    const-class v4, Landroid/telephony/SmsManager;
+
+    const-string v5, "getSmscAddress"
+
+    new-array v6, v3, [Ljava/lang/Class;
+
+    invoke-virtual {v4, v5, v6}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v4
+
+    .line 425
+    new-array v5, v3, [Ljava/lang/Object;
+
+    invoke-virtual {v4, v2, v5}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    .line 426
+    instance-of v4, v2, Ljava/lang/String;
+
+    if-nez v4, :cond_3a
+
+    return-object v1
+
+    .line 427
+    :cond_3a
+    check-cast v2, Ljava/lang/String;
+
+    invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 428
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_47
+
+    return-object v1
+
+    .line 429
+    :cond_47
+    const/16 v4, 0x2c
+
+    invoke-virtual {v2, v4}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v4
+
+    .line 430
+    if-lez v4, :cond_53
+
+    .line 431
+    invoke-virtual {v2, v3, v4}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 433
+    :cond_53
+    const-string v4, "\""
+
+    const-string v5, ""
+
+    invoke-virtual {v2, v4, v5}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 434
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_66
+
+    return-object v1
+
+    .line 435
+    :cond_66
+    invoke-static {v2}, Landroid/telephony/PhoneNumberUtils;->networkPortionToCalledPartyBCDWithLength(Ljava/lang/String;)[B
+
+    move-result-object v2
+
+    .line 436
+    if-eqz v2, :cond_bb
+
+    array-length v4, v2
+
+    const/4 v5, 0x1
+
+    if-gt v4, v5, :cond_71
+
+    goto :goto_bb
+
+    .line 437
+    :cond_71
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    array-length v5, v2
+
+    mul-int/lit8 v5, v5, 0x2
+
+    invoke-direct {v4, v5}, Ljava/lang/StringBuilder;-><init>(I)V
+
+    .line 438
+    array-length v5, v2
+
+    :goto_7a
+    if-ge v3, v5, :cond_97
+
+    aget-byte v6, v2, v3
+
+    .line 439
+    shr-int/lit8 v7, v6, 0x4
+
+    and-int/lit8 v7, v7, 0xf
+
+    const/16 v8, 0x10
+
+    invoke-static {v7, v8}, Ljava/lang/Character;->forDigit(II)C
+
+    move-result v7
+
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 440
+    and-int/lit8 v6, v6, 0xf
+
+    invoke-static {v6, v8}, Ljava/lang/Character;->forDigit(II)C
+
+    move-result v6
+
+    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 438
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_7a
+
+    .line 442
+    :cond_97
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "Resolved SIM SMSC slot="
+
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v5, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mSlotId:I
+
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v5, " hexLen="
+
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    array-length v2, v2
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 443
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+    :try_end_ba
+    .catch Ljava/lang/NoSuchMethodException; {:try_start_3 .. :try_end_ba} :catch_d4
+    .catchall {:try_start_3 .. :try_end_ba} :catchall_bc
+
+    return-object v0
+
+    .line 436
+    :cond_bb
+    :goto_bb
+    return-object v1
+
+    .line 446
+    :catchall_bc
+    move-exception v2
+
+    .line 447
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "resolveSimSmscHex failed slot="
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v4, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mSlotId:I
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v0, v3, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 448
+    return-object v1
+
+    .line 444
+    :catch_d4
+    move-exception v0
+
+    .line 445
+    return-object v1
+.end method
+
 
 # virtual methods
 .method public acknowledgeSms(III)V
     .registers 11
 
-    .line 442
+    .line 501
     invoke-direct {p0}, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->ensureTarget()Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 443
+    .line 502
     if-nez v0, :cond_7
 
     return-void
 
-    .line 444
+    .line 503
     :cond_7
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v1
 
-    .line 446
+    .line 505
     :try_start_b
     iget-object v3, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mAckSms:Ljava/lang/reflect/Method;
 
@@ -450,11 +738,11 @@
 
     goto :goto_4b
 
-    .line 447
+    .line 506
     :catchall_32
     move-exception p1
 
-    .line 448
+    .line 507
     :try_start_33
     const-string p2, "SecCompatImsService"
 
@@ -478,17 +766,17 @@
     :try_end_4b
     .catchall {:try_start_33 .. :try_end_4b} :catchall_50
 
-    .line 450
+    .line 509
     :goto_4b
     invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 451
+    .line 510
     nop
 
-    .line 452
+    .line 511
     return-void
 
-    .line 450
+    .line 509
     :catchall_50
     move-exception p1
 
@@ -500,23 +788,23 @@
 .method public acknowledgeSmsReport(III)V
     .registers 11
 
-    .line 456
+    .line 515
     invoke-direct {p0}, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->ensureTarget()Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 457
+    .line 516
     if-nez v0, :cond_7
 
     return-void
 
-    .line 458
+    .line 517
     :cond_7
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v1
 
-    .line 460
+    .line 519
     :try_start_b
     iget-object v3, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mAckSmsReport:Ljava/lang/reflect/Method;
 
@@ -564,11 +852,11 @@
 
     goto :goto_4b
 
-    .line 461
+    .line 520
     :catchall_32
     move-exception p1
 
-    .line 462
+    .line 521
     :try_start_33
     const-string p2, "SecCompatImsService"
 
@@ -592,17 +880,17 @@
     :try_end_4b
     .catchall {:try_start_33 .. :try_end_4b} :catchall_50
 
-    .line 464
+    .line 523
     :goto_4b
     invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 465
+    .line 524
     nop
 
-    .line 466
+    .line 525
     return-void
 
-    .line 464
+    .line 523
     :catchall_50
     move-exception p1
 
@@ -614,12 +902,12 @@
 .method public getSmsFormat()Ljava/lang/String;
     .registers 8
 
-    .line 470
+    .line 529
     invoke-direct {p0}, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->ensureTarget()Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 471
+    .line 530
     if-nez v0, :cond_b
 
     invoke-super {p0}, Landroid/telephony/ims/stub/ImsSmsImplBase;->getSmsFormat()Ljava/lang/String;
@@ -628,13 +916,13 @@
 
     return-object v0
 
-    .line 472
+    .line 531
     :cond_b
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v1
 
-    .line 474
+    .line 533
     :try_start_f
     iget-object v3, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mGetSmsFormat:Ljava/lang/reflect/Method;
 
@@ -656,7 +944,7 @@
 
     move-result-object v0
 
-    .line 475
+    .line 534
     instance-of v3, v0, Ljava/lang/String;
 
     if-eqz v3, :cond_28
@@ -672,18 +960,18 @@
     :try_end_2c
     .catchall {:try_start_f .. :try_end_2c} :catchall_30
 
-    .line 480
+    .line 539
     :goto_2c
     invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 475
+    .line 534
     return-object v0
 
-    .line 476
+    .line 535
     :catchall_30
     move-exception v0
 
-    .line 477
+    .line 536
     :try_start_31
     const-string v3, "SecCompatImsService"
 
@@ -705,20 +993,20 @@
 
     invoke-static {v3, v4, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 478
+    .line 537
     invoke-super {p0}, Landroid/telephony/ims/stub/ImsSmsImplBase;->getSmsFormat()Ljava/lang/String;
 
     move-result-object v0
     :try_end_4d
     .catchall {:try_start_31 .. :try_end_4d} :catchall_51
 
-    .line 480
+    .line 539
     invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 478
+    .line 537
     return-object v0
 
-    .line 480
+    .line 539
     :catchall_51
     move-exception v0
 
@@ -730,25 +1018,25 @@
 .method isSmsOverIpEnabled()Z
     .registers 9
 
-    .line 485
+    .line 544
     invoke-direct {p0}, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->ensureTarget()Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 486
+    .line 545
     const/4 v1, 0x0
 
     if-nez v0, :cond_8
 
     return v1
 
-    .line 487
+    .line 546
     :cond_8
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v2
 
-    .line 489
+    .line 548
     :try_start_c
     iget-object v4, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mGetSmsOverIp:Ljava/lang/reflect/Method;
 
@@ -768,7 +1056,7 @@
 
     move-result-object v0
 
-    .line 490
+    .line 549
     instance-of v4, v0, Ljava/lang/Boolean;
 
     if-eqz v4, :cond_2a
@@ -785,18 +1073,18 @@
 
     move v1, v5
 
-    .line 495
+    .line 554
     :cond_2a
     invoke-static {v2, v3}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 490
+    .line 549
     return v1
 
-    .line 491
+    .line 550
     :catchall_2e
     move-exception v0
 
-    .line 492
+    .line 551
     :try_start_2f
     const-string v4, "SecCompatImsService"
 
@@ -820,16 +1108,16 @@
     :try_end_47
     .catchall {:try_start_2f .. :try_end_47} :catchall_4c
 
-    .line 493
+    .line 552
     nop
 
-    .line 495
+    .line 554
     invoke-static {v2, v3}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 493
+    .line 552
     return v1
 
-    .line 495
+    .line 554
     :catchall_4c
     move-exception v0
 
@@ -841,10 +1129,10 @@
 .method public onReady()V
     .registers 3
 
-    .line 409
+    .line 412
     invoke-direct {p0}, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->ensureTarget()Ljava/lang/Object;
 
-    .line 410
+    .line 413
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -865,174 +1153,311 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 411
+    .line 414
     return-void
 .end method
 
 .method public sendSms(IILjava/lang/String;Ljava/lang/String;Z[B)V
-    .registers 16
+    .registers 23
 
-    .line 416
-    invoke-direct {p0}, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->ensureTarget()Ljava/lang/Object;
+    .line 455
+    move-object/from16 v1, p0
+
+    move/from16 v2, p1
+
+    move/from16 v3, p2
+
+    move-object/from16 v0, p3
+
+    invoke-direct/range {p0 .. p0}, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->ensureTarget()Ljava/lang/Object;
+
+    move-result-object v4
+
+    .line 456
+    const/4 v5, 0x4
+
+    const/4 v6, 0x1
+
+    if-nez v4, :cond_14
+
+    .line 457
+    invoke-virtual {v1, v2, v3, v5, v6}, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->onSendSmsResult(IIII)V
+
+    .line 459
+    return-void
+
+    .line 461
+    :cond_14
+    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
+
+    move-result-wide v7
+
+    .line 463
+    const/4 v9, 0x2
+
+    const-string v10, "SecCompatImsService"
+
+    const/4 v11, 0x3
+
+    const/4 v12, 0x0
+
+    if-eqz p5, :cond_3e
+
+    .line 464
+    :try_start_1f
+    iget-object v13, v1, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mSetRetryCount:Ljava/lang/reflect/Method;
+
+    new-array v14, v11, [Ljava/lang/Object;
+
+    iget v15, v1, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mSlotId:I
+
+    invoke-static {v15}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v15
+
+    aput-object v15, v14, v12
+
+    invoke-static/range {p1 .. p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v15
+
+    aput-object v15, v14, v6
+
+    invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v15
+
+    aput-object v15, v14, v9
+
+    invoke-virtual {v13, v4, v14}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_3e
+
+    .line 487
+    :catchall_3b
+    move-exception v0
+
+    goto/16 :goto_c6
+
+    .line 466
+    :cond_3e
+    :goto_3e
+    nop
+
+    .line 467
+    if-eqz p4, :cond_4b
+
+    invoke-virtual/range {p4 .. p4}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v13
+
+    if-eqz v13, :cond_48
+
+    goto :goto_4b
+
+    :cond_48
+    move-object/from16 v13, p4
+
+    goto :goto_80
+
+    .line 468
+    :cond_4b
+    :goto_4b
+    const-string v13, "3gpp2"
+
+    invoke-virtual {v13, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v13
+
+    if-eqz v13, :cond_56
+
+    .line 469
+    const-string v13, ""
+
+    goto :goto_80
+
+    .line 471
+    :cond_56
+    invoke-direct/range {p0 .. p0}, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->resolveSimSmscHex()Ljava/lang/String;
+
+    move-result-object v13
+
+    .line 472
+    if-eqz v13, :cond_62
+
+    invoke-virtual {v13}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v14
+
+    if-eqz v14, :cond_80
+
+    .line 473
+    :cond_62
+    iget-object v13, v1, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mGetMnoName:Ljava/lang/reflect/Method;
+
+    new-array v14, v12, [Ljava/lang/Object;
+
+    invoke-virtual {v13, v4, v14}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v13
+
+    check-cast v13, Ljava/lang/String;
+
+    .line 474
+    if-eqz v13, :cond_a5
+
+    const-string v14, "RJIL"
+
+    invoke-virtual {v13, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v14
+
+    if-nez v14, :cond_7e
+
+    const-string v14, "CTC"
+
+    invoke-virtual {v13, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v14
+
+    if-eqz v14, :cond_a5
+
+    .line 475
+    :cond_7e
+    const-string v13, "00"
+
+    .line 486
+    :cond_80
+    :goto_80
+    iget-object v14, v1, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mSendSms:Ljava/lang/reflect/Method;
+
+    const/4 v15, 0x6
+
+    new-array v15, v15, [Ljava/lang/Object;
+
+    iget v5, v1, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mSlotId:I
+
+    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v5
+
+    aput-object v5, v15, v12
+
+    invoke-static/range {p1 .. p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v5
+
+    aput-object v5, v15, v6
+
+    invoke-static/range {p2 .. p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v5
+
+    aput-object v5, v15, v9
+
+    aput-object v0, v15, v11
+
+    const/4 v5, 0x4
+
+    aput-object v13, v15, v5
+
+    const/4 v0, 0x5
+
+    aput-object p6, v15, v0
+
+    invoke-virtual {v14, v4, v15}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_e2
+
+    .line 477
+    :cond_a5
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "No SIM SMSC for mno="
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v4, "; falling back to CS/SGs"
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 417
-    const/4 v1, 0x2
+    invoke-static {v10, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    const/4 v2, 0x1
+    .line 479
+    const/4 v4, 0x4
 
-    if-nez v0, :cond_c
+    invoke-virtual {v1, v2, v3, v4, v6}, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->onSendSmsResult(IIII)V
+    :try_end_c2
+    .catchall {:try_start_1f .. :try_end_c2} :catchall_3b
 
-    .line 418
-    invoke-virtual {p0, p1, p2, v1, v2}, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->onSendSmsResult(IIII)V
+    .line 495
+    invoke-static {v7, v8}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 420
+    .line 481
     return-void
 
-    .line 422
-    :cond_c
-    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
+    .line 488
+    :goto_c6
+    :try_start_c6
+    new-instance v4, Ljava/lang/StringBuilder;
 
-    move-result-wide v3
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 424
-    const/4 v5, 0x0
+    const-string v5, "sendSms failed slot="
 
-    const/4 v6, 0x3
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    if-eqz p5, :cond_2f
+    iget v5, v1, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mSlotId:I
 
-    .line 425
-    :try_start_14
-    iget-object p5, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mSetRetryCount:Ljava/lang/reflect/Method;
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    new-array v7, v6, [Ljava/lang/Object;
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    iget v8, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mSlotId:I
+    move-result-object v4
 
-    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v10, v4, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    :try_end_dc
+    .catchall {:try_start_c6 .. :try_end_dc} :catchall_e7
 
-    move-result-object v8
+    .line 490
+    const/4 v4, 0x4
 
-    aput-object v8, v7, v5
+    :try_start_dd
+    invoke-virtual {v1, v2, v3, v4, v6}, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->onSendSmsResult(IIII)V
+    :try_end_e0
+    .catch Ljava/lang/RuntimeException; {:try_start_dd .. :try_end_e0} :catch_e1
+    .catchall {:try_start_dd .. :try_end_e0} :catchall_e7
 
-    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    .line 493
+    goto :goto_e2
 
-    move-result-object v8
+    .line 492
+    :catch_e1
+    move-exception v0
 
-    aput-object v8, v7, v2
+    .line 495
+    :goto_e2
+    invoke-static {v7, v8}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    .line 496
+    nop
 
-    move-result-object v8
-
-    aput-object v8, v7, v1
-
-    invoke-virtual {p5, v0, v7}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 427
-    :cond_2f
-    iget-object p5, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mSendSms:Ljava/lang/reflect/Method;
-
-    const/4 v7, 0x6
-
-    new-array v7, v7, [Ljava/lang/Object;
-
-    iget v8, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mSlotId:I
-
-    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v8
-
-    aput-object v8, v7, v5
-
-    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v5
-
-    aput-object v5, v7, v2
-
-    invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v5
-
-    aput-object v5, v7, v1
-
-    aput-object p3, v7, v6
-
-    const/4 p3, 0x4
-
-    aput-object p4, v7, p3
-
-    const/4 p3, 0x5
-
-    aput-object p6, v7, p3
-
-    invoke-virtual {p5, v0, v7}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-    :try_end_53
-    .catchall {:try_start_14 .. :try_end_53} :catchall_57
-
-    .line 436
-    :goto_53
-    invoke-static {v3, v4}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    .line 437
-    goto :goto_76
-
-    .line 428
-    :catchall_57
-    move-exception p3
-
-    .line 429
-    :try_start_58
-    const-string p4, "SecCompatImsService"
-
-    new-instance p5, Ljava/lang/StringBuilder;
-
-    invoke-direct {p5}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string p6, "sendSms failed slot="
-
-    invoke-virtual {p5, p6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget p6, p0, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->mSlotId:I
-
-    invoke-virtual {p5, p6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p5
-
-    invoke-static {p4, p5, p3}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-    :try_end_70
-    .catchall {:try_start_58 .. :try_end_70} :catchall_77
-
-    .line 431
-    :try_start_70
-    invoke-virtual {p0, p1, p2, v1, v2}, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;->onSendSmsResult(IIII)V
-    :try_end_73
-    .catch Ljava/lang/RuntimeException; {:try_start_70 .. :try_end_73} :catch_74
-    .catchall {:try_start_70 .. :try_end_73} :catchall_77
-
-    .line 434
-    goto :goto_53
-
-    .line 433
-    :catch_74
-    move-exception p1
-
-    goto :goto_53
-
-    .line 438
-    :goto_76
+    .line 497
     return-void
 
-    .line 436
-    :catchall_77
-    move-exception p1
+    .line 495
+    :catchall_e7
+    move-exception v0
 
-    invoke-static {v3, v4}, Landroid/os/Binder;->restoreCallingIdentity(J)V
+    invoke-static {v7, v8}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    throw p1
+    throw v0
 .end method
