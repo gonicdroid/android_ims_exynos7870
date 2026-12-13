@@ -5,13 +5,15 @@ compatible with LineageOS CUSTOM_APNS_FILE (vendor/lineage/tools/custom_apns.py)
 
 Sources:
   1. Samsung stock apns-conf XMLs (/home/gonic/lineage_17/APNS/*.xml)
-  2. Samsung OMC customer.xml files (Klaxosaur OMC CSC archive)
+  2. Priority Samsung OMC customer.xml trees (e.g. S23 Ultra optics/optics1/optics2)
+  3. Fallback Samsung OMC customer.xml files (Klaxosaur OMC CSC archive)
   Filtered against vendor/lineage base apns-conf.xml to avoid duplicates.
 """
 
 import argparse
 import glob
 import os
+import re
 import sys
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
@@ -96,44 +98,82 @@ def load_lineage_base(path):
     return existing_keys, raw_text
 
 
-def collect_samsung_apns(apns_dir, seen, entries):
+def _append_apn_element(el, seen, entries, key_to_idx, strip_tag=False):
+    if not has_ims_type(el.get("type", "")):
+        return False
+    mcc = el.get("mcc", "").strip()
+    mnc = el.get("mnc", "").strip()
+    apn = el.get("apn", "").strip()
+    if not (mcc and mnc and apn):
+        return False
+    mvno_type = el.get("mvno_type", "")
+    mvno_match = el.get("mvno_match_data", "")
+    key = norm_key(mcc, mnc, apn, mvno_type, mvno_match)
+    if key in seen:
+        return False
+    seen.add(key)
+    attrs = {}
+    for k in ALLOWED_ATTRS:
+        val = el.get(k)
+        if val is None or val == "":
+            continue
+        if k == "user_visible":
+            val = "false" if val in ("0", "false", "False") else "true"
+        elif k in ("protocol", "roaming_protocol"):
+            val = IP_MAP.get(val.strip().lower(), val.strip().upper())
+        attrs[k] = val
+    if "protocol" not in attrs:
+        attrs["protocol"] = "IPV4V6"
+    if "roaming_protocol" not in attrs:
+        attrs["roaming_protocol"] = attrs["protocol"]
+    base_name = (el.get("carrier") or "IMS").strip()
+    if strip_tag:
+        base_name = re.sub(r"\s*\[SEC-IMS-[^\]]+\]\s*$", "", base_name).strip() or "IMS"
+    entries.append((base_name, attrs))
+    if not (mvno_type or "").strip() and not (mvno_match or "").strip():
+        key_to_idx[key] = len(entries) - 1
+    return True
+
+
+def collect_seed_apns(seed_path, seen, entries, key_to_idx):
+    if not seed_path:
+        return 0
+    if not os.path.isfile(seed_path):
+        print(f"[WARN] Seed APNs file not found: {seed_path}", file=sys.stderr)
+        return 0
+    with open(seed_path, "r", encoding="utf-8") as f:
+        raw = f.read()
+    root = ET.fromstring(f"<apns>{raw}</apns>")
+    added = 0
+    for el in root.findall("apn"):
+        if _append_apn_element(el, seen, entries, key_to_idx, strip_tag=True):
+            added += 1
+    return added
+
+
+def collect_samsung_apns(apns_dir, seen, entries, key_to_idx):
+    if not apns_dir or not os.path.isdir(apns_dir):
+        return 0
+    added = 0
     for xml_path in sorted(glob.glob(os.path.join(apns_dir, "*.xml"))):
         root = ET.parse(xml_path).getroot()
         for el in root.findall("apn"):
-            if not has_ims_type(el.get("type", "")):
-                continue
-            mcc = el.get("mcc", "").strip()
-            mnc = el.get("mnc", "").strip()
-            apn = el.get("apn", "").strip()
-            if not (mcc and mnc and apn):
-                continue
-            key = norm_key(mcc, mnc, apn, el.get("mvno_type", ""), el.get("mvno_match_data", ""))
-            if key in seen:
-                continue
-            seen.add(key)
-            attrs = {}
-            for k in ALLOWED_ATTRS:
-                val = el.get(k)
-                if val is None or val == "":
-                    continue
-                if k == "user_visible":
-                    val = "false" if val in ("0", "false", "False") else "true"
-                elif k == "protocol" or k == "roaming_protocol":
-                    val = val.upper()
-                attrs[k] = val
-            if "protocol" not in attrs:
-                attrs["protocol"] = "IPV4V6"
-            if "roaming_protocol" not in attrs:
-                attrs["roaming_protocol"] = attrs["protocol"]
-            base_name = (el.get("carrier") or "IMS").strip()
-            entries.append((base_name, attrs))
+            if _append_apn_element(el, seen, entries, key_to_idx, strip_tag=False):
+                added += 1
+    return added
 
 
-def collect_omc_apns(omc_dir, seen, entries):
+def collect_omc_apns(omc_dir, seen, entries, key_to_idx, priority_seen=None, update_existing=False):
     if not os.path.isdir(omc_dir):
         print(f"[WARN] OMC dir not found: {omc_dir}", file=sys.stderr)
-        return
-    for cust_path in sorted(glob.glob(os.path.join(omc_dir, "*", "conf", "customer.xml"))):
+        return (0, 0)
+    added = 0
+    updated = 0
+    cust_paths = []
+    for rd, _, files in os.walk(omc_dir):
+        if "customer.xml" in files:
+            cust_paths.append(os.path.join(rd, "customer.xml"))
+    for cust_path in sorted(cust_paths):
         try:
             root = ET.parse(cust_path).getroot()
         except ET.ParseError as e:
@@ -178,6 +218,27 @@ def collect_omc_apns(omc_dir, seen, entries):
                     continue
                 mcc, mnc = mccmnc[:3], mccmnc[3:]
                 key = norm_key(mcc, mnc, apn)
+                if update_existing and key in key_to_idx:
+                    if priority_seen is not None and key in priority_seen:
+                        continue
+                    attrs = entries[key_to_idx[key]][1]
+                    changed = (
+                        attrs.get("protocol") != ip_ver
+                        or attrs.get("roaming_protocol") != roam_ver
+                    )
+                    attrs["protocol"] = ip_ver
+                    attrs["roaming_protocol"] = roam_ver
+                    if auth:
+                        attrs["authtype"] = auth
+                    if user:
+                        attrs["user"] = user
+                    if pwd:
+                        attrs["password"] = pwd
+                    if priority_seen is not None:
+                        priority_seen.add(key)
+                    if changed:
+                        updated += 1
+                    continue
                 if key in seen:
                     continue
                 seen.add(key)
@@ -197,6 +258,11 @@ def collect_omc_apns(omc_dir, seen, entries):
                 if pwd:
                     attrs["password"] = pwd
                 entries.append((f"{netname} {profname}".strip(), attrs))
+                key_to_idx[key] = len(entries) - 1
+                if priority_seen is not None:
+                    priority_seen.add(key)
+                added += 1
+    return (added, updated)
 
 
 def write_custom_apns(out_paths, raw_base, entries):
@@ -234,22 +300,38 @@ def write_custom_apns(out_paths, raw_base, entries):
 def main():
     parser = argparse.ArgumentParser(description="Build extended IMS APN list for CUSTOM_APNS_FILE")
     parser.add_argument("--lineage-apns", default=DEFAULT_LINEAGE_APNS)
+    parser.add_argument("--seed-apns", default=None)
     parser.add_argument("--samsung-dir", default=DEFAULT_SAMSUNG_DIR)
-    parser.add_argument("--omc-dir", default=DEFAULT_OMC_DIR)
+    parser.add_argument("--priority-omc-dir", nargs="*", default=[])
+    parser.add_argument("--omc-dir", nargs="+", default=[DEFAULT_OMC_DIR])
     parser.add_argument("--out", nargs="+", required=True)
     args = parser.parse_args()
 
     seen, raw_base = load_lineage_base(args.lineage_apns)
     base_count = len(seen)
     entries = []
-    collect_samsung_apns(args.samsung_dir, seen, entries)
-    samsung_count = len(entries)
-    collect_omc_apns(args.omc_dir, seen, entries)
-    omc_count = len(entries) - samsung_count
+    key_to_idx = {}
+    seed_count = collect_seed_apns(args.seed_apns, seen, entries, key_to_idx)
+    samsung_count = collect_samsung_apns(args.samsung_dir, seen, entries, key_to_idx)
+
+    priority_seen = set()
+    prio_added = 0
+    prio_updated = 0
+    for d in args.priority_omc_dir:
+        a, u = collect_omc_apns(d, seen, entries, key_to_idx, priority_seen, update_existing=True)
+        prio_added += a
+        prio_updated += u
+
+    omc_added = 0
+    for d in args.omc_dir:
+        a, _ = collect_omc_apns(d, seen, entries, key_to_idx, update_existing=False)
+        omc_added += a
 
     print(
         f"[INFO] Base Lineage IMS keys={base_count}, "
-        f"+Samsung={samsung_count}, +OMC={omc_count}, total added={len(entries)}"
+        f"+Seed={seed_count}, +Samsung={samsung_count}, "
+        f"+PriorityOMC={prio_added} (updated={prio_updated}), "
+        f"+FallbackOMC={omc_added}, total added={len(entries)}"
     )
     write_custom_apns(args.out, raw_base, entries)
 
