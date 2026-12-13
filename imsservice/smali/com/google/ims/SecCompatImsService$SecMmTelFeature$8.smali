@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/android/ims/internal/IImsCallSession;)V
     .registers 2
 
-    .line 1009
+    .line 1010
     iput-object p1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     invoke-direct {p0}, Lcom/android/ims/internal/IImsCallSession$Stub;-><init>()V
@@ -38,7 +38,7 @@
         }
     .end annotation
 
-    .line 1076
+    .line 1077
     invoke-interface {p0, p1, p2}, Lcom/android/ims/internal/IImsCallSession;->accept(ILandroid/telephony/ims/ImsStreamMediaProfile;)V
 
     return-void
@@ -52,7 +52,7 @@
         }
     .end annotation
 
-    .line 1081
+    .line 1082
     invoke-interface {p0, p1}, Lcom/android/ims/internal/IImsCallSession;->deflect(Ljava/lang/String;)V
 
     return-void
@@ -66,7 +66,7 @@
         }
     .end annotation
 
-    .line 1117
+    .line 1118
     invoke-interface {p0, p1}, Lcom/android/ims/internal/IImsCallSession;->extendToConference([Ljava/lang/String;)V
 
     return-void
@@ -80,7 +80,7 @@
         }
     .end annotation
 
-    .line 1037
+    .line 1038
     invoke-interface {p0, p1}, Lcom/android/ims/internal/IImsCallSession;->getProperty(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
@@ -96,7 +96,7 @@
         }
     .end annotation
 
-    .line 1096
+    .line 1097
     invoke-interface {p0, p1}, Lcom/android/ims/internal/IImsCallSession;->hold(Landroid/telephony/ims/ImsStreamMediaProfile;)V
 
     return-void
@@ -110,7 +110,7 @@
         }
     .end annotation
 
-    .line 1122
+    .line 1123
     invoke-interface {p0, p1}, Lcom/android/ims/internal/IImsCallSession;->inviteParticipants([Ljava/lang/String;)V
 
     return-void
@@ -124,7 +124,7 @@
         }
     .end annotation
 
-    .line 1086
+    .line 1087
     invoke-interface {p0, p1}, Lcom/android/ims/internal/IImsCallSession;->reject(I)V
 
     return-void
@@ -138,7 +138,7 @@
         }
     .end annotation
 
-    .line 1127
+    .line 1128
     invoke-interface {p0, p1}, Lcom/android/ims/internal/IImsCallSession;->removeParticipants([Ljava/lang/String;)V
 
     return-void
@@ -152,7 +152,7 @@
         }
     .end annotation
 
-    .line 1101
+    .line 1102
     invoke-interface {p0, p1}, Lcom/android/ims/internal/IImsCallSession;->resume(Landroid/telephony/ims/ImsStreamMediaProfile;)V
 
     return-void
@@ -166,7 +166,7 @@
         }
     .end annotation
 
-    .line 1132
+    .line 1133
     invoke-interface {p0, p1, p2}, Lcom/android/ims/internal/IImsCallSession;->sendDtmf(CLandroid/os/Message;)V
 
     return-void
@@ -180,7 +180,7 @@
         }
     .end annotation
 
-    .line 1173
+    .line 1174
     invoke-interface {p0, p1}, Lcom/android/ims/internal/IImsCallSession;->sendRttMessage(Ljava/lang/String;)V
 
     return-void
@@ -194,7 +194,7 @@
         }
     .end annotation
 
-    .line 1163
+    .line 1164
     invoke-interface {p0, p1}, Lcom/android/ims/internal/IImsCallSession;->sendRttModifyRequest(Landroid/telephony/ims/ImsCallProfile;)V
 
     return-void
@@ -208,7 +208,7 @@
         }
     .end annotation
 
-    .line 1168
+    .line 1169
     invoke-interface {p0, p1}, Lcom/android/ims/internal/IImsCallSession;->sendRttModifyResponse(Z)V
 
     return-void
@@ -222,7 +222,7 @@
         }
     .end annotation
 
-    .line 1147
+    .line 1148
     invoke-interface {p0, p1}, Lcom/android/ims/internal/IImsCallSession;->sendUssd(Ljava/lang/String;)V
 
     return-void
@@ -236,7 +236,7 @@
         }
     .end annotation
 
-    .line 1054
+    .line 1055
     invoke-interface {p0, p1}, Lcom/android/ims/internal/IImsCallSession;->setListener(Landroid/telephony/ims/aidl/IImsCallSessionListener;)V
 
     return-void
@@ -250,7 +250,7 @@
         }
     .end annotation
 
-    .line 1059
+    .line 1060
     invoke-interface {p0, p1}, Lcom/android/ims/internal/IImsCallSession;->setMute(Z)V
 
     return-void
@@ -264,7 +264,7 @@
         }
     .end annotation
 
-    .line 1064
+    .line 1065
     invoke-interface {p0, p1, p2}, Lcom/android/ims/internal/IImsCallSession;->start(Ljava/lang/String;Landroid/telephony/ims/ImsCallProfile;)V
 
     return-void
@@ -278,7 +278,7 @@
         }
     .end annotation
 
-    .line 1070
+    .line 1071
     invoke-interface {p0, p1, p2}, Lcom/android/ims/internal/IImsCallSession;->startConference([Ljava/lang/String;Landroid/telephony/ims/ImsCallProfile;)V
 
     return-void
@@ -292,7 +292,7 @@
         }
     .end annotation
 
-    .line 1137
+    .line 1138
     invoke-interface {p0, p1}, Lcom/android/ims/internal/IImsCallSession;->startDtmf(C)V
 
     return-void
@@ -306,7 +306,7 @@
         }
     .end annotation
 
-    .line 1091
+    .line 1092
     invoke-interface {p0, p1}, Lcom/android/ims/internal/IImsCallSession;->terminate(I)V
 
     return-void
@@ -320,7 +320,7 @@
         }
     .end annotation
 
-    .line 1112
+    .line 1113
     invoke-interface {p0, p1, p2}, Lcom/android/ims/internal/IImsCallSession;->update(ILandroid/telephony/ims/ImsStreamMediaProfile;)V
 
     return-void
@@ -336,7 +336,7 @@
         }
     .end annotation
 
-    .line 1076
+    .line 1077
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$h1mm85Z1a_ktb8Ag7s0accnKegw;
@@ -346,7 +346,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1077
+    .line 1078
     return-void
 .end method
 
@@ -358,7 +358,7 @@
         }
     .end annotation
 
-    .line 1012
+    .line 1013
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -370,7 +370,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1013
+    .line 1014
     return-void
 .end method
 
@@ -382,7 +382,7 @@
         }
     .end annotation
 
-    .line 1081
+    .line 1082
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$nH-uhSEsMGCCStY30VEPVDu9d_E;
@@ -392,7 +392,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1082
+    .line 1083
     return-void
 .end method
 
@@ -404,7 +404,7 @@
         }
     .end annotation
 
-    .line 1117
+    .line 1118
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$5bcfG4XyNomOx7O11hYL7UAIhg4;
@@ -414,7 +414,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1118
+    .line 1119
     return-void
 .end method
 
@@ -426,7 +426,7 @@
         }
     .end annotation
 
-    .line 1017
+    .line 1018
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -453,7 +453,7 @@
         }
     .end annotation
 
-    .line 1022
+    .line 1023
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -480,7 +480,7 @@
         }
     .end annotation
 
-    .line 1027
+    .line 1028
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -507,7 +507,7 @@
         }
     .end annotation
 
-    .line 1037
+    .line 1038
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$hAKjRyI98Xky7DjD2glM1n2JiyE;
@@ -532,7 +532,7 @@
         }
     .end annotation
 
-    .line 1032
+    .line 1033
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -559,7 +559,7 @@
         }
     .end annotation
 
-    .line 1042
+    .line 1043
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -590,7 +590,7 @@
         }
     .end annotation
 
-    .line 1152
+    .line 1153
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -617,7 +617,7 @@
         }
     .end annotation
 
-    .line 1096
+    .line 1097
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$kADRPIv6NLImxU0GBgWrSSOTv0c;
@@ -627,7 +627,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1097
+    .line 1098
     return-void
 .end method
 
@@ -639,7 +639,7 @@
         }
     .end annotation
 
-    .line 1122
+    .line 1123
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$b1Nel-RZEXx-lTD7KwmOC69rZ48;
@@ -649,7 +649,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1123
+    .line 1124
     return-void
 .end method
 
@@ -661,7 +661,7 @@
         }
     .end annotation
 
-    .line 1047
+    .line 1048
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -692,7 +692,7 @@
         }
     .end annotation
 
-    .line 1157
+    .line 1158
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -723,7 +723,7 @@
         }
     .end annotation
 
-    .line 1106
+    .line 1107
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -735,7 +735,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1107
+    .line 1108
     return-void
 .end method
 
@@ -747,7 +747,7 @@
         }
     .end annotation
 
-    .line 1086
+    .line 1087
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$VLAXoAphsz_NQBFuFgrLSP2Xoe8;
@@ -757,7 +757,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1087
+    .line 1088
     return-void
 .end method
 
@@ -769,7 +769,7 @@
         }
     .end annotation
 
-    .line 1127
+    .line 1128
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$-CgqrHv5NAmorlQbXvtWc8nVZyQ;
@@ -779,7 +779,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1128
+    .line 1129
     return-void
 .end method
 
@@ -791,7 +791,7 @@
         }
     .end annotation
 
-    .line 1101
+    .line 1102
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$gvyIrRFzznuw51G2x-Tm19VzLFU;
@@ -801,7 +801,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1102
+    .line 1103
     return-void
 .end method
 
@@ -813,7 +813,7 @@
         }
     .end annotation
 
-    .line 1132
+    .line 1133
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$Wz4_mvv4dRh4Wi1zKDJZNo86VS4;
@@ -823,7 +823,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1133
+    .line 1134
     return-void
 .end method
 
@@ -835,7 +835,7 @@
         }
     .end annotation
 
-    .line 1173
+    .line 1174
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$IfIT7QgGD8rL2rs6BqnUmy6uLTU;
@@ -845,7 +845,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1174
+    .line 1175
     return-void
 .end method
 
@@ -857,7 +857,7 @@
         }
     .end annotation
 
-    .line 1163
+    .line 1164
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$t7XLeMk6bmOM1_B6AL2zbVpUrWM;
@@ -867,7 +867,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1164
+    .line 1165
     return-void
 .end method
 
@@ -879,7 +879,7 @@
         }
     .end annotation
 
-    .line 1168
+    .line 1169
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$7EwBdqxzcqk0mjZlXeNAJrduiks;
@@ -889,7 +889,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1169
+    .line 1170
     return-void
 .end method
 
@@ -901,7 +901,7 @@
         }
     .end annotation
 
-    .line 1147
+    .line 1148
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$gAZ7TuO5wUvc1csBV2Kefh_aNzc;
@@ -911,7 +911,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1148
+    .line 1149
     return-void
 .end method
 
@@ -923,7 +923,7 @@
         }
     .end annotation
 
-    .line 1054
+    .line 1055
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$f50TyXonr-eGw7heFoFt6NFX3jU;
@@ -933,7 +933,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1055
+    .line 1056
     return-void
 .end method
 
@@ -945,7 +945,7 @@
         }
     .end annotation
 
-    .line 1059
+    .line 1060
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$Ece2vQt8bRFEznMMwMIlJh4sInw;
@@ -955,7 +955,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1060
+    .line 1061
     return-void
 .end method
 
@@ -967,7 +967,7 @@
         }
     .end annotation
 
-    .line 1064
+    .line 1065
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$o7-cMu9yVHt1FDRbhgRzaTciOWQ;
@@ -977,7 +977,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1065
+    .line 1066
     return-void
 .end method
 
@@ -989,7 +989,7 @@
         }
     .end annotation
 
-    .line 1070
+    .line 1071
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$v8Bx4NWFQqJyMqGgth8IIdyuZPY;
@@ -999,7 +999,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1071
+    .line 1072
     return-void
 .end method
 
@@ -1011,7 +1011,7 @@
         }
     .end annotation
 
-    .line 1137
+    .line 1138
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$wtMt2o99aRK7-qKUo3lzkc0BGmY;
@@ -1021,7 +1021,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1138
+    .line 1139
     return-void
 .end method
 
@@ -1033,7 +1033,7 @@
         }
     .end annotation
 
-    .line 1142
+    .line 1143
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -1045,7 +1045,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1143
+    .line 1144
     return-void
 .end method
 
@@ -1057,7 +1057,7 @@
         }
     .end annotation
 
-    .line 1091
+    .line 1092
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$xMwK5Ip78EhLh50pYPm3am7MOng;
@@ -1067,7 +1067,7 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1092
+    .line 1093
     return-void
 .end method
 
@@ -1079,7 +1079,7 @@
         }
     .end annotation
 
-    .line 1112
+    .line 1113
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;->val$base:Lcom/android/ims/internal/IImsCallSession;
 
     new-instance v1, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$8$J2LtGM-rC0GzKqPZZWL1nutsBk8;
@@ -1089,6 +1089,6 @@
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
     invoke-static {v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$1100(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
-    .line 1113
+    .line 1114
     return-void
 .end method

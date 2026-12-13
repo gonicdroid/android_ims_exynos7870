@@ -3908,28 +3908,6 @@
 
     .line 703
     :goto_0
-    iget-object v0, p0, Lcom/google/ims/ImsSmsImpl;->mContext:Landroid/content/Context;
-
-    const-string/jumbo v2, "phone"
-
-    invoke-virtual {v0, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/telephony/TelephonyManager;
-
-    .line 704
-    .local v0, "tm":Landroid/telephony/TelephonyManager;
-    iget v2, p0, Lcom/google/ims/ImsSmsImpl;->mTpmr:I
-
-    invoke-static {v2}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
-
-    move-result-object v2
-
-    const-string/jumbo v3, "persist.radio.tpmr_sms"
-
-    invoke-static {p2, v3, v2}, Landroid/telephony/TelephonyManager;->setTelephonyProperty(ILjava/lang/String;Ljava/lang/String;)V
-
     .line 706
     add-int/lit8 v2, v1, 0x2
 

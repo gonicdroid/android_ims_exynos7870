@@ -502,7 +502,8 @@ public class SecCompatImsService extends ImsService {
             if (target == null) return;
             long idToken = Binder.clearCallingIdentity();
             try {
-                mAckSms.invoke(target, mSlotId, token, messageRef, result);
+                int ref = (messageRef != 0) ? messageRef : token;
+                mAckSms.invoke(target, mSlotId, token, ref, result);
             } catch (Throwable t) {
                 Log.e(TAG, "acknowledgeSms failed slot=" + mSlotId, t);
             } finally {

@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/google/ims/SecCompatImsService$SecMmTelFeature;)V
     .registers 2
 
-    .line 590
+    .line 591
     iput-object p1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$2;->this$0:Lcom/google/ims/SecCompatImsService$SecMmTelFeature;
 
     invoke-direct {p0}, Lcom/android/ims/internal/IImsRegistrationListener$Stub;-><init>()V
@@ -35,7 +35,7 @@
 .method public registrationAssociatedUriChanged([Landroid/net/Uri;)V
     .registers 3
 
-    .line 654
+    .line 655
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$2;->this$0:Lcom/google/ims/SecCompatImsService$SecMmTelFeature;
 
     # getter for: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mReg:Lcom/google/ims/SecCompatImsService$SecImsRegistration;
@@ -45,20 +45,20 @@
 
     invoke-virtual {v0, p1}, Lcom/google/ims/SecCompatImsService$SecImsRegistration;->onSubscriberAssociatedUriChanged([Landroid/net/Uri;)V
 
-    .line 655
+    .line 656
     return-void
 .end method
 
 .method public registrationChangeFailed(ILandroid/telephony/ims/ImsReasonInfo;)V
     .registers 4
 
-    .line 659
+    .line 660
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->toImsRegTech(I)I
     invoke-static {p1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$700(I)I
 
     move-result p1
 
-    .line 660
+    .line 661
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$2;->this$0:Lcom/google/ims/SecCompatImsService$SecMmTelFeature;
 
     # getter for: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mReg:Lcom/google/ims/SecCompatImsService$SecImsRegistration;
@@ -68,14 +68,14 @@
 
     invoke-virtual {v0, p1, p2}, Lcom/google/ims/SecCompatImsService$SecImsRegistration;->onTechnologyChangeFailed(ILandroid/telephony/ims/ImsReasonInfo;)V
 
-    .line 661
+    .line 662
     return-void
 .end method
 
 .method public registrationConnected()V
     .registers 3
 
-    .line 593
+    .line 594
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$2;->this$0:Lcom/google/ims/SecCompatImsService$SecMmTelFeature;
 
     # getter for: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mReg:Lcom/google/ims/SecCompatImsService$SecImsRegistration;
@@ -87,20 +87,20 @@
 
     invoke-virtual {v0, v1}, Lcom/google/ims/SecCompatImsService$SecImsRegistration;->onRegistered(I)V
 
-    .line 594
+    .line 595
     return-void
 .end method
 
 .method public registrationConnectedWithRadioTech(I)V
     .registers 5
 
-    .line 603
+    .line 604
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->toImsRegTech(I)I
     invoke-static {p1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$700(I)I
 
     move-result v0
 
-    .line 604
+    .line 605
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -138,12 +138,12 @@
 
     invoke-static {v1, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 606
+    .line 607
     const/4 p1, -0x1
 
     if-eq v0, p1, :cond_3c
 
-    .line 607
+    .line 608
     iget-object p1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$2;->this$0:Lcom/google/ims/SecCompatImsService$SecMmTelFeature;
 
     # getter for: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mReg:Lcom/google/ims/SecCompatImsService$SecImsRegistration;
@@ -153,7 +153,7 @@
 
     invoke-virtual {p1, v0}, Lcom/google/ims/SecCompatImsService$SecImsRegistration;->onRegistered(I)V
 
-    .line 609
+    .line 610
     :cond_3c
     return-void
 .end method
@@ -161,7 +161,7 @@
 .method public registrationDisconnected(Landroid/telephony/ims/ImsReasonInfo;)V
     .registers 4
 
-    .line 621
+    .line 622
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -193,7 +193,7 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 622
+    .line 623
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$2;->this$0:Lcom/google/ims/SecCompatImsService$SecMmTelFeature;
 
     new-instance v1, Landroid/telephony/ims/feature/MmTelFeature$MmTelCapabilities;
@@ -202,7 +202,7 @@
 
     invoke-virtual {v0, v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->notifyCapabilitiesStatusChanged(Landroid/telephony/ims/feature/MmTelFeature$MmTelCapabilities;)V
 
-    .line 623
+    .line 624
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$2;->this$0:Lcom/google/ims/SecCompatImsService$SecMmTelFeature;
 
     # getter for: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mReg:Lcom/google/ims/SecCompatImsService$SecImsRegistration;
@@ -212,20 +212,20 @@
 
     invoke-virtual {v0, p1}, Lcom/google/ims/SecCompatImsService$SecImsRegistration;->onDeregistered(Landroid/telephony/ims/ImsReasonInfo;)V
 
-    .line 624
+    .line 625
     return-void
 .end method
 
 .method public registrationFeatureCapabilityChanged(I[I[I)V
     .registers 5
 
-    .line 641
+    .line 642
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->convertCapabilities([I)Landroid/telephony/ims/feature/MmTelFeature$MmTelCapabilities;
     invoke-static {p2}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$800([I)Landroid/telephony/ims/feature/MmTelFeature$MmTelCapabilities;
 
     move-result-object p2
 
-    .line 642
+    .line 643
     new-instance p3, Ljava/lang/StringBuilder;
 
     invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
@@ -263,19 +263,19 @@
 
     invoke-static {p3, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 644
+    .line 645
     iget-object p1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$2;->this$0:Lcom/google/ims/SecCompatImsService$SecMmTelFeature;
 
     invoke-virtual {p1, p2}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->notifyCapabilitiesStatusChanged(Landroid/telephony/ims/feature/MmTelFeature$MmTelCapabilities;)V
 
-    .line 645
+    .line 646
     return-void
 .end method
 
 .method public registrationProgressing()V
     .registers 3
 
-    .line 598
+    .line 599
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$2;->this$0:Lcom/google/ims/SecCompatImsService$SecMmTelFeature;
 
     # getter for: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mReg:Lcom/google/ims/SecCompatImsService$SecImsRegistration;
@@ -287,25 +287,25 @@
 
     invoke-virtual {v0, v1}, Lcom/google/ims/SecCompatImsService$SecImsRegistration;->onRegistering(I)V
 
-    .line 599
+    .line 600
     return-void
 .end method
 
 .method public registrationProgressingWithRadioTech(I)V
     .registers 3
 
-    .line 613
+    .line 614
     # invokes: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->toImsRegTech(I)I
     invoke-static {p1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->access$700(I)I
 
     move-result p1
 
-    .line 614
+    .line 615
     const/4 v0, -0x1
 
     if-eq p1, v0, :cond_10
 
-    .line 615
+    .line 616
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$2;->this$0:Lcom/google/ims/SecCompatImsService$SecMmTelFeature;
 
     # getter for: Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mReg:Lcom/google/ims/SecCompatImsService$SecImsRegistration;
@@ -315,7 +315,7 @@
 
     invoke-virtual {v0, p1}, Lcom/google/ims/SecCompatImsService$SecImsRegistration;->onRegistering(I)V
 
-    .line 617
+    .line 618
     :cond_10
     return-void
 .end method
@@ -323,32 +323,32 @@
 .method public registrationResumed()V
     .registers 1
 
-    .line 628
+    .line 629
     return-void
 .end method
 
 .method public registrationServiceCapabilityChanged(II)V
     .registers 3
 
-    .line 636
+    .line 637
     return-void
 .end method
 
 .method public registrationSuspended()V
     .registers 1
 
-    .line 632
+    .line 633
     return-void
 .end method
 
 .method public voiceMessageCountUpdate(I)V
     .registers 3
 
-    .line 649
+    .line 650
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$2;->this$0:Lcom/google/ims/SecCompatImsService$SecMmTelFeature;
 
     invoke-virtual {v0, p1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->notifyVoiceMessageCountUpdate(I)V
 
-    .line 650
+    .line 651
     return-void
 .end method

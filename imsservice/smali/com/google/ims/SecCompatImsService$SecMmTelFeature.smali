@@ -51,60 +51,60 @@
 .method constructor <init>(Landroid/content/Context;ILcom/google/ims/SecCompatImsService$SecImsRegistration;)V
     .registers 5
 
-    .line 664
+    .line 665
     invoke-direct {p0}, Landroid/telephony/ims/feature/MmTelFeature;-><init>()V
 
-    .line 564
+    .line 565
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
     iput-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSmsLock:Ljava/lang/Object;
 
-    .line 566
+    .line 567
     const/4 v0, 0x1
 
     iput v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSessionId:I
 
-    .line 567
+    .line 568
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mRemoved:Z
 
-    .line 568
+    .line 569
     iput-boolean v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSessionOpened:Z
 
-    .line 569
+    .line 570
     iput-boolean v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mReceiverRegistered:Z
 
-    .line 571
+    .line 572
     new-instance v0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$1;
 
     invoke-direct {v0, p0}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$1;-><init>(Lcom/google/ims/SecCompatImsService$SecMmTelFeature;)V
 
     iput-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mIncomingReceiver:Landroid/content/BroadcastReceiver;
 
-    .line 589
+    .line 590
     new-instance v0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$2;
 
     invoke-direct {v0, p0}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$2;-><init>(Lcom/google/ims/SecCompatImsService$SecMmTelFeature;)V
 
     iput-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mFanoutListener:Lcom/android/ims/internal/IImsRegistrationListener;
 
-    .line 665
+    .line 666
     invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mContext:Landroid/content/Context;
 
-    .line 666
+    .line 667
     iput p2, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSlotId:I
 
-    .line 667
+    .line 668
     iput-object p3, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mReg:Lcom/google/ims/SecCompatImsService$SecImsRegistration;
 
-    .line 668
+    .line 669
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -121,19 +121,19 @@
 
     iput-object p1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mIncomingAction:Ljava/lang/String;
 
-    .line 669
+    .line 670
     const/4 p1, 0x2
 
     invoke-virtual {p0, p1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->setFeatureState(I)V
 
-    .line 670
+    .line 671
     iget-object p1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mContext:Landroid/content/Context;
 
     iget p2, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSlotId:I
 
     invoke-static {p1, p2}, Lcom/google/ims/SecCompatImsService;->ensureImsApnAsync(Landroid/content/Context;I)V
 
-    .line 671
+    .line 672
     return-void
 .end method
 
@@ -145,7 +145,7 @@
         }
     .end annotation
 
-    .line 559
+    .line 560
     invoke-static {p0}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->runWithClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;)V
 
     return-void
@@ -159,7 +159,7 @@
         }
     .end annotation
 
-    .line 559
+    .line 560
     invoke-static {p0}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->withClearedIdentity(Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionCall;)Ljava/lang/Object;
 
     move-result-object p0
@@ -170,7 +170,7 @@
 .method static synthetic access$200(Lcom/google/ims/SecCompatImsService$SecMmTelFeature;)Ljava/lang/String;
     .registers 1
 
-    .line 559
+    .line 560
     iget-object p0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mIncomingAction:Ljava/lang/String;
 
     return-object p0
@@ -179,7 +179,7 @@
 .method static synthetic access$300(Lcom/google/ims/SecCompatImsService$SecMmTelFeature;)I
     .registers 1
 
-    .line 559
+    .line 560
     iget p0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSlotId:I
 
     return p0
@@ -188,7 +188,7 @@
 .method static synthetic access$400(Lcom/android/ims/internal/IImsCallSession;)Lcom/android/ims/internal/IImsCallSession;
     .registers 1
 
-    .line 559
+    .line 560
     invoke-static {p0}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->wrapCallSession(Lcom/android/ims/internal/IImsCallSession;)Lcom/android/ims/internal/IImsCallSession;
 
     move-result-object p0
@@ -199,7 +199,7 @@
 .method static synthetic access$500(Lcom/google/ims/SecCompatImsService$SecMmTelFeature;)I
     .registers 1
 
-    .line 559
+    .line 560
     iget p0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSessionId:I
 
     return p0
@@ -208,7 +208,7 @@
 .method static synthetic access$600(Lcom/google/ims/SecCompatImsService$SecMmTelFeature;)Lcom/google/ims/SecCompatImsService$SecImsRegistration;
     .registers 1
 
-    .line 559
+    .line 560
     iget-object p0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mReg:Lcom/google/ims/SecCompatImsService$SecImsRegistration;
 
     return-object p0
@@ -217,7 +217,7 @@
 .method static synthetic access$700(I)I
     .registers 1
 
-    .line 559
+    .line 560
     invoke-static {p0}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->toImsRegTech(I)I
 
     move-result p0
@@ -228,7 +228,7 @@
 .method static synthetic access$800([I)Landroid/telephony/ims/feature/MmTelFeature$MmTelCapabilities;
     .registers 1
 
-    .line 559
+    .line 560
     invoke-static {p0}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->convertCapabilities([I)Landroid/telephony/ims/feature/MmTelFeature$MmTelCapabilities;
 
     move-result-object p0
@@ -239,24 +239,24 @@
 .method private static convertCapabilities([I)Landroid/telephony/ims/feature/MmTelFeature$MmTelCapabilities;
     .registers 8
 
-    .line 694
+    .line 695
     new-instance v0, Landroid/telephony/ims/feature/MmTelFeature$MmTelCapabilities;
 
     invoke-direct {v0}, Landroid/telephony/ims/feature/MmTelFeature$MmTelCapabilities;-><init>()V
 
-    .line 695
+    .line 696
     if-nez p0, :cond_8
 
-    .line 696
+    .line 697
     return-object v0
 
-    .line 698
+    .line 699
     :cond_8
     const/16 v1, 0x8
 
     new-array v2, v1, [Z
 
-    .line 699
+    .line 700
     const/4 v3, 0x0
 
     move v4, v3
@@ -272,7 +272,7 @@
 
     if-ge v4, v5, :cond_20
 
-    .line 700
+    .line 701
     aget v5, p0, v4
 
     if-ne v5, v4, :cond_1a
@@ -285,12 +285,12 @@
     :goto_1b
     aput-boolean v6, v2, v4
 
-    .line 699
+    .line 700
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_e
 
-    .line 702
+    .line 703
     :cond_20
     aget-boolean p0, v2, v3
 
@@ -302,11 +302,11 @@
 
     if-eqz p0, :cond_2c
 
-    .line 703
+    .line 704
     :cond_29
     invoke-virtual {v0, v6}, Landroid/telephony/ims/feature/MmTelFeature$MmTelCapabilities;->addCapabilities(I)V
 
-    .line 705
+    .line 706
     :cond_2c
     aget-boolean p0, v2, v6
 
@@ -318,11 +318,11 @@
 
     if-eqz p0, :cond_38
 
-    .line 706
+    .line 707
     :cond_35
     invoke-virtual {v0, v3}, Landroid/telephony/ims/feature/MmTelFeature$MmTelCapabilities;->addCapabilities(I)V
 
-    .line 708
+    .line 709
     :cond_38
     const/4 p0, 0x4
 
@@ -336,11 +336,11 @@
 
     if-eqz v3, :cond_45
 
-    .line 709
+    .line 710
     :cond_42
     invoke-virtual {v0, p0}, Landroid/telephony/ims/feature/MmTelFeature$MmTelCapabilities;->addCapabilities(I)V
 
-    .line 711
+    .line 712
     :cond_45
     const/4 p0, 0x6
 
@@ -354,11 +354,11 @@
 
     if-eqz p0, :cond_52
 
-    .line 712
+    .line 713
     :cond_4f
     invoke-virtual {v0, v1}, Landroid/telephony/ims/feature/MmTelFeature$MmTelCapabilities;->addCapabilities(I)V
 
-    .line 714
+    .line 715
     :cond_52
     return-object v0
 .end method
@@ -366,7 +366,7 @@
 .method private static convertCapability(II)I
     .registers 6
 
-    .line 718
+    .line 719
     const/16 v0, 0x8
 
     const/4 v1, 0x4
@@ -377,7 +377,7 @@
 
     if-nez p1, :cond_16
 
-    .line 719
+    .line 720
     if-eq p0, v3, :cond_14
 
     if-eq p0, v2, :cond_13
@@ -386,7 +386,7 @@
 
     if-eq p0, v0, :cond_10
 
-    .line 727
+    .line 728
     goto :goto_28
 
     :cond_10
@@ -394,25 +394,25 @@
 
     return p0
 
-    .line 725
+    .line 726
     :cond_12
     return v1
 
-    .line 723
+    .line 724
     :cond_13
     return v3
 
-    .line 721
+    .line 722
     :cond_14
     const/4 p0, 0x0
 
     return p0
 
-    .line 729
+    .line 730
     :cond_16
     if-ne p1, v3, :cond_28
 
-    .line 730
+    .line 731
     if-eq p0, v3, :cond_27
 
     if-eq p0, v2, :cond_25
@@ -423,29 +423,29 @@
 
     goto :goto_28
 
-    .line 738
+    .line 739
     :cond_21
     const/4 p0, 0x7
 
     return p0
 
-    .line 736
+    .line 737
     :cond_23
     const/4 p0, 0x5
 
     return p0
 
-    .line 734
+    .line 735
     :cond_25
     const/4 p0, 0x3
 
     return p0
 
-    .line 732
+    .line 733
     :cond_27
     return v2
 
-    .line 741
+    .line 742
     :cond_28
     :goto_28
     const/4 p0, -0x1
@@ -456,14 +456,14 @@
 .method private createIncomingCallPendingIntent()Landroid/app/PendingIntent;
     .registers 5
 
-    .line 745
+    .line 746
     new-instance v0, Landroid/content/Intent;
 
     iget-object v1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mIncomingAction:Ljava/lang/String;
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 746
+    .line 747
     iget-object v1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mContext:Landroid/content/Context;
 
     invoke-virtual {v1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
@@ -472,7 +472,7 @@
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 747
+    .line 748
     iget-object v1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mContext:Landroid/content/Context;
 
     iget v2, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSlotId:I
@@ -489,18 +489,18 @@
 .method private getSmsImplInstance()Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;
     .registers 5
 
-    .line 818
+    .line 819
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSmsLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 819
+    .line 820
     :try_start_3
     iget-object v1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSmsImpl:Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;
 
     if-nez v1, :cond_12
 
-    .line 820
+    .line 821
     new-instance v1, Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;
 
     iget-object v2, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mContext:Landroid/content/Context;
@@ -511,7 +511,7 @@
 
     iput-object v1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSmsImpl:Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;
 
-    .line 822
+    .line 823
     :cond_12
     iget-object v1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSmsImpl:Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;
 
@@ -519,7 +519,7 @@
 
     return-object v1
 
-    .line 823
+    .line 824
     :catchall_16
     move-exception v1
 
@@ -538,7 +538,7 @@
         }
     .end annotation
 
-    .line 812
+    .line 813
     invoke-interface {p1, p0}, Lcom/android/ims/internal/IImsService;->close(I)V
 
     return-void
@@ -552,27 +552,27 @@
         }
     .end annotation
 
-    .line 997
+    .line 998
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v0
 
-    .line 999
+    .line 1000
     :try_start_4
     invoke-interface {p0}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionAction;->run()V
     :try_end_7
     .catchall {:try_start_4 .. :try_end_7} :catchall_c
 
-    .line 1001
+    .line 1002
     invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 1002
+    .line 1003
     nop
 
-    .line 1003
+    .line 1004
     return-void
 
-    .line 1001
+    .line 1002
     :catchall_c
     move-exception p0
 
@@ -590,7 +590,7 @@
         }
     .end annotation
 
-    .line 897
+    .line 898
     move-object v8, p0
 
     move/from16 v9, p3
@@ -607,7 +607,7 @@
 
     move-result v10
 
-    .line 898
+    .line 899
     invoke-virtual/range {p2 .. p2}, Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;->getRadioTech()I
 
     move-result v0
@@ -616,7 +616,7 @@
 
     move-result v11
 
-    .line 899
+    .line 900
     const/4 v0, -0x1
 
     if-eq v10, v0, :cond_92
@@ -625,7 +625,7 @@
 
     goto/16 :goto_92
 
-    .line 903
+    .line 904
     :cond_1e
     new-instance v12, Ljava/util/concurrent/CountDownLatch;
 
@@ -633,7 +633,7 @@
 
     invoke-direct {v12, v13}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
 
-    .line 904
+    .line 905
     new-instance v14, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$4;
 
     move-object v0, v14
@@ -658,28 +658,28 @@
 
     invoke-interface {v0, v10, v11, v9, v14}, Lcom/android/ims/internal/IImsConfig;->setFeatureValue(IIILcom/android/ims/ImsConfigListener;)V
 
-    .line 915
+    .line 916
     const-wide/16 v0, 0x7d0
 
     sget-object v2, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
 
     invoke-virtual {v12, v0, v1, v2}, Ljava/util/concurrent/CountDownLatch;->await(JLjava/util/concurrent/TimeUnit;)Z
 
-    .line 916
+    .line 917
     invoke-virtual/range {p2 .. p2}, Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;->getCapability()I
 
     move-result v0
 
     if-ne v0, v13, :cond_91
 
-    .line 917
+    .line 918
     invoke-virtual/range {p2 .. p2}, Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;->getRadioTech()I
 
     move-result v0
 
     if-nez v0, :cond_91
 
-    .line 918
+    .line 919
     iget v0, v8, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSlotId:I
 
     if-nez v0, :cond_53
@@ -691,13 +691,13 @@
     :cond_53
     const-string v0, "voicecall_type2"
 
-    .line 919
+    .line 920
     :goto_55
     if-ne v9, v13, :cond_58
 
     const/4 v13, 0x0
 
-    .line 920
+    .line 921
     :cond_58
     iget-object v1, v8, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mContext:Landroid/content/Context;
 
@@ -707,7 +707,7 @@
 
     invoke-static {v1, v0, v13}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 
-    .line 921
+    .line 922
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -746,11 +746,11 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 924
+    .line 925
     :cond_91
     return-void
 
-    .line 901
+    .line 902
     :cond_92
     :goto_92
     return-void
@@ -759,7 +759,7 @@
 .method private static toImsRegTech(I)I
     .registers 3
 
-    .line 674
+    .line 675
     if-eqz p0, :cond_12
 
     const/16 v0, 0xe
@@ -768,7 +768,7 @@
 
     goto :goto_12
 
-    .line 677
+    .line 678
     :cond_7
     const/4 v0, 0x1
 
@@ -780,18 +780,18 @@
 
     goto :goto_11
 
-    .line 680
+    .line 681
     :cond_f
     const/4 p0, -0x1
 
     return p0
 
-    .line 678
+    .line 679
     :cond_11
     :goto_11
     return v0
 
-    .line 675
+    .line 676
     :cond_12
     :goto_12
     const/4 p0, 0x0
@@ -802,26 +802,26 @@
 .method private static toNetworkType(I)I
     .registers 2
 
-    .line 684
+    .line 685
     if-nez p0, :cond_5
 
-    .line 685
+    .line 686
     const/16 p0, 0xd
 
     return p0
 
-    .line 687
+    .line 688
     :cond_5
     const/4 v0, 0x1
 
     if-ne p0, v0, :cond_b
 
-    .line 688
+    .line 689
     const/16 p0, 0x12
 
     return p0
 
-    .line 690
+    .line 691
     :cond_b
     const/4 p0, 0x0
 
@@ -831,7 +831,7 @@
 .method private tryOpenSession(Landroid/app/PendingIntent;)Z
     .registers 10
 
-    .line 752
+    .line 753
     const-string v0, "SecCompatImsService"
 
     # invokes: Lcom/google/ims/SecCompatImsService;->getIms()Lcom/android/ims/internal/IImsService;
@@ -839,7 +839,7 @@
 
     move-result-object v1
 
-    .line 753
+    .line 754
     const/4 v2, 0x0
 
     if-eqz v1, :cond_6f
@@ -850,13 +850,13 @@
 
     goto :goto_6f
 
-    .line 756
+    .line 757
     :cond_e
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v3
 
-    .line 758
+    .line 759
     :try_start_12
     iget v5, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSlotId:I
 
@@ -868,13 +868,13 @@
 
     move-result p1
 
-    .line 759
+    .line 760
     if-lez p1, :cond_1f
 
-    .line 760
+    .line 761
     iput p1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSessionId:I
 
-    .line 762
+    .line 763
     :cond_1f
     iget p1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSlotId:I
 
@@ -882,10 +882,10 @@
 
     invoke-interface {v1, p1, v7, v5}, Lcom/android/ims/internal/IImsService;->addRegistrationListener(IILcom/android/ims/internal/IImsRegistrationListener;)V
 
-    .line 763
+    .line 764
     iput-boolean v7, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSessionOpened:Z
 
-    .line 764
+    .line 765
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -915,26 +915,26 @@
     .catch Landroid/os/RemoteException; {:try_start_12 .. :try_end_48} :catch_4f
     .catchall {:try_start_12 .. :try_end_48} :catchall_4d
 
-    .line 765
+    .line 766
     nop
 
-    .line 770
+    .line 771
     invoke-static {v3, v4}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 765
+    .line 766
     return v7
 
-    .line 770
+    .line 771
     :catchall_4d
     move-exception p1
 
     goto :goto_6b
 
-    .line 766
+    .line 767
     :catch_4f
     move-exception p1
 
-    .line 767
+    .line 768
     :try_start_50
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -956,22 +956,22 @@
     :try_end_66
     .catchall {:try_start_50 .. :try_end_66} :catchall_4d
 
-    .line 768
+    .line 769
     nop
 
-    .line 770
+    .line 771
     invoke-static {v3, v4}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 768
+    .line 769
     return v2
 
-    .line 770
+    .line 771
     :goto_6b
     invoke-static {v3, v4}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
     throw p1
 
-    .line 754
+    .line 755
     :cond_6f
     :goto_6f
     return v2
@@ -995,12 +995,12 @@
         }
     .end annotation
 
-    .line 988
+    .line 989
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v0
 
-    .line 990
+    .line 991
     :try_start_4
     invoke-interface {p0}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$SessionCall;->run()Ljava/lang/Object;
 
@@ -1008,13 +1008,13 @@
     :try_end_8
     .catchall {:try_start_4 .. :try_end_8} :catchall_c
 
-    .line 992
+    .line 993
     invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 990
+    .line 991
     return-object p0
 
-    .line 992
+    .line 993
     :catchall_c
     move-exception p0
 
@@ -1026,15 +1026,15 @@
 .method private static wrapCallSession(Lcom/android/ims/internal/IImsCallSession;)Lcom/android/ims/internal/IImsCallSession;
     .registers 2
 
-    .line 1006
+    .line 1007
     if-nez p0, :cond_4
 
-    .line 1007
+    .line 1008
     const/4 p0, 0x0
 
     return-object p0
 
-    .line 1009
+    .line 1010
     :cond_4
     new-instance v0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$8;
 
@@ -1048,30 +1048,30 @@
 .method public changeEnabledCapabilities(Landroid/telephony/ims/feature/CapabilityChangeRequest;Landroid/telephony/ims/feature/ImsFeature$CapabilityCallbackProxy;)V
     .registers 9
 
-    .line 872
+    .line 873
     if-nez p1, :cond_3
 
     return-void
 
-    .line 873
+    .line 874
     :cond_3
     # invokes: Lcom/google/ims/SecCompatImsService;->getIms()Lcom/android/ims/internal/IImsService;
     invoke-static {}, Lcom/google/ims/SecCompatImsService;->access$900()Lcom/android/ims/internal/IImsService;
 
     move-result-object v0
 
-    .line 874
+    .line 875
     if-nez v0, :cond_a
 
     return-void
 
-    .line 875
+    .line 876
     :cond_a
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v1
 
-    .line 877
+    .line 878
     :try_start_e
     iget v3, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSlotId:I
 
@@ -1083,16 +1083,16 @@
     .catch Ljava/lang/InterruptedException; {:try_start_e .. :try_end_14} :catch_4e
     .catchall {:try_start_e .. :try_end_14} :catchall_4c
 
-    .line 878
+    .line 879
     if-nez v0, :cond_1a
 
-    .line 890
+    .line 891
     invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 878
+    .line 879
     return-void
 
-    .line 880
+    .line 881
     :cond_1a
     :try_start_1a
     invoke-virtual {p1}, Landroid/telephony/ims/feature/CapabilityChangeRequest;->getCapabilitiesToDisable()Ljava/util/List;
@@ -1116,15 +1116,15 @@
 
     check-cast v4, Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;
 
-    .line 881
+    .line 882
     const/4 v5, 0x0
 
     invoke-direct {p0, v0, v4, v5, p2}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->setSingleCapability(Lcom/android/ims/internal/IImsConfig;Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;ILandroid/telephony/ims/feature/ImsFeature$CapabilityCallbackProxy;)V
 
-    .line 882
+    .line 883
     goto :goto_22
 
-    .line 884
+    .line 885
     :cond_33
     invoke-virtual {p1}, Landroid/telephony/ims/feature/CapabilityChangeRequest;->getCapabilitiesToEnable()Ljava/util/List;
 
@@ -1147,7 +1147,7 @@
 
     check-cast v3, Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;
 
-    .line 885
+    .line 886
     const/4 v4, 0x1
 
     invoke-direct {p0, v0, v3, v4, p2}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->setSingleCapability(Lcom/android/ims/internal/IImsConfig;Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;ILandroid/telephony/ims/feature/ImsFeature$CapabilityCallbackProxy;)V
@@ -1156,20 +1156,20 @@
     .catch Ljava/lang/InterruptedException; {:try_start_1a .. :try_end_4b} :catch_4e
     .catchall {:try_start_1a .. :try_end_4b} :catchall_4c
 
-    .line 886
+    .line 887
     goto :goto_3b
 
-    .line 890
+    .line 891
     :catchall_4c
     move-exception p1
 
     goto :goto_5b
 
-    .line 887
+    .line 888
     :catch_4e
     move-exception p1
 
-    .line 888
+    .line 889
     :try_start_4f
     const-string p2, "SecCompatImsService"
 
@@ -1179,17 +1179,17 @@
     :try_end_56
     .catchall {:try_start_4f .. :try_end_56} :catchall_4c
 
-    .line 890
+    .line 891
     :cond_56
     invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 891
+    .line 892
     nop
 
-    .line 892
+    .line 893
     return-void
 
-    .line 890
+    .line 891
     :goto_5b
     invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
@@ -1199,7 +1199,7 @@
 .method public createCallProfile(II)Landroid/telephony/ims/ImsCallProfile;
     .registers 4
 
-    .line 928
+    .line 929
     new-instance v0, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$PWYu7whClJ1ArGoKu8dJ9cSKzUk;
 
     invoke-direct {v0, p0, p1, p2}, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$PWYu7whClJ1ArGoKu8dJ9cSKzUk;-><init>(Lcom/google/ims/SecCompatImsService$SecMmTelFeature;II)V
@@ -1221,7 +1221,7 @@
 .method public createCallSessionInterface(Landroid/telephony/ims/ImsCallProfile;)Lcom/android/ims/internal/IImsCallSession;
     .registers 4
 
-    .line 934
+    .line 935
     new-instance v0, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$TbTc15emZXBLGl870SkNLsigLuQ;
 
     invoke-direct {v0, p0, p1}, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$TbTc15emZXBLGl870SkNLsigLuQ;-><init>(Lcom/google/ims/SecCompatImsService$SecMmTelFeature;Landroid/telephony/ims/ImsCallProfile;)V
@@ -1247,7 +1247,7 @@
 .method public getEcbm()Landroid/telephony/ims/stub/ImsEcbmImplBase;
     .registers 4
 
-    .line 952
+    .line 953
     new-instance v0, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$g6y_Xw4-bQ6eOZN1hiWbd3-3F1w;
 
     invoke-direct {v0, p0}, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$g6y_Xw4-bQ6eOZN1hiWbd3-3F1w;-><init>(Lcom/google/ims/SecCompatImsService$SecMmTelFeature;)V
@@ -1263,7 +1263,7 @@
 
     check-cast v0, Lcom/android/ims/internal/IImsEcbm;
 
-    .line 954
+    .line 955
     new-instance v1, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$6;
 
     invoke-direct {v1, p0, v0}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$6;-><init>(Lcom/google/ims/SecCompatImsService$SecMmTelFeature;Lcom/android/ims/internal/IImsEcbm;)V
@@ -1274,7 +1274,7 @@
 .method public getMultiEndpoint()Landroid/telephony/ims/stub/ImsMultiEndpointImplBase;
     .registers 4
 
-    .line 964
+    .line 965
     new-instance v0, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$UwMh8zhu632IZtHHaD1RPI8Gd2M;
 
     invoke-direct {v0, p0}, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$UwMh8zhu632IZtHHaD1RPI8Gd2M;-><init>(Lcom/google/ims/SecCompatImsService$SecMmTelFeature;)V
@@ -1290,7 +1290,7 @@
 
     check-cast v0, Lcom/android/ims/internal/IImsMultiEndpoint;
 
-    .line 966
+    .line 967
     new-instance v1, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$7;
 
     invoke-direct {v1, p0, v0}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$7;-><init>(Lcom/google/ims/SecCompatImsService$SecMmTelFeature;Lcom/android/ims/internal/IImsMultiEndpoint;)V
@@ -1301,7 +1301,7 @@
 .method public getSmsImplementation()Landroid/telephony/ims/stub/ImsSmsImplBase;
     .registers 2
 
-    .line 828
+    .line 829
     invoke-direct {p0}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->getSmsImplInstance()Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;
 
     move-result-object v0
@@ -1312,7 +1312,7 @@
 .method public getUt()Landroid/telephony/ims/stub/ImsUtImplBase;
     .registers 4
 
-    .line 940
+    .line 941
     new-instance v0, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$WVcr6_-jLjJEaTpnDSTIfbl6lAU;
 
     invoke-direct {v0, p0}, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$WVcr6_-jLjJEaTpnDSTIfbl6lAU;-><init>(Lcom/google/ims/SecCompatImsService$SecMmTelFeature;)V
@@ -1328,7 +1328,7 @@
 
     check-cast v0, Lcom/android/ims/internal/IImsUt;
 
-    .line 942
+    .line 943
     new-instance v1, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$5;
 
     invoke-direct {v1, p0, v0}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$5;-><init>(Lcom/google/ims/SecCompatImsService$SecMmTelFeature;Lcom/android/ims/internal/IImsUt;)V
@@ -1344,7 +1344,7 @@
         }
     .end annotation
 
-    .line 929
+    .line 930
     iget v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSessionId:I
 
     invoke-interface {p3, v0, p1, p2}, Lcom/android/ims/internal/IImsService;->createCallProfile(III)Landroid/telephony/ims/ImsCallProfile;
@@ -1362,7 +1362,7 @@
         }
     .end annotation
 
-    .line 935
+    .line 936
     iget v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSessionId:I
 
     const/4 v1, 0x0
@@ -1382,7 +1382,7 @@
         }
     .end annotation
 
-    .line 953
+    .line 954
     iget v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSessionId:I
 
     invoke-interface {p1, v0}, Lcom/android/ims/internal/IImsService;->getEcbmInterface(I)Lcom/android/ims/internal/IImsEcbm;
@@ -1400,7 +1400,7 @@
         }
     .end annotation
 
-    .line 965
+    .line 966
     iget v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSessionId:I
 
     invoke-interface {p1, v0}, Lcom/android/ims/internal/IImsService;->getMultiEndpointInterface(I)Lcom/android/ims/internal/IImsMultiEndpoint;
@@ -1418,7 +1418,7 @@
         }
     .end annotation
 
-    .line 941
+    .line 942
     iget v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSessionId:I
 
     invoke-interface {p1, v0}, Lcom/android/ims/internal/IImsService;->getUtInterface(I)Lcom/android/ims/internal/IImsUt;
@@ -1431,7 +1431,7 @@
 .method public synthetic lambda$onFeatureReady$0$SecCompatImsService$SecMmTelFeature(Landroid/app/PendingIntent;)V
     .registers 5
 
-    .line 785
+    .line 786
     const/4 v0, 0x0
 
     :goto_1
@@ -1447,7 +1447,7 @@
 
     if-nez v1, :cond_1e
 
-    .line 787
+    .line 788
     const-wide/16 v1, 0x1f4
 
     :try_start_f
@@ -1455,30 +1455,30 @@
     :try_end_12
     .catch Ljava/lang/InterruptedException; {:try_start_f .. :try_end_12} :catch_1d
 
-    .line 790
+    .line 791
     nop
 
-    .line 791
+    .line 792
     invoke-direct {p0, p1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->tryOpenSession(Landroid/app/PendingIntent;)Z
 
     move-result v1
 
     if-eqz v1, :cond_1a
 
-    .line 792
+    .line 793
     goto :goto_1e
 
-    .line 785
+    .line 786
     :cond_1a
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1
 
-    .line 788
+    .line 789
     :catch_1d
     move-exception p1
 
-    .line 795
+    .line 796
     :cond_1e
     :goto_1e
     return-void
@@ -1492,7 +1492,7 @@
         }
     .end annotation
 
-    .line 976
+    .line 977
     iget v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSessionId:I
 
     invoke-interface {p3, v0, p1, p2}, Lcom/android/ims/internal/IImsService;->setUiTTYMode(IILandroid/os/Message;)V
@@ -1503,7 +1503,7 @@
 .method public onFeatureReady()V
     .registers 5
 
-    .line 776
+    .line 777
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1524,19 +1524,19 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 777
+    .line 778
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mContext:Landroid/content/Context;
 
     iget v1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSlotId:I
 
     invoke-static {v0, v1}, Lcom/google/ims/SecCompatImsService;->ensureImsApnAsync(Landroid/content/Context;I)V
 
-    .line 778
+    .line 779
     iget-boolean v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mReceiverRegistered:Z
 
     if-nez v0, :cond_34
 
-    .line 779
+    .line 780
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mContext:Landroid/content/Context;
 
     iget-object v1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mIncomingReceiver:Landroid/content/BroadcastReceiver;
@@ -1549,25 +1549,25 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
 
-    .line 780
+    .line 781
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mReceiverRegistered:Z
 
-    .line 782
+    .line 783
     :cond_34
     invoke-direct {p0}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->createIncomingCallPendingIntent()Landroid/app/PendingIntent;
 
     move-result-object v0
 
-    .line 783
+    .line 784
     invoke-direct {p0, v0}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->tryOpenSession(Landroid/app/PendingIntent;)Z
 
     move-result v1
 
     if-nez v1, :cond_5e
 
-    .line 784
+    .line 785
     new-instance v1, Ljava/lang/Thread;
 
     new-instance v2, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$LQZwpKhTyjq2zrzqt3yjpUJrjt8;
@@ -1592,10 +1592,10 @@
 
     invoke-direct {v1, v2, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 795
+    .line 796
     invoke-virtual {v1}, Ljava/lang/Thread;->start()V
 
-    .line 797
+    .line 798
     :cond_5e
     return-void
 .end method
@@ -1603,7 +1603,7 @@
 .method public onFeatureRemoved()V
     .registers 4
 
-    .line 801
+    .line 802
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1624,19 +1624,19 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 802
+    .line 803
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mRemoved:Z
 
-    .line 803
+    .line 804
     iget-boolean v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mReceiverRegistered:Z
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_2b
 
-    .line 805
+    .line 806
     :try_start_20
     iget-object v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mContext:Landroid/content/Context;
 
@@ -1646,27 +1646,27 @@
     :try_end_27
     .catch Ljava/lang/IllegalArgumentException; {:try_start_20 .. :try_end_27} :catch_28
 
-    .line 807
+    .line 808
     goto :goto_29
 
-    .line 806
+    .line 807
     :catch_28
     move-exception v0
 
-    .line 808
+    .line 809
     :goto_29
     iput-boolean v1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mReceiverRegistered:Z
 
-    .line 810
+    .line 811
     :cond_2b
     iget-boolean v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSessionOpened:Z
 
     if-eqz v0, :cond_3d
 
-    .line 811
+    .line 812
     iget v0, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSessionId:I
 
-    .line 812
+    .line 813
     new-instance v2, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$KHE5q3khQbAJRfqsTy74PFv33Aw;
 
     invoke-direct {v2, v0}, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$KHE5q3khQbAJRfqsTy74PFv33Aw;-><init>(I)V
@@ -1676,10 +1676,10 @@
     # invokes: Lcom/google/ims/SecCompatImsService;->runIms(Ljava/lang/String;Lcom/google/ims/SecCompatImsService$RemoteAction;)V
     invoke-static {v0, v2}, Lcom/google/ims/SecCompatImsService;->access$1000(Ljava/lang/String;Lcom/google/ims/SecCompatImsService$RemoteAction;)V
 
-    .line 813
+    .line 814
     iput-boolean v1, p0, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSessionOpened:Z
 
-    .line 815
+    .line 816
     :cond_3d
     return-void
 .end method
@@ -1687,14 +1687,14 @@
 .method public queryCapabilityConfiguration(II)Z
     .registers 19
 
-    .line 833
+    .line 834
     const/16 v0, 0x8
 
     move/from16 v1, p1
 
     if-ne v1, v0, :cond_f
 
-    .line 834
+    .line 835
     invoke-direct/range {p0 .. p0}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->getSmsImplInstance()Lcom/google/ims/SecCompatImsService$SecImsSmsImpl;
 
     move-result-object v0
@@ -1705,18 +1705,18 @@
 
     return v0
 
-    .line 836
+    .line 837
     :cond_f
     invoke-static/range {p1 .. p2}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->convertCapability(II)I
 
     move-result v0
 
-    .line 837
+    .line 838
     invoke-static/range {p2 .. p2}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->toNetworkType(I)I
 
     move-result v7
 
-    .line 838
+    .line 839
     const/4 v1, -0x1
 
     const/4 v8, 0x0
@@ -1727,19 +1727,19 @@
 
     goto :goto_76
 
-    .line 841
+    .line 842
     :cond_1e
     # invokes: Lcom/google/ims/SecCompatImsService;->getIms()Lcom/android/ims/internal/IImsService;
     invoke-static {}, Lcom/google/ims/SecCompatImsService;->access$900()Lcom/android/ims/internal/IImsService;
 
     move-result-object v2
 
-    .line 842
+    .line 843
     if-nez v2, :cond_25
 
     return v8
 
-    .line 843
+    .line 844
     :cond_25
     new-instance v9, Ljava/util/concurrent/CountDownLatch;
 
@@ -1747,17 +1747,17 @@
 
     invoke-direct {v9, v10}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
 
-    .line 844
+    .line 845
     new-array v11, v10, [I
 
     aput v1, v11, v8
 
-    .line 845
+    .line 846
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v12
 
-    .line 847
+    .line 848
     move-object/from16 v3, p0
 
     :try_start_35
@@ -1770,16 +1770,16 @@
     .catch Landroid/os/RemoteException; {:try_start_35 .. :try_end_3b} :catch_65
     .catchall {:try_start_35 .. :try_end_3b} :catchall_63
 
-    .line 848
+    .line 849
     if-nez v14, :cond_41
 
-    .line 860
+    .line 861
     invoke-static {v12, v13}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 848
+    .line 849
     return v8
 
-    .line 849
+    .line 850
     :cond_41
     :try_start_41
     new-instance v15, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$3;
@@ -1803,13 +1803,13 @@
     .catch Landroid/os/RemoteException; {:try_start_41 .. :try_end_50} :catch_65
     .catchall {:try_start_41 .. :try_end_50} :catchall_63
 
-    .line 860
+    .line 861
     invoke-static {v12, v13}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 861
+    .line 862
     nop
 
-    .line 863
+    .line 864
     const-wide/16 v0, 0x7d0
 
     :try_start_56
@@ -1819,14 +1819,14 @@
     :try_end_5b
     .catch Ljava/lang/InterruptedException; {:try_start_56 .. :try_end_5b} :catch_5c
 
-    .line 865
+    .line 866
     goto :goto_5d
 
-    .line 864
+    .line 865
     :catch_5c
     move-exception v0
 
-    .line 866
+    .line 867
     :goto_5d
     aget v0, v11, v8
 
@@ -1837,17 +1837,17 @@
     :cond_62
     return v8
 
-    .line 860
+    .line 861
     :catchall_63
     move-exception v0
 
     goto :goto_72
 
-    .line 856
+    .line 857
     :catch_65
     move-exception v0
 
-    .line 857
+    .line 858
     :try_start_66
     const-string v1, "SecCompatImsService"
 
@@ -1857,22 +1857,22 @@
     :try_end_6d
     .catchall {:try_start_66 .. :try_end_6d} :catchall_63
 
-    .line 858
+    .line 859
     nop
 
-    .line 860
+    .line 861
     invoke-static {v12, v13}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 858
+    .line 859
     return v8
 
-    .line 860
+    .line 861
     :goto_72
     invoke-static {v12, v13}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
     throw v0
 
-    .line 839
+    .line 840
     :cond_76
     :goto_76
     return v8
@@ -1881,7 +1881,7 @@
 .method public setUiTtyMode(ILandroid/os/Message;)V
     .registers 4
 
-    .line 976
+    .line 977
     new-instance v0, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$RcpJ5ciURzecuj3A-CV0OKJ54rE;
 
     invoke-direct {v0, p0, p1, p2}, Lcom/google/ims/-$$Lambda$SecCompatImsService$SecMmTelFeature$RcpJ5ciURzecuj3A-CV0OKJ54rE;-><init>(Lcom/google/ims/SecCompatImsService$SecMmTelFeature;ILandroid/os/Message;)V
@@ -1891,6 +1891,6 @@
     # invokes: Lcom/google/ims/SecCompatImsService;->runIms(Ljava/lang/String;Lcom/google/ims/SecCompatImsService$RemoteAction;)V
     invoke-static {p1, v0}, Lcom/google/ims/SecCompatImsService;->access$1000(Ljava/lang/String;Lcom/google/ims/SecCompatImsService$RemoteAction;)V
 
-    .line 977
+    .line 978
     return-void
 .end method
