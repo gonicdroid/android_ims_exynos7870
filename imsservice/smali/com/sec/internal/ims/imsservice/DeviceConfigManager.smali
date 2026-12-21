@@ -281,7 +281,7 @@
     .line 122
     iget-object v0, p0, Lcom/sec/internal/ims/imsservice/DeviceConfigManager;->mProfileCache:Lcom/sec/internal/ims/settings/ImsProfileCache;
 
-    invoke-virtual {v0}, Lcom/sec/internal/ims/settings/ImsProfileCache;->load()V
+    invoke-static {v0}, Lcom/google/ims/SecCompatImsService;->preloadProfileCacheAsync(Ljava/lang/Object;)V
 
     .line 125
     invoke-direct {p0}, Lcom/sec/internal/ims/imsservice/DeviceConfigManager;->updateNvList()V

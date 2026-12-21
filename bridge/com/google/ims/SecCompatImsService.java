@@ -901,6 +901,14 @@ public class SecCompatImsService extends ImsService {
                     || netType == TelephonyManager.NETWORK_TYPE_UNKNOWN) {
                 return;
             }
+            if (cap.getCapability() == MmTelCapabilities.CAPABILITY_TYPE_VOICE
+                    && cap.getRadioTech() == ImsRegistrationImplBase.REGISTRATION_TECH_LTE) {
+                String key = mSlotId == 0 ? "voicecall_type" : "voicecall_type2";
+                int voiceType = (value == FEATURE_ENABLED) ? 0 : 1;
+                Settings.System.putInt(mContext.getContentResolver(), key, voiceType);
+                Log.i(TAG, "changeEnabledCapabilities VoLTE slot=" + mSlotId
+                        + " val=" + value + " -> " + key + "=" + voiceType);
+            }
             CountDownLatch latch = new CountDownLatch(1);
             cfg.setFeatureValue(capConverted, netType, value,
                     new ConfigListener(capConverted, netType, latch) {
@@ -913,15 +921,7 @@ public class SecCompatImsService extends ImsService {
                             }
                         }
                     });
-            latch.await(2000, TimeUnit.MILLISECONDS);
-            if (cap.getCapability() == MmTelCapabilities.CAPABILITY_TYPE_VOICE
-                    && cap.getRadioTech() == ImsRegistrationImplBase.REGISTRATION_TECH_LTE) {
-                String key = mSlotId == 0 ? "voicecall_type" : "voicecall_type2";
-                int voiceType = (value == FEATURE_ENABLED) ? 0 : 1;
-                Settings.System.putInt(mContext.getContentResolver(), key, voiceType);
-                Log.i(TAG, "changeEnabledCapabilities VoLTE slot=" + mSlotId
-                        + " val=" + value + " -> " + key + "=" + voiceType);
-            }
+            latch.await(150, TimeUnit.MILLISECONDS);
         }
 
         @Override
@@ -1174,6 +1174,26 @@ public class SecCompatImsService extends ImsService {
                     runWithClearedIdentity(() -> base.sendRttMessage(rttMessage));
                 }
             };
+        }
+    }
+
+    public static void preloadProfileCacheAsync(final Object cache) {
+        if (cache == null) return;
+        final CountDownLatch started = new CountDownLatch(1);
+        Thread t = new Thread(() -> {
+            synchronized (cache) {
+                started.countDown();
+                try {
+                    cache.getClass().getMethod("load").invoke(cache);
+                } catch (Throwable e) {
+                    Log.e(TAG, "preloadProfileCacheAsync failed", e);
+                }
+            }
+        }, "ImsProfilePreload");
+        t.start();
+        try {
+            started.await(50, TimeUnit.MILLISECONDS);
+        } catch (InterruptedException ignored) {
         }
     }
 }

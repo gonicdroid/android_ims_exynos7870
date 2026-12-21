@@ -821,6 +821,125 @@
     return-void
 .end method
 
+.method static synthetic lambda$preloadProfileCacheAsync$3(Ljava/lang/Object;Ljava/util/concurrent/CountDownLatch;)V
+    .registers 5
+
+    .line 1184
+    monitor-enter p0
+
+    .line 1185
+    :try_start_1
+    invoke-virtual {p1}, Ljava/util/concurrent/CountDownLatch;->countDown()V
+    :try_end_4
+    .catchall {:try_start_1 .. :try_end_4} :catchall_21
+
+    .line 1187
+    :try_start_4
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p1
+
+    const-string v0, "load"
+
+    const/4 v1, 0x0
+
+    new-array v2, v1, [Ljava/lang/Class;
+
+    invoke-virtual {p1, v0, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object p1
+
+    new-array v0, v1, [Ljava/lang/Object;
+
+    invoke-virtual {p1, p0, v0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_16
+    .catchall {:try_start_4 .. :try_end_16} :catchall_17
+
+    .line 1190
+    goto :goto_1f
+
+    .line 1188
+    :catchall_17
+    move-exception p1
+
+    .line 1189
+    :try_start_18
+    const-string v0, "SecCompatImsService"
+
+    const-string v1, "preloadProfileCacheAsync failed"
+
+    invoke-static {v0, v1, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 1191
+    :goto_1f
+    monitor-exit p0
+
+    .line 1192
+    return-void
+
+    .line 1191
+    :catchall_21
+    move-exception p1
+
+    monitor-exit p0
+    :try_end_23
+    .catchall {:try_start_18 .. :try_end_23} :catchall_21
+
+    throw p1
+.end method
+
+.method public static preloadProfileCacheAsync(Ljava/lang/Object;)V
+    .registers 4
+
+    .line 1181
+    if-nez p0, :cond_3
+
+    return-void
+
+    .line 1182
+    :cond_3
+    new-instance v0, Ljava/util/concurrent/CountDownLatch;
+
+    const/4 v1, 0x1
+
+    invoke-direct {v0, v1}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
+
+    .line 1183
+    new-instance v1, Ljava/lang/Thread;
+
+    new-instance v2, Lcom/google/ims/-$$Lambda$SecCompatImsService$-JCVWVa-Zi4HkT1yU0rH-WM1N_c;
+
+    invoke-direct {v2, p0, v0}, Lcom/google/ims/-$$Lambda$SecCompatImsService$-JCVWVa-Zi4HkT1yU0rH-WM1N_c;-><init>(Ljava/lang/Object;Ljava/util/concurrent/CountDownLatch;)V
+
+    const-string p0, "ImsProfilePreload"
+
+    invoke-direct {v1, v2, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
+
+    .line 1193
+    invoke-virtual {v1}, Ljava/lang/Thread;->start()V
+
+    .line 1195
+    const-wide/16 v1, 0x32
+
+    :try_start_1a
+    sget-object p0, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+
+    invoke-virtual {v0, v1, v2, p0}, Ljava/util/concurrent/CountDownLatch;->await(JLjava/util/concurrent/TimeUnit;)Z
+    :try_end_1f
+    .catch Ljava/lang/InterruptedException; {:try_start_1a .. :try_end_1f} :catch_20
+
+    .line 1197
+    goto :goto_21
+
+    .line 1196
+    :catch_20
+    move-exception p0
+
+    .line 1198
+    :goto_21
+    return-void
+.end method
+
 .method private static runIms(Ljava/lang/String;Lcom/google/ims/SecCompatImsService$RemoteAction;)V
     .registers 6
 

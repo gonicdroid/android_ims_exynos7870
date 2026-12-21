@@ -582,7 +582,7 @@
 .end method
 
 .method private setSingleCapability(Lcom/android/ims/internal/IImsConfig;Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;ILandroid/telephony/ims/feature/ImsFeature$CapabilityCallbackProxy;)V
-    .registers 20
+    .registers 18
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Landroid/os/RemoteException;,
@@ -591,163 +591,168 @@
     .end annotation
 
     .line 898
-    move-object v8, p0
+    move-object v1, p0
 
-    move/from16 v9, p3
+    move/from16 v8, p3
 
-    invoke-virtual/range {p2 .. p2}, Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;->getCapability()I
+    invoke-virtual {p2}, Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;->getCapability()I
 
     move-result v0
 
-    invoke-virtual/range {p2 .. p2}, Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;->getRadioTech()I
+    invoke-virtual {p2}, Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;->getRadioTech()I
 
-    move-result v1
+    move-result v2
 
-    invoke-static {v0, v1}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->convertCapability(II)I
+    invoke-static {v0, v2}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->convertCapability(II)I
 
-    move-result v10
+    move-result v9
 
     .line 899
-    invoke-virtual/range {p2 .. p2}, Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;->getRadioTech()I
+    invoke-virtual {p2}, Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;->getRadioTech()I
 
     move-result v0
 
     invoke-static {v0}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->toNetworkType(I)I
 
-    move-result v11
+    move-result v10
 
     .line 900
     const/4 v0, -0x1
 
-    if-eq v10, v0, :cond_92
+    if-eq v9, v0, :cond_92
 
-    if-nez v11, :cond_1e
+    if-nez v10, :cond_1e
 
     goto/16 :goto_92
 
     .line 904
     :cond_1e
-    new-instance v12, Ljava/util/concurrent/CountDownLatch;
+    invoke-virtual {p2}, Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;->getCapability()I
 
-    const/4 v13, 0x1
+    move-result v0
 
-    invoke-direct {v12, v13}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
+    const/4 v2, 0x1
+
+    if-ne v0, v2, :cond_72
 
     .line 905
-    new-instance v14, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$4;
+    invoke-virtual {p2}, Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;->getRadioTech()I
 
-    move-object v0, v14
+    move-result v0
+
+    if-nez v0, :cond_72
+
+    .line 906
+    iget v0, v1, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSlotId:I
+
+    if-nez v0, :cond_32
+
+    const-string v0, "voicecall_type"
+
+    goto :goto_34
+
+    :cond_32
+    const-string v0, "voicecall_type2"
+
+    .line 907
+    :goto_34
+    if-ne v8, v2, :cond_38
+
+    const/4 v3, 0x0
+
+    goto :goto_39
+
+    :cond_38
+    move v3, v2
+
+    .line 908
+    :goto_39
+    iget-object v4, v1, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mContext:Landroid/content/Context;
+
+    invoke-virtual {v4}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v4
+
+    invoke-static {v4, v0, v3}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+
+    .line 909
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "changeEnabledCapabilities VoLTE slot="
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v5, v1, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSlotId:I
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v5, " val="
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v5, " -> "
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, "="
+
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v3, "SecCompatImsService"
+
+    invoke-static {v3, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 912
+    :cond_72
+    new-instance v11, Ljava/util/concurrent/CountDownLatch;
+
+    invoke-direct {v11, v2}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
+
+    .line 913
+    new-instance v12, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$4;
+
+    move-object v0, v12
 
     move-object v1, p0
 
-    move v2, v10
+    move v2, v9
 
-    move v3, v11
+    move v3, v10
 
-    move-object v4, v12
+    move-object v4, v11
 
     move/from16 v5, p3
 
     move-object/from16 v6, p4
 
-    move-object/from16 v7, p2
+    move-object v7, p2
 
     invoke-direct/range {v0 .. v7}, Lcom/google/ims/SecCompatImsService$SecMmTelFeature$4;-><init>(Lcom/google/ims/SecCompatImsService$SecMmTelFeature;IILjava/util/concurrent/CountDownLatch;ILandroid/telephony/ims/feature/ImsFeature$CapabilityCallbackProxy;Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;)V
 
-    move-object/from16 v0, p1
+    move-object v0, p1
 
-    invoke-interface {v0, v10, v11, v9, v14}, Lcom/android/ims/internal/IImsConfig;->setFeatureValue(IIILcom/android/ims/ImsConfigListener;)V
+    invoke-interface {p1, v9, v10, v8, v12}, Lcom/android/ims/internal/IImsConfig;->setFeatureValue(IIILcom/android/ims/ImsConfigListener;)V
 
-    .line 916
-    const-wide/16 v0, 0x7d0
+    .line 924
+    const-wide/16 v0, 0x96
 
     sget-object v2, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
 
-    invoke-virtual {v12, v0, v1, v2}, Ljava/util/concurrent/CountDownLatch;->await(JLjava/util/concurrent/TimeUnit;)Z
-
-    .line 917
-    invoke-virtual/range {p2 .. p2}, Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;->getCapability()I
-
-    move-result v0
-
-    if-ne v0, v13, :cond_91
-
-    .line 918
-    invoke-virtual/range {p2 .. p2}, Landroid/telephony/ims/feature/CapabilityChangeRequest$CapabilityPair;->getRadioTech()I
-
-    move-result v0
-
-    if-nez v0, :cond_91
-
-    .line 919
-    iget v0, v8, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSlotId:I
-
-    if-nez v0, :cond_53
-
-    const-string v0, "voicecall_type"
-
-    goto :goto_55
-
-    :cond_53
-    const-string v0, "voicecall_type2"
-
-    .line 920
-    :goto_55
-    if-ne v9, v13, :cond_58
-
-    const/4 v13, 0x0
-
-    .line 921
-    :cond_58
-    iget-object v1, v8, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mContext:Landroid/content/Context;
-
-    invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-
-    move-result-object v1
-
-    invoke-static {v1, v0, v13}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-
-    .line 922
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "changeEnabledCapabilities VoLTE slot="
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget v2, v8, Lcom/google/ims/SecCompatImsService$SecMmTelFeature;->mSlotId:I
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v2, " val="
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v2, " -> "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v0, "="
-
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, v13}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v1, "SecCompatImsService"
-
-    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-virtual {v11, v0, v1, v2}, Ljava/util/concurrent/CountDownLatch;->await(JLjava/util/concurrent/TimeUnit;)Z
 
     .line 925
-    :cond_91
     return-void
 
     .line 902

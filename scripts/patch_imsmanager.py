@@ -55,6 +55,58 @@ def patch_imsmanager(input_jar, output_jar):
                     raise RuntimeError("Could not find ACTION_PRECISE_DATA_CONNECTION_STATE_CHANGED lookup in TelephonyManagerExt.smali")
                 s = s.replace(target_block, repl_block, 1)
                 changed = True
+            if p.endswith("Extensions$SubscriptionManager.smali"):
+                target_block = (
+                    '.method public static getDefaultDataPhoneId(Landroid/telephony/SubscriptionManager;)I\n'
+                    '    .registers 5\n'
+                    '    .param p0, "sm"    # Landroid/telephony/SubscriptionManager;\n\n'
+                    '    .line 46\n'
+                    '    :try_start_0\n'
+                    '    const-class v0, Landroid/telephony/SubscriptionManager;\n\n'
+                    '    const-string v1, "getDefaultDataPhoneId"\n\n'
+                    '    const/4 v2, 0x0\n\n'
+                    '    new-array v3, v2, [Ljava/lang/Class;\n\n'
+                    '    invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;\n\n'
+                    '    move-result-object v0\n\n'
+                    '    .line 48\n'
+                    '    .local v0, "method":Ljava/lang/reflect/Method;\n'
+                    '    new-array v1, v2, [Ljava/lang/Object;\n\n'
+                    '    invoke-static {v0, p0, v1}, Lcom/sec/ims/extensions/ReflectionUtils;->invoke2(Ljava/lang/reflect/Method;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;\n\n'
+                    '    move-result-object v1\n\n'
+                    '    check-cast v1, Ljava/lang/Integer;\n\n'
+                    '    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I\n\n'
+                    '    move-result v1\n'
+                    '    :try_end_17\n'
+                    '    .catch Ljava/lang/NoSuchMethodException; {:try_start_0 .. :try_end_17} :catch_18\n\n'
+                    '    return v1\n\n'
+                    '    .line 49\n'
+                    '    .end local v0    # "method":Ljava/lang/reflect/Method;\n'
+                    '    :catch_18\n'
+                    '    move-exception v0\n\n'
+                    '    .line 50\n'
+                    '    .local v0, "e":Ljava/lang/NoSuchMethodException;\n'
+                    '    invoke-virtual {v0}, Ljava/lang/NoSuchMethodException;->printStackTrace()V\n\n'
+                    '    .line 53\n'
+                    '    .end local v0    # "e":Ljava/lang/NoSuchMethodException;\n'
+                    '    const/4 v0, -0x1\n\n'
+                    '    return v0\n'
+                    '.end method'
+                )
+                repl_block = (
+                    '.method public static getDefaultDataPhoneId(Landroid/telephony/SubscriptionManager;)I\n'
+                    '    .registers 2\n'
+                    '    .param p0, "sm"    # Landroid/telephony/SubscriptionManager;\n\n'
+                    '    invoke-static {}, Landroid/telephony/SubscriptionManager;->getDefaultDataSubscriptionId()I\n\n'
+                    '    move-result v0\n\n'
+                    '    invoke-static {v0}, Landroid/telephony/SubscriptionManager;->getSlotIndex(I)I\n\n'
+                    '    move-result v0\n\n'
+                    '    return v0\n'
+                    '.end method'
+                )
+                if target_block not in s:
+                    raise RuntimeError("Could not find getDefaultDataPhoneId in Extensions$SubscriptionManager.smali")
+                s = s.replace(target_block, repl_block, 1)
+                changed = True
             if changed:
                 with open(p, "w", encoding="utf-8") as f:
                     f.write(s)

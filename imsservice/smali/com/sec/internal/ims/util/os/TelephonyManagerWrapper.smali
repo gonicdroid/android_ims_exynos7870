@@ -1104,68 +1104,13 @@
 .end method
 
 .method public getCallState(I)I
-    .locals 6
+    .locals 1
     .param p1, "phoneId"    # I
 
-    .line 556
-    const/4 v0, 0x0
-
-    :try_start_0
-    const-class v1, Landroid/telephony/TelephonyManager;
-
-    const-string v2, "getCallStateForSlot"
-
-    const/4 v3, 0x1
-
-    new-array v4, v3, [Ljava/lang/Class;
-
-    sget-object v5, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
-
-    aput-object v5, v4, v0
-
-    invoke-virtual {v1, v2, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v1
-
-    .line 557
-    .local v1, "method":Ljava/lang/reflect/Method;
-    invoke-direct {p0}, Lcom/sec/internal/ims/util/os/TelephonyManagerWrapper;->getTelephonyManager()Landroid/telephony/TelephonyManager;
-
-    move-result-object v2
-
-    new-array v3, v3, [Ljava/lang/Object;
-
-    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v4
-
-    aput-object v4, v3, v0
-
-    invoke-static {v1, v2, v3}, Lcom/sec/ims/extensions/ReflectionUtils;->invoke2(Ljava/lang/reflect/Method;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Ljava/lang/Integer;
-
-    invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
+    invoke-virtual {p0}, Lcom/sec/internal/ims/util/os/TelephonyManagerWrapper;->getCallState()I
 
     move-result v0
-    :try_end_0
-    .catch Ljava/lang/NoSuchMethodException; {:try_start_0 .. :try_end_0} :catch_0
 
-    return v0
-
-    .line 558
-    .end local v1    # "method":Ljava/lang/reflect/Method;
-    :catch_0
-    move-exception v1
-
-    .line 559
-    .local v1, "e":Ljava/lang/NoSuchMethodException;
-    invoke-virtual {v1}, Ljava/lang/NoSuchMethodException;->printStackTrace()V
-
-    .line 561
-    .end local v1    # "e":Ljava/lang/NoSuchMethodException;
     return v0
 .end method
 
