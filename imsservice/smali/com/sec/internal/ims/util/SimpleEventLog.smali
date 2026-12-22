@@ -75,7 +75,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Ljava/lang/String;I)V
-    .locals 5
+    .locals 0
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "name"    # Ljava/lang/String;
     .param p3, "size"    # I
@@ -86,57 +86,6 @@
     .line 46
     iput-object p1, p0, Lcom/sec/internal/ims/util/SimpleEventLog;->mContext:Landroid/content/Context;
 
-    .line 48
-    iget-object v0, p0, Lcom/sec/internal/ims/util/SimpleEventLog;->mContext:Landroid/content/Context;
-
-    if-eqz v0, :cond_0
-
-    .line 49
-    const/4 v1, -0x1
-
-    iget-object v2, p0, Lcom/sec/internal/ims/util/SimpleEventLog;->mName:Ljava/lang/String;
-
-    new-instance v3, Ljava/util/HashSet;
-
-    invoke-direct {v3}, Ljava/util/HashSet;-><init>()V
-
-    const-string v4, "eventlog"
-
-    invoke-static {v1, v0, v4, v2, v3}, Lcom/sec/internal/ims/util/ImsSharedPrefHelper;->getStringSet(ILandroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
-
-    move-result-object v0
-
-    .line 52
-    .local v0, "spLogs":Ljava/util/Set;, "Ljava/util/Set<Ljava/lang/String;>;"
-    iget-object v1, p0, Lcom/sec/internal/ims/util/SimpleEventLog;->mEventLog:Ljava/util/LinkedList;
-
-    invoke-virtual {v1}, Ljava/util/LinkedList;->isEmpty()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_0
-
-    invoke-interface {v0}, Ljava/util/Set;->isEmpty()Z
-
-    move-result v1
-
-    if-nez v1, :cond_0
-
-    .line 53
-    iget-object v1, p0, Lcom/sec/internal/ims/util/SimpleEventLog;->mEventLog:Ljava/util/LinkedList;
-
-    invoke-virtual {v1, v0}, Ljava/util/LinkedList;->addAll(Ljava/util/Collection;)Z
-
-    .line 54
-    iget-object v1, p0, Lcom/sec/internal/ims/util/SimpleEventLog;->mEventLog:Ljava/util/LinkedList;
-
-    sget-object v2, Lcom/sec/internal/ims/util/SimpleEventLog;->spLogComparator:Ljava/util/Comparator;
-
-    invoke-static {v1, v2}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
-
-    .line 57
-    .end local v0    # "spLogs":Ljava/util/Set;, "Ljava/util/Set<Ljava/lang/String;>;"
-    :cond_0
     return-void
 .end method
 
