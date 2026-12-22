@@ -1161,6 +1161,14 @@
 
     if-nez v0, :cond_0
 
+    invoke-static {}, Lcom/google/ims/ImsStartupHelper;->ensureInitialized()V
+
+    invoke-static {}, Lcom/sec/internal/ims/imsservice/ImsServiceStub;->getInstanceInternal()Lcom/sec/internal/ims/imsservice/ImsServiceStub;
+
+    move-result-object v0
+
+    if-nez v0, :cond_0
+
     .line 153
     sget-object v0, Lcom/sec/internal/ims/imsservice/ImsServiceStub;->LOG_TAG:Ljava/lang/String;
 

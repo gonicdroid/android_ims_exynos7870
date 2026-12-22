@@ -240,52 +240,9 @@
     invoke-static {v1, v5}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 87
-    :try_start_1
-    invoke-static {p0}, Lcom/sec/internal/ims/imsservice/ImsServiceStub;->makeImsService(Landroid/content/Context;)Lcom/sec/internal/ims/imsservice/ImsServiceStub;
-
-    .line 88
-    new-instance v5, Landroid/content/Intent;
-
-    const-class v6, Lcom/sec/internal/ims/imsservice/ImsService;
-
-    invoke-direct {v5, p0, v6}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-
-    invoke-virtual {p0, v5}, Lcom/sec/imsservice/ImsFrameworkApp;->startService(Landroid/content/Intent;)Landroid/content/ComponentName;
-    :try_end_1
-    .catch Landroid/database/sqlite/SQLiteFullException; {:try_start_1 .. :try_end_1} :catch_1
-
-    .line 91
-    goto :goto_2
-
-    .line 89
-    :catch_1
-    move-exception v5
-
-    .line 90
-    .local v5, "e":Landroid/database/sqlite/SQLiteFullException;
-    new-instance v6, Ljava/lang/StringBuilder;
-
-    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v7, "makeImsService "
-
-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5}, Landroid/database/sqlite/SQLiteFullException;->getMessage()Ljava/lang/String;
-
-    move-result-object v7
-
-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-static {v1, v6}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {p0}, Lcom/google/ims/ImsStartupHelper;->deferImsFrameworkInit(Landroid/content/Context;)V
 
     .line 93
-    .end local v5    # "e":Landroid/database/sqlite/SQLiteFullException;
-    :goto_2
     invoke-static {}, Lcom/samsung/android/feature/SemCscFeature;->getInstance()Lcom/samsung/android/feature/SemCscFeature;
 
     move-result-object v1
