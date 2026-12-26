@@ -60,9 +60,7 @@
     if-eqz v0, :cond_0
 
     .line 1308
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/media/ToneGenerator;->semSetVolume(F)V
+    invoke-virtual {v0}, Landroid/media/ToneGenerator;->stopTone()V
 
     .line 1309
     const/4 v0, 0x0
